@@ -199,6 +199,35 @@
       box-shadow: 0 14px 34px rgba(248, 213, 126, 0.48);
     }
 
+    @keyframes ctaGlow {
+      0%, 100% { box-shadow: 0 10px 28px rgba(248, 213, 126, 0.38), 0 0 0 0 rgba(255, 241, 201, 0.45); }
+      50% { box-shadow: 0 14px 38px rgba(248, 213, 126, 0.62), 0 0 0 7px rgba(255, 241, 201, 0); }
+    }
+
+    button.hero-draw {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      padding: 15px 32px;
+      min-width: min(100%, 280px);
+      border-radius: 16px;
+      background: linear-gradient(135deg, #fff6d6 0%, #ffd86b 48%, #f5a623 100%);
+      color: #160c03;
+      border: 2px solid #fff7db;
+      box-shadow: 0 12px 32px rgba(245, 166, 35, 0.45);
+    }
+
+    button.hero-draw.attention:not(:disabled) {
+      animation: ctaGlow 2s ease-in-out infinite;
+    }
+
+    .tv-controls button.hero-draw {
+      font-size: clamp(18px, 2.2vw, 25px);
+      padding: 15px 30px;
+      min-width: 220px;
+    }
+
     button.play-btn {
       background: linear-gradient(135deg, #1b7348, #145335);
       border-color: rgba(74, 222, 128, 0.55);
@@ -2103,12 +2132,14 @@
           <!-- Live 16-bar Visualizer -->
           <div class="visualizer" id="visMain" aria-hidden="true"></div>
 
-          <!-- Main Actions (all core controls visible at a glance) -->
-          <div class="row center">
-            <button id="draw" class="primary" type="button">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+          <!-- Prominent Hero Draw CTA + Secondary Playback Controls -->
+          <div class="row center" style="width:100%">
+            <button id="draw" class="primary hero-draw attention" type="button">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4.8v14.4a1 1 0 0 0 1.56.83l10.2-7.2a1 1 0 0 0 0-1.66L6.56 3.97A1 1 0 0 0 5 4.8ZM18 4a1 1 0 0 1 1 1v14a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Z"/></svg>
               <span id="drawLabel">Sortegem una cançó</span>
             </button>
+          </div>
+          <div class="row center">
             <button id="playPause" class="play-btn" type="button" disabled>▶ Reprodueix</button>
             <button id="stopBtn" class="stop-btn" type="button" disabled>⏹ Atura</button>
             <button id="reveal" type="button" disabled>
@@ -2408,7 +2439,7 @@
         <div class="visualizer tv-visualizer" id="visTv" aria-hidden="true"></div>
 
         <div class="tv-controls">
-          <button id="tvDraw" class="primary" type="button">🎲 Sorteja</button>
+          <button id="tvDraw" class="primary hero-draw attention" type="button">⏭ Següent cançó</button>
           <button id="tvPlayPause" class="play-btn" type="button" disabled>▶ Reprodueix</button>
           <button id="tvStop" class="stop-btn" type="button" disabled>⏹ Atura</button>
           <button id="tvReveal" type="button" disabled>👀 Mostra títol</button>
@@ -3051,6 +3082,10 @@
         el.stopBtn.disabled = !hasSong || isShuffling;
         el.tvStop.disabled = !hasSong || isShuffling;
 
+        const shouldPulseDraw = state.drawn.length < TOTAL && !isShuffling && (state.drawn.length === 0 || playbackDone || (state.revealed && !isPlayingMain));
+        el.draw.classList.toggle("attention", shouldPulseDraw);
+        el.tvDraw.classList.toggle("attention", shouldPulseDraw);
+
         if (isPlayingMain) {
           el.playPause.textContent = "⏸ Pausa";
           el.tvPlayPause.textContent = "⏸ Pausa";
@@ -3404,7 +3439,10 @@
         el.draw.disabled = finished || isShuffling;
         el.tvDraw.disabled = finished || isShuffling;
         el.drawLabel.textContent = finished ? "Fi del repertori!" : (count === 0 ? "Sortegem una cançó" : "Següent cançó");
-        el.tvDraw.textContent = finished ? "Fi del repertori!" : "🎲 Sorteja";
+        el.tvDraw.textContent = finished ? "Fi del repertori!" : (count === 0 ? "⏭ Comença sorteig" : "⏭ Següent cançó");
+        const pulseDraw = !finished && (count === 0 || playbackDone || state.revealed);
+        el.draw.classList.toggle("attention", pulseDraw);
+        el.tvDraw.classList.toggle("attention", pulseDraw);
         el.undo.disabled = count === 0 || isShuffling;
 
         if (!song) {
