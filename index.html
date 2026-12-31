@@ -1,0 +1,3257 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090613">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Quina musical · Cap d’Any 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090613;
+      --panel: rgba(24, 18, 42, 0.74);
+      --surface: rgba(42, 33, 68, 0.75);
+      --muted: #b8aed0;
+      --gold: #f8d57e;
+      --gold-bright: #fff1c9;
+      --gold-deep: #d49630;
+      --pink: #fb7185;
+      --violet: #a78bfa;
+      --cyan: #38bdf8;
+      --green: #4ade80;
+      --border: rgba(255, 223, 138, 0.15);
+      --border-strong: rgba(255, 223, 138, 0.4);
+      --ink: #faf6ff;
+      --shadow: 0 22px 55px rgba(3, 1, 10, 0.6);
+      --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 48% at 80% -5%, rgba(212, 150, 48, 0.24), transparent 60%),
+        radial-gradient(ellipse 65% 45% at 12% 8%, rgba(219, 39, 119, 0.22), transparent 58%),
+        radial-gradient(ellipse 70% 55% at 50% 105%, rgba(91, 33, 182, 0.28), transparent 65%);
+      background-attachment: fixed;
+      color: var(--ink);
+      font: 15.5px/1.5 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Ambient animated background canvas + celebration canvas */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    main {
+      max-width: 1160px;
+      margin: auto;
+      padding: 16px 20px 64px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(-4deg); }
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+      color: #211508;
+      font-weight: 900;
+      font-size: 20px;
+      box-shadow: 0 8px 24px rgba(248, 213, 126, 0.36);
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text small {
+      display: block;
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    small, .muted { color: var(--muted); }
+    button, input, select { font: inherit; }
+
+    /* Buttons */
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 13px;
+      padding: 11px 17px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.2s ease, transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: rgba(58, 46, 92, 0.92);
+      transform: translateY(-1px);
+    }
+
+    button:active:not(:disabled) { transform: scale(0.965); }
+
+    button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-20deg); }
+      100% { transform: translateX(260%) skewX(-20deg); }
+    }
+
+    button.primary {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 52%, #e3a83d 100%);
+      color: #211408;
+      border-color: var(--gold-bright);
+      font-weight: 800;
+      box-shadow: 0 10px 28px rgba(248, 213, 126, 0.32);
+    }
+
+    button.primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: translateX(-140%) skewX(-20deg);
+    }
+
+    button.primary:hover:not(:disabled)::after {
+      animation: shimmerSweep 0.75s ease;
+    }
+
+    button.primary:hover:not(:disabled) {
+      box-shadow: 0 14px 34px rgba(248, 213, 126, 0.48);
+    }
+
+    button.play-btn {
+      background: linear-gradient(135deg, #1b7348, #145335);
+      border-color: rgba(74, 222, 128, 0.55);
+      color: #e4ffed;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.26);
+    }
+
+    button.play-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #228b58, #186540);
+      border-color: var(--green);
+    }
+
+    button.play-btn.playing {
+      background: linear-gradient(135deg, #874b21, #613214);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      box-shadow: 0 8px 24px rgba(248, 213, 126, 0.26);
+    }
+
+    button.stop-btn {
+      background: rgba(136, 34, 70, 0.5);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #ffe0e6;
+    }
+
+    button.stop-btn:hover:not(:disabled) {
+      background: rgba(168, 39, 84, 0.7);
+      border-color: var(--pink);
+    }
+
+    button.tv-btn {
+      background: linear-gradient(135deg, rgba(248, 213, 126, 0.2), rgba(219, 39, 119, 0.22));
+      border-color: var(--border-strong);
+      color: var(--gold-bright);
+    }
+
+    button.subtle {
+      background: transparent;
+      color: var(--muted);
+    }
+
+    button.mini {
+      padding: 6px 10px;
+      font-size: 13px;
+      border-radius: 9px;
+      gap: 4px;
+    }
+
+    button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .linkbtn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 13.5px;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .linkbtn:hover {
+      border-color: rgba(74, 222, 128, 0.55);
+      color: #b7ffd0;
+    }
+
+    .linkbtn[aria-disabled="true"] {
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    /* Compact Visual Header + Tabs */
+    .hero-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin: 0;
+      background: linear-gradient(110deg, #ffffff 20%, var(--gold-bright) 58%, var(--pink) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h2 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      letter-spacing: -0.03em;
+    }
+
+    p { margin: 0 0 10px; }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pill.gold {
+      background: rgba(248, 213, 126, 0.14);
+      border-color: rgba(248, 213, 126, 0.36);
+      color: var(--gold-bright);
+    }
+
+    /* Segmented Nav */
+    nav {
+      display: inline-flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      padding: 5px;
+      border-radius: 16px;
+      background: rgba(18, 13, 32, 0.85);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
+
+    nav button:hover:not(.active) {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.05);
+      border-color: transparent;
+      transform: none;
+    }
+
+    nav button.active {
+      background: linear-gradient(135deg, rgba(248, 213, 126, 0.24), rgba(251, 113, 133, 0.14));
+      border-color: rgba(248, 213, 126, 0.48);
+      color: var(--gold-bright);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Tab fade-in transition */
+    @keyframes tabIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-section {
+      animation: tabIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px;
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* ========== ANIMATED STAGE & TURNTABLE ========== */
+    .stage {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 22px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 85% 55% at 50% 0%, rgba(219, 39, 119, 0.24), transparent 64%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(248, 213, 126, 0.12), transparent 70%),
+        var(--panel);
+    }
+
+    /* Shockwave ring when a song locks in */
+    @keyframes shockwave {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .turntable {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      display: grid;
+      place-items: center;
+      margin: 0;
+    }
+
+    .shock-ring {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-bright);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .shock-ring.burst {
+      animation: shockwave 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Circular SVG Countdown Ring */
+    .ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+      filter: drop-shadow(0 0 10px rgba(248, 213, 126, 0.35));
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.08);
+      stroke-width: 7;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#ringGrad);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 590.62;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.12s linear;
+    }
+
+    /* Vinyl Disc */
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinFast {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.4; }
+      50% { transform: scale(1.08); opacity: 0.95; }
+    }
+
+    .disc-aura {
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(248, 213, 126, 0.38), rgba(251, 113, 133, 0.16) 55%, transparent 72%);
+      opacity: 0.2;
+      transition: opacity 0.3s ease;
+    }
+
+    .turntable.playing .disc-aura {
+      opacity: 1;
+      animation: auraPulse 1.8s ease-in-out infinite;
+    }
+
+    .disc {
+      position: relative;
+      width: 142px;
+      height: 142px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 6px solid #120d1f;
+      background:
+        conic-gradient(from 25deg,
+          rgba(255, 255, 255, 0.14) 0deg, transparent 38deg,
+          rgba(248, 213, 126, 0.12) 115deg, transparent 165deg,
+          rgba(255, 255, 255, 0.12) 235deg, transparent 290deg,
+          rgba(251, 113, 133, 0.1) 330deg, transparent 360deg),
+        repeating-radial-gradient(circle, #171226 0px, #171226 3px, #2c2345 4px, #171226 6px);
+      box-shadow: 0 14px 36px rgba(3, 1, 12, 0.8), inset 0 0 18px rgba(0, 0, 0, 0.65);
+    }
+
+    .turntable.playing .disc {
+      animation: spin 2.8s linear infinite;
+    }
+
+    .turntable.shuffling .disc {
+      animation: spinFast 0.35s linear infinite;
+    }
+
+    .disc-label {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--gold-bright), var(--gold) 55%, var(--gold-deep));
+      display: grid;
+      place-items: center;
+      color: #261607;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 0 0 4px rgba(18, 13, 31, 0.7), inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+      position: relative;
+    }
+
+    .disc-label span {
+      transform: translateY(-10px);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .disc-label::after {
+      content: "";
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #120d1f;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    }
+
+    /* Animated Turntable Tonearm */
+    .tonearm {
+      position: absolute;
+      top: 12px;
+      right: -8px;
+      width: 64px;
+      height: 118px;
+      transform-origin: 48px 18px;
+      transform: rotate(-28deg);
+      transition: transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+    }
+
+    .turntable.playing .tonearm {
+      transform: rotate(8deg);
+    }
+
+    /* Floating Music Notes rising from the vinyl while playing */
+    @keyframes noteFloat {
+      0% { transform: translate(0, 0) scale(0.6) rotate(-10deg); opacity: 0; }
+      20% { opacity: 0.95; }
+      100% { transform: translate(var(--nx, 24px), -85px) scale(1.15) rotate(16deg); opacity: 0; }
+    }
+
+    .notes-emitter {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .float-note {
+      position: absolute;
+      left: 50%;
+      top: 30%;
+      font-size: 20px;
+      color: var(--gold-bright);
+      text-shadow: 0 0 12px rgba(248, 213, 126, 0.65);
+      opacity: 0;
+    }
+
+    .turntable.playing .float-note:nth-child(1) { --nx: -42px; animation: noteFloat 2.4s ease-out infinite 0s; }
+    .turntable.playing .float-note:nth-child(2) { --nx: 38px; animation: noteFloat 2.7s ease-out infinite 0.7s; color: var(--pink); }
+    .turntable.playing .float-note:nth-child(3) { --nx: -16px; animation: noteFloat 2.2s ease-out infinite 1.3s; color: var(--cyan); }
+    .turntable.playing .float-note:nth-child(4) { --nx: 52px; animation: noteFloat 2.9s ease-out infinite 1.9s; }
+
+    /* Center Timer Badge under/over vinyl */
+    .turntable-timer {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #140f24;
+      border: 1.5px solid var(--border-strong);
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--gold-bright);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+      transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .turntable-timer.done {
+      color: var(--pink);
+      border-color: var(--pink);
+      transform: translateX(-50%) scale(1.06);
+    }
+
+    /* ========== 3D FLIP SONG CARD ========== */
+    .flip-scene {
+      width: min(100%, 540px);
+      perspective: 1100px;
+      margin-top: 4px;
+    }
+
+    .flip-card {
+      position: relative;
+      width: 100%;
+      display: grid;
+      min-height: 132px;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.is-revealed {
+      transform: rotateX(180deg);
+    }
+
+    .flip-face {
+      grid-area: 1 / 1;
+      position: relative;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .flip-front {
+      background: linear-gradient(145deg, rgba(44, 30, 74, 0.85), rgba(24, 16, 44, 0.92));
+      border: 1px solid rgba(248, 213, 126, 0.28);
+      overflow: hidden;
+    }
+
+    .flip-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 241, 201, 0.08) 50%, transparent 70%);
+      animation: shimmerSweep 3.8s ease-in-out infinite;
+    }
+
+    .flip-back {
+      transform: rotateX(180deg);
+      background: linear-gradient(145deg, rgba(248, 213, 126, 0.16), rgba(190, 48, 108, 0.18), rgba(24, 18, 42, 0.95));
+      border: 1.5px solid rgba(248, 213, 126, 0.5);
+      box-shadow: 0 12px 32px rgba(248, 213, 126, 0.14);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .mystery-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(248, 213, 126, 0.14);
+      border: 1px solid rgba(248, 213, 126, 0.34);
+      color: var(--gold-bright);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .country-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #e0f4ff;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .flag-svg {
+      width: 18px;
+      height: 12px;
+      border-radius: 2.5px;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .clue-box {
+      margin-top: 4px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(248, 213, 126, 0.1);
+      border: 1px dashed rgba(248, 213, 126, 0.38);
+      color: var(--gold-bright);
+      font-size: 14.5px;
+      line-height: 1.35;
+      max-width: 490px;
+      font-weight: 500;
+    }
+
+    .clue-box strong {
+      color: var(--gold);
+      margin-right: 4px;
+    }
+
+    .tv-flip-scene .clue-box {
+      font-size: clamp(16px, 2.2vw, 25px);
+      padding: 12px 20px;
+      max-width: 90%;
+    }
+
+    .tv-flip-scene .country-badge {
+      font-size: clamp(14px, 1.8vw, 21px);
+      padding: 6px 16px;
+    }
+
+    .tv-flip-scene .flag-svg {
+      width: 24px;
+      height: 16px;
+    }
+
+    .song-title-big {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.8vw, 38px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .song-artist-big {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+
+    /* Live 16-bar Visualizer */
+    .visualizer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      width: min(100%, 420px);
+      padding: 0 8px;
+    }
+
+    .visualizer span {
+      flex: 1;
+      max-width: 10px;
+      height: 5px;
+      border-radius: 99px;
+      background: linear-gradient(to top, var(--gold-deep), var(--gold-bright), var(--pink));
+      opacity: 0.22;
+      transition: height 0.12s ease, opacity 0.25s ease;
+    }
+
+    .visualizer.active span {
+      opacity: 0.95;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .row.center { justify-content: center; }
+
+    /* Integrated DJ Deck Controls */
+    .deck {
+      width: min(100%, 540px);
+      background: rgba(10, 7, 20, 0.72);
+      border: 1px solid rgba(255, 223, 138, 0.16);
+      border-radius: 20px;
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .deck-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .audio-status {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .audio-status.playing { color: var(--green); }
+    .audio-status.error { color: var(--pink); }
+
+    .audio-bar {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .audio-bar i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--pink));
+      transition: width 0.1s linear;
+    }
+
+    .player-settings {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 223, 138, 0.1);
+    }
+
+    .dur-pills {
+      display: inline-flex;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .dur-pills button {
+      padding: 4px 10px;
+      font-size: 12.5px;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .dur-pills button.active {
+      background: rgba(248, 213, 126, 0.22);
+      border-color: rgba(248, 213, 126, 0.45);
+      color: var(--gold-bright);
+    }
+
+    .vol-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vol-wrap input[type="range"] {
+      width: 96px;
+      padding: 0;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .toggle-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-inline input {
+      accent-color: var(--gold);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--muted);
+      opacity: 0.72;
+      margin: 0;
+    }
+
+    kbd {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-family: inherit;
+      font-size: 11.5px;
+      color: var(--gold-bright);
+    }
+
+    /* Sidebar History */
+    .progress {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+
+    .progress i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright), var(--pink));
+      border-radius: 99px;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideItem {
+      from { opacity: 0; transform: translateX(-10px) scale(0.98); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    .history {
+      max-height: 410px;
+      overflow: auto;
+      list-style: none;
+      padding: 0 4px 0 0;
+      margin: 10px 0 16px;
+    }
+
+    .history::-webkit-scrollbar { width: 6px; }
+    .history::-webkit-scrollbar-thumb {
+      background: rgba(248, 213, 126, 0.24);
+      border-radius: 99px;
+    }
+
+    .history li {
+      padding: 9px 10px;
+      margin-bottom: 7px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .history li:first-child {
+      background: rgba(248, 213, 126, 0.1);
+      border-color: rgba(248, 213, 126, 0.3);
+      animation: slideItem 0.32s ease-out;
+    }
+
+    .history b {
+      font-family: var(--font-display);
+      color: var(--gold);
+      font-size: 13.5px;
+      min-width: 28px;
+    }
+
+    .history .h-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .history span {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history small {
+      display: block;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Prize Check */
+    .check { margin-top: 18px; }
+
+    input[type="number"], input[type="search"], select {
+      background: rgba(13, 10, 24, 0.88);
+      border: 1px solid rgba(255, 223, 138, 0.24);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 13px;
+      max-width: 100%;
+    }
+
+    input[type="number"] {
+      width: 92px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    #result {
+      font-weight: 700;
+      margin: 14px 0;
+      border-radius: 15px;
+    }
+
+    #result:not(:empty) {
+      padding: 14px 18px;
+      animation: tabIn 0.25s ease-out;
+    }
+
+    #result.ok {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(248, 213, 126, 0.14));
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      color: #b7ffd0;
+    }
+
+    #result.miss {
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.38);
+      color: #ffc2cc;
+    }
+
+    @keyframes winCellPulse {
+      0%, 100% { transform: scale(1); box-shadow: inset 0 0 0 1px var(--gold), 0 0 0 rgba(248, 213, 126, 0); }
+      50% { transform: scale(1.04); box-shadow: inset 0 0 0 2px var(--gold-bright), 0 0 16px rgba(248, 213, 126, 0.45); }
+    }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .sheet { display: contents; }
+
+    .ticket {
+      border: 1px solid rgba(248, 213, 126, 0.26);
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(38, 29, 62, 0.92), rgba(20, 15, 34, 0.96));
+      padding: 14px;
+      break-inside: avoid;
+      box-shadow: 0 12px 28px rgba(4, 2, 12, 0.42);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ticket:hover {
+      border-color: rgba(248, 213, 126, 0.48);
+      transform: translateY(-2px);
+    }
+
+    .ticket-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(248, 213, 126, 0.16);
+    }
+
+    .ticket-head b {
+      font-family: var(--font-display);
+      font-size: 15.5px;
+      color: var(--gold-bright);
+    }
+
+    .ticket-num {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(248, 213, 126, 0.16);
+      border: 1px solid rgba(248, 213, 126, 0.36);
+      color: var(--gold-bright);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .cell {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(10, 7, 20, 0.5);
+      border-radius: 10px;
+      text-align: center;
+      min-height: 82px;
+      padding: 6px 4px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow-wrap: anywhere;
+      line-height: 1.14;
+      font-size: 11.5px;
+    }
+
+    .cell strong { font-size: 12px; color: var(--ink); }
+    .cell small { font-size: 10px; margin-top: 4px; color: var(--muted); }
+
+    .cell.hit {
+      background: rgba(34, 197, 94, 0.25);
+      border-color: rgba(74, 222, 128, 0.72);
+    }
+
+    .cell.hit-row {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.42), rgba(248, 213, 126, 0.32));
+      border-color: var(--gold);
+      animation: winCellPulse 1.4s ease-in-out infinite;
+    }
+
+    /* Catalog */
+    .catalog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      min-width: 230px;
+      flex: 1;
+      max-width: 320px;
+    }
+
+    .catalog {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .group {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: rgba(15, 11, 28, 0.72);
+      border-top: 3px solid var(--accent, var(--gold));
+    }
+
+    .group h3 {
+      font-family: var(--font-display);
+      margin: 0 0 12px;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17px;
+      gap: 8px;
+    }
+
+    .group h3 span {
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .group .track-item {
+      padding: 8px 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      line-height: 1.3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-radius: 9px;
+      transition: background 0.15s ease;
+    }
+
+    .group .track-item:hover { background: rgba(255, 255, 255, 0.05); }
+    .group .track-item.drawn { opacity: 0.52; }
+    .group .track-item.drawn .t-name::before {
+      content: "✓ ";
+      color: var(--green);
+    }
+
+    .group .track-item.now-playing {
+      background: rgba(34, 197, 94, 0.18);
+      opacity: 1;
+    }
+
+    .group .t-name {
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 14px;
+      display: block;
+    }
+
+    .group small { display: block; font-size: 12px; }
+
+    .track-actions {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .sp-mini {
+      color: var(--muted);
+      font-size: 12.5px;
+      text-decoration: none;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .sp-mini:hover { color: var(--green); }
+
+    /* Visual Step Cards for "Com es juga" */
+    .steps-visual {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 14px 0 22px;
+    }
+
+    .step-card {
+      background: rgba(14, 10, 26, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .step-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      background: linear-gradient(135deg, rgba(248, 213, 126, 0.2), rgba(219, 39, 119, 0.2));
+      border: 1px solid rgba(248, 213, 126, 0.34);
+    }
+
+    .step-card strong {
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: var(--gold-bright);
+    }
+
+    .step-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .tv-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, rgba(248, 213, 126, 0.14), rgba(190, 48, 108, 0.18));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px 22px;
+    }
+
+    .tv-banner h3 {
+      font-family: var(--font-display);
+      margin: 0 0 4px;
+      font-size: 19px;
+      color: var(--gold-bright);
+    }
+
+    .hidden, [hidden] { display: none !important; }
+    .hint { font-size: 13.5px; color: var(--muted); }
+    .blank { visibility: hidden; }
+
+    /* ========== MODE TELEVISOR (LIVE SHOW) ========== */
+    .tv-panel { display: none; }
+
+    .tv-mode main {
+      max-width: none;
+      padding: 0;
+      min-height: 100dvh;
+    }
+
+    .tv-mode main > :not(.tv-panel) { display: none !important; }
+
+    .tv-mode .tv-panel {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: clamp(12px, 2vh, 24px);
+      text-align: center;
+      padding: clamp(16px, 2.8vw, 34px);
+      background: transparent;
+    }
+
+    .tv-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      width: min(94vw, 1220px);
+    }
+
+    .tv-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 800;
+    }
+
+    .tv-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(12px, 1.8vh, 22px);
+      width: min(94vw, 1100px);
+    }
+
+    .tv-stage-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(20px, 4vw, 52px);
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .tv-turntable {
+      transform: scale(1.18);
+      margin: 12px;
+    }
+
+    .tv-flip-scene {
+      width: min(92vw, 620px);
+      perspective: 1200px;
+    }
+
+    .tv-flip-scene .flip-card {
+      min-height: clamp(145px, 22vh, 210px);
+    }
+
+    .tv-flip-scene .song-title-big {
+      font-size: clamp(32px, 5.4vw, 68px);
+    }
+
+    .tv-flip-scene .song-artist-big {
+      font-size: clamp(18px, 2.6vw, 32px);
+    }
+
+    .tv-count {
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: var(--gold-bright);
+      font-size: clamp(16px, 2vw, 24px);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .tv-visualizer {
+      height: 46px;
+      width: min(88vw, 560px);
+      gap: 6px;
+    }
+
+    .tv-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px 18px;
+      border-radius: 22px;
+      background: rgba(20, 15, 36, 0.8);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .tv-controls button {
+      padding: 13px 22px;
+      font-size: clamp(15px, 1.7vw, 20px);
+      border-radius: 14px;
+    }
+
+    .tv-history {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: min(94vw, 1200px);
+    }
+
+    .tv-history span {
+      padding: 6px 13px;
+      background: rgba(20, 15, 36, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: clamp(13px, 1.4vw, 18px);
+      backdrop-filter: blur(8px);
+    }
+
+    .tv-history span b {
+      color: var(--gold);
+      margin-right: 4px;
+    }
+
+    @media (max-width: 860px) {
+      .layout, .cards, .catalog { grid-template-columns: 1fr; }
+      .steps-visual { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      main { padding: 14px 12px 48px; }
+      .panel { padding: 18px; border-radius: 20px; }
+      nav { width: 100%; justify-content: space-between; }
+      nav button { flex: 1; padding: 9px 10px; font-size: 13.5px; }
+      .tv-turntable { transform: scale(0.95); }
+      .tv-history { max-height: 12vh; overflow: hidden; }
+    }
+
+    @media (max-width: 500px) {
+      .steps-visual { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    /* Clean Ink-Friendly Print Styles */
+    @media print {
+      @page { size: A4 landscape; margin: 7mm; }
+      html, body {
+        background: white !important;
+        background-image: none !important;
+        color: #111 !important;
+        color-scheme: light;
+      }
+      #bgCanvas, #fxCanvas { display: none !important; }
+      main { padding: 0 !important; max-width: none !important; }
+      .topbar, .hero-bar, nav, .no-print, #game, #catalog, #rules, .print-controls, .tv-panel {
+        display: none !important;
+      }
+      #cards { display: block !important; animation: none !important; }
+      .cards { display: block; margin: 0; }
+      .sheet {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 5mm;
+        width: 283mm;
+        height: 195mm;
+        break-after: page;
+        page-break-after: always;
+        overflow: hidden;
+      }
+      .sheet:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .ticket {
+        border: 1.5pt solid #1a1a1a;
+        background: white !important;
+        color: #111 !important;
+        border-radius: 3mm;
+        padding: 3.2mm;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        break-inside: avoid;
+        overflow: hidden;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      .ticket-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2mm;
+        margin: 0 0 2.2mm;
+        padding-bottom: 1.6mm;
+        border-bottom: 1pt solid #222;
+      }
+      .ticket-head b { font-size: 11pt; color: #111 !important; }
+      .ticket-num {
+        background: #111 !important;
+        color: white !important;
+        border: none;
+        padding: 1mm 2.8mm;
+        font-size: 9pt;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .ticket-grid {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-rows: repeat(3, minmax(0, 1fr));
+        gap: 1.2mm;
+        min-height: 0;
+      }
+      .cell {
+        border: 0.8pt solid #555;
+        border-radius: 1.2mm;
+        min-height: 0;
+        padding: 1.2mm;
+        color: #111 !important;
+        background: white !important;
+        font-size: 8.8pt;
+        overflow-wrap: anywhere;
+        line-height: 1.08;
+        overflow: hidden;
+      }
+      .cell strong { font-size: 8.8pt; color: #111 !important; }
+      .cell small { color: #444 !important; font-size: 7.3pt; margin-top: 1mm; }
+      .blank { visibility: hidden; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+  <audio id="audio" preload="auto"></audio>
+
+  <!-- Shared SVG Gradient Defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff1c9"/>
+        <stop offset="55%" stop-color="#f8d57e"/>
+        <stop offset="100%" stop-color="#fb7185"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <main>
+    <!-- TOP BAR -->
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">♫</div>
+        <div class="brand-text">
+          <strong>Quina musical</strong>
+          <small>Cap d’Any 2026</small>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <a class="linkbtn" id="playlist" target="_blank" rel="noopener">Spotify ↗</a>
+        <button id="tvOpen" class="tv-btn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          Mode televisor
+        </button>
+      </div>
+    </header>
+
+    <!-- HERO + TABS -->
+    <div class="hero-bar no-print">
+      <div class="meta-pills" style="margin-top:0">
+        <span class="pill gold">♫ Familiar · variada</span>
+        <span class="pill" id="heroMeta">90 cançons amb àudio</span>
+        <span class="pill">🎄 Especial Nadal</span>
+      </div>
+
+      <nav aria-label="Seccions">
+        <button data-tab="game" class="active" type="button">🎲 Partida</button>
+        <button data-tab="cards" type="button">🎟️ Cartrons</button>
+        <button data-tab="catalog" type="button">🎵 Cançoner</button>
+        <button data-tab="rules" type="button">✨ Guia</button>
+      </nav>
+    </div>
+
+    <!-- PARTIDA -->
+    <section id="game" class="tab-section">
+      <div class="layout">
+        <div class="panel stage">
+          <!-- Animated Vinyl Turntable + Circular Timer + Tonearm + Floating Notes -->
+          <div class="turntable" id="turntableMain">
+            <div class="disc-aura" aria-hidden="true"></div>
+            <div class="shock-ring" id="shockMain" aria-hidden="true"></div>
+
+            <svg class="ring-svg" viewBox="0 0 210 210" aria-hidden="true">
+              <circle class="ring-track" cx="105" cy="105" r="94"/>
+              <circle class="ring-progress" id="ringMain" cx="105" cy="105" r="94"/>
+            </svg>
+
+            <div class="disc" aria-hidden="true">
+              <div class="disc-label"><span>2026</span></div>
+            </div>
+
+            <!-- Tonearm SVG -->
+            <svg class="tonearm" viewBox="0 0 64 118" fill="none" aria-hidden="true">
+              <circle cx="48" cy="18" r="11" fill="#2c2345" stroke="#f8d57e" stroke-width="2.2"/>
+              <circle cx="48" cy="18" r="4" fill="#fff1c9"/>
+              <path d="M48 18 L43 74 L26 98" stroke="#d8d0ea" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="16" y="92" width="16" height="22" rx="4" transform="rotate(34 24 103)" fill="#f8d57e" stroke="#261607" stroke-width="1.5"/>
+            </svg>
+
+            <div class="notes-emitter" aria-hidden="true">
+              <span class="float-note">♪</span>
+              <span class="float-note">♫</span>
+              <span class="float-note">♩</span>
+              <span class="float-note">✦</span>
+            </div>
+
+            <div class="turntable-timer" id="timer" aria-live="polite">0:20</div>
+          </div>
+
+          <!-- 3D Flip Song Card -->
+          <div class="flip-scene">
+            <div class="flip-card" id="flipMain">
+              <!-- Hidden / Mystery Face -->
+              <div class="flip-face flip-front">
+                <div class="badge-row">
+                  <div class="mystery-badge" id="roundFront">✦ Preparats?</div>
+                  <div class="country-badge" id="countryFront" hidden></div>
+                </div>
+                <div class="song-title-big" id="mysteryTitle">Comença la quina</div>
+                <div class="clue-box" id="clueFront" hidden></div>
+                <div class="muted" id="mysterySub" style="font-size:13px">Prem el botó daurat per sortejar la primera cançó</div>
+              </div>
+              <!-- Revealed Face -->
+              <div class="flip-face flip-back">
+                <div class="badge-row">
+                  <div class="mystery-badge" id="roundBack">♫ Revelada</div>
+                  <div class="country-badge" id="countryBack" hidden></div>
+                </div>
+                <div class="song-title-big" id="songTitle">—</div>
+                <div class="song-artist-big" id="songArtist">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live 16-bar Visualizer -->
+          <div class="visualizer" id="visMain" aria-hidden="true"></div>
+
+          <!-- Main Actions (all core controls visible at a glance) -->
+          <div class="row center">
+            <button id="draw" class="primary" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+              <span id="drawLabel">Sortegem una cançó</span>
+            </button>
+            <button id="playPause" class="play-btn" type="button" disabled>▶ Reprodueix</button>
+            <button id="stopBtn" class="stop-btn" type="button" disabled>⏹ Atura</button>
+            <button id="reveal" type="button" disabled>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span id="revealLabel">Mostra títol</span>
+            </button>
+          </div>
+
+          <!-- Compact DJ Deck -->
+          <div class="deck">
+            <div class="deck-status-row">
+              <span class="audio-status" id="audioStatus">Llest per començar la festa</span>
+              <a class="sp-mini" id="spotifySong" target="_blank" rel="noopener" aria-disabled="true" title="Obre la cançó a Spotify com a suport">Spotify ↗</a>
+            </div>
+
+            <div class="audio-bar"><i id="audioBar"></i></div>
+
+            <div class="player-settings">
+              <div class="row" style="gap:8px">
+                <span>⏱</span>
+                <div class="dur-pills" id="durPills" role="group" aria-label="Durada del fragment">
+                  <button type="button" data-dur="15">15 s</button>
+                  <button type="button" data-dur="20" class="active">20 s</button>
+                  <button type="button" data-dur="25">25 s</button>
+                  <button type="button" data-dur="30">30 s</button>
+                </div>
+              </div>
+
+              <label class="vol-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <input type="range" id="volume" min="0" max="100" value="90" aria-label="Volum">
+              </label>
+            </div>
+          </div>
+
+          <div class="toggles-row">
+            <label class="toggle-inline">
+              <input type="checkbox" id="autoPlay" checked>
+              Reprodueix en sortejar
+            </label>
+            <label class="toggle-inline">
+              <input type="checkbox" id="hideByDefault" checked>
+              Amaga títol en sortejar
+            </label>
+            <label class="toggle-inline">
+              <input type="checkbox" id="autoRevealAt10" checked>
+              Mostra títol als últims 10 s
+            </label>
+          </div>
+
+          <p class="kbd-hint"><kbd>N</kbd> sorteja · <kbd>Espai</kbd> pausa/reprèn · <kbd>S</kbd> atura · <kbd>R</kbd> gira targeta</p>
+        </div>
+
+        <aside class="panel">
+          <div class="row">
+            <h2 style="margin:0">Historial</h2>
+            <span id="count" class="pill gold" style="margin-left:auto">0 / 65</span>
+          </div>
+          <div class="progress"><i id="bar" style="width:0%"></i></div>
+          <p id="status" class="muted" style="font-size:13px" aria-live="polite">Encara no ha sortit cap cançó.</p>
+          <ol class="history" id="history"></ol>
+          <div class="row">
+            <button id="undo" class="subtle mini" type="button" disabled>↩ Desfés</button>
+            <button id="reset" class="mini" type="button" style="margin-left:auto">Reinicia</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="panel check">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px">
+          <h2 style="margin:0">🏆 Comprova el premi</h2>
+          <span class="muted" style="font-size:13.5px">Cartrons 1–25</span>
+        </div>
+        <div class="row">
+          <label for="cardno" style="font-weight:600">Cartró</label>
+          <input id="cardno" type="number" min="1" max="25" value="1">
+          <button id="line" type="button">✨ Comprova línia</button>
+          <button id="bingo" class="primary" type="button">🏆 Comprova quina</button>
+        </div>
+        <div id="result" aria-live="polite"></div>
+        <div id="checkcard"></div>
+      </div>
+    </section>
+
+    <!-- CARTRONS -->
+    <section id="cards" class="tab-section" hidden>
+      <div class="panel print-controls no-print">
+        <div class="row" style="justify-content:space-between;margin-bottom:8px">
+          <h2 style="margin:0">🎟️ Cartrons de joc</h2>
+          <span class="pill gold">4 per full · A4 horitzontal</span>
+        </div>
+        <div class="row">
+          <label for="quantity" style="font-weight:600">Quantitat</label>
+          <select id="quantity">
+            <option value="25" selected>25 cartrons</option>
+            <option value="24">24 cartrons</option>
+            <option value="20">20 cartrons</option>
+            <option value="16">16 cartrons</option>
+            <option value="12">12 cartrons</option>
+            <option value="8">8 cartrons</option>
+            <option value="4">4 cartrons</option>
+            <option value="1">1 cartró</option>
+          </select>
+          <button id="printBtn" class="primary" type="button">🖨️ Imprimeix cartrons</button>
+        </div>
+        <p class="hint" id="printSummary" style="margin-top:10px;margin-bottom:0"></p>
+      </div>
+      <div class="cards" id="cardsGrid"></div>
+    </section>
+
+    <!-- CANÇONER -->
+    <section id="catalog" class="tab-section" hidden>
+      <div class="panel">
+        <div class="catalog-head">
+          <div>
+            <h2 style="margin-bottom:2px">🎵 Cançoner</h2>
+            <span class="muted" style="font-size:13.5px">Prem ▶ per provar qualsevol tema</span>
+          </div>
+          <div class="row">
+            <input id="catalogSearch" class="search-input" type="search" placeholder="Cerca cançó o artista…" aria-label="Cerca al cançoner">
+            <button id="stopCatalogAudio" class="stop-btn mini" type="button" hidden>⏹ Atura prova</button>
+            <button id="copy" type="button">📋 Copia</button>
+          </div>
+        </div>
+        <div class="catalog" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- GUIA VISUAL -->
+    <section id="rules" class="tab-section" hidden>
+      <div class="panel">
+        <h2>✨ Com es juga en 4 passos</h2>
+        <div class="steps-visual">
+          <div class="step-card">
+            <div class="step-icon">🎟️</div>
+            <strong>1. Reparteix</strong>
+            <p>Imprimeix els cartrons (4 per A4) i dona’n un a cada jugador.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">💿</div>
+            <strong>2. Sorteja</strong>
+            <p>La música sona sola dins l’app amb el títol ocult i s’atura al final.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">👀</div>
+            <strong>3. Revela</strong>
+            <p>Gira la targeta per descobrir la cançó i marcar-la al cartró.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">🏆</div>
+            <strong>4. Canta premi!</strong>
+            <p>1 fila = <b>Línia</b> · 15 caselles = <b>Quina</b>. Valida-ho amb focs artificials!</p>
+          </div>
+        </div>
+
+        <div class="tv-banner">
+          <div>
+            <h3>📺 Projecta-ho a la tele sense fer espòiler</h3>
+            <p class="muted" style="margin:0">Connecta per HDMI o Chromecast i prem <b>Mode televisor</b>. Dreceres: <kbd>N</kbd> sorteja · <kbd>Espai</kbd> pausa · <kbd>S</kbd> atura · <kbd>R</kbd> gira · <kbd>Esc</kbd> surt.</p>
+          </div>
+          <button id="tvOpenFromGuide" class="primary" type="button">Obre Mode televisor</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE TELEVISOR -->
+    <section class="tv-panel" id="tvPanel" aria-label="Mode televisor">
+      <div class="tv-top">
+        <div class="tv-brand">
+          <span class="brand-icon" aria-hidden="true">♫</span>
+          <span>Quina musical · Cap d’Any 2026</span>
+        </div>
+        <div class="row">
+          <span class="tv-count" id="tvCount">0 / 65</span>
+          <button id="tvClose" type="button">Torna al joc</button>
+        </div>
+      </div>
+
+      <div class="tv-center">
+        <div class="tv-stage-row">
+          <!-- TV Turntable -->
+          <div class="turntable tv-turntable" id="turntableTv">
+            <div class="disc-aura" aria-hidden="true"></div>
+            <div class="shock-ring" id="shockTv" aria-hidden="true"></div>
+
+            <svg class="ring-svg" viewBox="0 0 210 210" aria-hidden="true">
+              <circle class="ring-track" cx="105" cy="105" r="94"/>
+              <circle class="ring-progress" id="ringTv" cx="105" cy="105" r="94"/>
+            </svg>
+
+            <div class="disc" aria-hidden="true">
+              <div class="disc-label"><span>2026</span></div>
+            </div>
+
+            <svg class="tonearm" viewBox="0 0 64 118" fill="none" aria-hidden="true">
+              <circle cx="48" cy="18" r="11" fill="#2c2345" stroke="#f8d57e" stroke-width="2.2"/>
+              <circle cx="48" cy="18" r="4" fill="#fff1c9"/>
+              <path d="M48 18 L43 74 L26 98" stroke="#d8d0ea" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="16" y="92" width="16" height="22" rx="4" transform="rotate(34 24 103)" fill="#f8d57e" stroke="#261607" stroke-width="1.5"/>
+            </svg>
+
+            <div class="notes-emitter" aria-hidden="true">
+              <span class="float-note">♪</span>
+              <span class="float-note">♫</span>
+              <span class="float-note">♩</span>
+              <span class="float-note">✦</span>
+            </div>
+
+            <div class="turntable-timer" id="tvTimer">0:20</div>
+          </div>
+
+          <!-- TV 3D Flip Card -->
+          <div class="tv-flip-scene">
+            <div class="flip-card" id="flipTv">
+              <div class="flip-face flip-front">
+                <div class="badge-row">
+                  <div class="mystery-badge" id="tvRoundFront">✦ Preparats?</div>
+                  <div class="country-badge" id="tvCountryFront" hidden></div>
+                </div>
+                <div class="song-title-big" id="tvMysteryTitle">Comença la quina</div>
+                <div class="clue-box" id="tvClueFront" hidden></div>
+                <div class="muted" id="tvMysterySub" style="font-size:clamp(14px,1.7vw,20px)">Prem Sorteja per començar</div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="badge-row">
+                  <div class="mystery-badge" id="tvRoundBack">♫ Revelada</div>
+                  <div class="country-badge" id="tvCountryBack" hidden></div>
+                </div>
+                <div class="song-title-big" id="tvTitle">—</div>
+                <div class="song-artist-big" id="tvSub">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visualizer tv-visualizer" id="visTv" aria-hidden="true"></div>
+
+        <div class="tv-controls">
+          <button id="tvDraw" class="primary" type="button">🎲 Sorteja</button>
+          <button id="tvPlayPause" class="play-btn" type="button" disabled>▶ Reprodueix</button>
+          <button id="tvStop" class="stop-btn" type="button" disabled>⏹ Atura</button>
+          <button id="tvReveal" type="button" disabled>👀 Mostra títol</button>
+        </div>
+      </div>
+
+      <div class="tv-history" id="tvHistory"></div>
+    </section>
+  </main>
+
+  <script src="repertori.js"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "quina_musical_2026_familiar_90_v2";
+      const CARD_COUNT = 25;
+      const CARD_SIZE = 15;
+      const FADE_SECONDS = 1.5;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 94; // 590.62
+
+      const GROUP_META = {
+        "70 i 80": { icon: "🕺", color: "#f59e0b" },
+        "Anys 90": { icon: "📼", color: "#ec4899" },
+        "Anys 2000": { icon: "💿", color: "#38bdf8" },
+        "Anys 2010": { icon: "⚡", color: "#a78bfa" },
+        "Anys 2020": { icon: "✨", color: "#fb7185" },
+        "Tota la família": { icon: "🎬", color: "#4ade80" },
+        "Especial Nadal": { icon: "🎄", color: "#ef4444" }
+      };
+
+      const data = window.REPERTORI;
+      if (!data || !Array.isArray(data.groups)) {
+        document.getElementById("mysteryTitle").textContent = "Error carregant repertori.js";
+        return;
+      }
+
+      // Crisp cross-platform inline SVG mini flags (Windows doesn't render emoji flags)
+      function flagSvg(code) {
+        const flags = {
+          CAT: `<rect width="18" height="12" fill="#facc15"/><rect y="1.33" width="18" height="1.33" fill="#dc2626"/><rect y="4" width="18" height="1.33" fill="#dc2626"/><rect y="6.66" width="18" height="1.33" fill="#dc2626"/><rect y="9.33" width="18" height="1.33" fill="#dc2626"/>`,
+          ES: `<rect width="18" height="12" fill="#dc2626"/><rect y="3" width="18" height="6" fill="#facc15"/>`,
+          SE: `<rect width="18" height="12" fill="#006aa7"/><rect x="5" width="3" height="12" fill="#fecc00"/><rect y="4.5" width="18" height="3" fill="#fecc00"/>`,
+          GB: `<rect width="18" height="12" fill="#012169"/><path d="M0 0L18 12M18 0L0 12" stroke="#fff" stroke-width="2.2"/><path d="M0 0L18 12M18 0L0 12" stroke="#c8102e" stroke-width="1"/><path d="M9 0V12M0 6H18" stroke="#fff" stroke-width="3.4"/><path d="M9 0V12M0 6H18" stroke="#c8102e" stroke-width="2"/>`,
+          US: `<rect width="18" height="12" fill="#fff"/><rect y="0" width="18" height="1.5" fill="#b91c1c"/><rect y="3" width="18" height="1.5" fill="#b91c1c"/><rect y="6" width="18" height="1.5" fill="#b91c1c"/><rect y="9" width="18" height="1.5" fill="#b91c1c"/><rect y="10.8" width="18" height="1.2" fill="#b91c1c"/><rect width="8" height="6.5" fill="#1e3a8a"/>`,
+          NO: `<rect width="18" height="12" fill="#ba0c2f"/><rect x="5" width="3.4" height="12" fill="#fff"/><rect y="4.3" width="18" height="3.4" fill="#fff"/><rect x="5.9" width="1.6" height="12" fill="#00205b"/><rect y="5.2" width="18" height="1.6" fill="#00205b"/>`,
+          DK: `<rect width="18" height="12" fill="#c60c30"/><rect x="5" width="2.5" height="12" fill="#fff"/><rect y="4.75" width="18" height="2.5" fill="#fff"/>`,
+          DE: `<rect width="18" height="4" fill="#111"/><rect y="4" width="18" height="4" fill="#dd0000"/><rect y="8" width="18" height="4" fill="#ffce00"/>`,
+          IT: `<rect width="6" height="12" fill="#009246"/><rect x="6" width="6" height="12" fill="#fff"/><rect x="12" width="6" height="12" fill="#ce2b37"/>`,
+          FR: `<rect width="6" height="12" fill="#0055a4"/><rect x="6" width="6" height="12" fill="#fff"/><rect x="12" width="6" height="12" fill="#ef4135"/>`,
+          CO: `<rect width="18" height="6" fill="#fcd116"/><rect y="6" width="18" height="3" fill="#003893"/><rect y="9" width="18" height="3" fill="#ce1126"/>`,
+          AU: `<rect width="18" height="12" fill="#012169"/><rect width="8" height="6" fill="#012169"/><path d="M0 0L8 6M8 0L0 6" stroke="#fff" stroke-width="1"/><path d="M4 0V6M0 3H8" stroke="#fff" stroke-width="1.8"/><path d="M4 0V6M0 3H8" stroke="#c8102e" stroke-width="1"/><circle cx="13.5" cy="4" r="1" fill="#fff"/><circle cx="12" cy="8.5" r="1" fill="#fff"/><circle cx="15" cy="7.5" r="0.8" fill="#fff"/>`,
+          BB: `<rect width="6" height="12" fill="#00267f"/><rect x="6" width="6" height="12" fill="#ffc726"/><rect x="12" width="6" height="12" fill="#00267f"/><path d="M9 3.5V8.5M7.5 4.8L9 3.8L10.5 4.8" stroke="#000" stroke-width="1"/>`,
+          PR: `<rect width="18" height="12" fill="#fff"/><rect y="0" width="18" height="2.4" fill="#ef3340"/><rect y="4.8" width="18" height="2.4" fill="#ef3340"/><rect y="9.6" width="18" height="2.4" fill="#ef3340"/><polygon points="0,0 8.5,6 0,12" fill="#0050f0"/><circle cx="3" cy="6" r="1.4" fill="#fff"/>`,
+          CU: `<rect width="18" height="12" fill="#fff"/><rect y="0" width="18" height="2.4" fill="#002a8f"/><rect y="4.8" width="18" height="2.4" fill="#002a8f"/><rect y="9.6" width="18" height="2.4" fill="#002a8f"/><polygon points="0,0 8.5,6 0,12" fill="#cf142b"/><circle cx="3" cy="6" r="1.4" fill="#fff"/>`,
+          CA: `<rect width="4.5" height="12" fill="#d80621"/><rect x="4.5" width="9" height="12" fill="#fff"/><rect x="13.5" width="4.5" height="12" fill="#d80621"/><circle cx="9" cy="6" r="2.2" fill="#d80621"/>`,
+          KR: `<rect width="18" height="12" fill="#fff"/><circle cx="9" cy="6" r="3" fill="#cd2e3a"/><path d="M6 6A3 3 0 0 0 12 6A1.5 1.5 0 0 1 9 6A1.5 1.5 0 0 0 6 6Z" fill="#0047a0"/>`,
+          AR: `<rect width="18" height="4" fill="#75aadb"/><rect y="4" width="18" height="4" fill="#fff"/><rect y="8" width="18" height="4" fill="#75aadb"/><circle cx="9" cy="6" r="1.4" fill="#f6b40e"/>`,
+          VE: `<rect width="18" height="4" fill="#ffcc00"/><rect y="4" width="18" height="4" fill="#00247d"/><rect y="8" width="18" height="4" fill="#cf142b"/>`
+        };
+        const inner = flags[code] || `<rect width="18" height="12" fill="#3b344a"/>`;
+        return `<svg class="flag-svg" viewBox="0 0 18 12" aria-hidden="true">${inner}</svg>`;
+      }
+
+      const SONGS = [];
+      data.groups.forEach((group, groupIndex) => {
+        const meta = GROUP_META[group.name] || { icon: "♫", color: "#f8d57e" };
+        group.songs.forEach((song) => {
+          SONGS.push({
+            id: SONGS.length,
+            title: song.title,
+            artist: song.artist,
+            country: song.country || "",
+            flag: song.flag || "",
+            hint: song.hint || "",
+            url: song.url,
+            itunesId: song.itunesId || null,
+            deezerId: song.deezerId || null,
+            preview: song.preview || null,
+            group: group.name,
+            icon: meta.icon,
+            color: meta.color,
+            groupIndex
+          });
+        });
+      });
+
+      const TOTAL = SONGS.length;
+
+      // Deterministic PRNG (Mulberry32) so all 25 cards remain identical
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      function shuffle(arr, rand) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(rand() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function generateCards() {
+        const rand = mulberry32(20261231);
+        const byGroup = data.groups.map((_, gi) => SONGS.filter((s) => s.groupIndex === gi).map((s) => s.id));
+        const cards = [];
+        const signatures = new Set();
+
+        for (let n = 1; n <= CARD_COUNT; n++) {
+          let chosen = null;
+          for (let attempt = 0; attempt < 50; attempt++) {
+            const pick = new Set();
+            byGroup.forEach((ids) => pick.add(ids[Math.floor(rand() * ids.length)]));
+            const pool = shuffle(SONGS.map((s) => s.id), rand);
+            for (const id of pool) {
+              if (pick.size >= CARD_SIZE) break;
+              pick.add(id);
+            }
+            const ordered = shuffle(Array.from(pick), rand);
+            const sig = ordered.slice().sort((a, b) => a - b).join(",");
+            if (!signatures.has(sig)) {
+              signatures.add(sig);
+              chosen = ordered;
+              break;
+            }
+          }
+          cards.push({ number: n, songIds: chosen });
+        }
+        return cards;
+      }
+
+      const CARDS = generateCards();
+
+      // ========== AMBIENT FLOATING SPARKLES & CHAMPAGNE BUBBLES CANVAS ==========
+      const bgCanvas = document.getElementById("bgCanvas");
+      const bgCtx = bgCanvas.getContext("2d");
+      let bgParticles = [];
+      let isMusicEnergetic = false;
+
+      function resizeBg() {
+        bgCanvas.width = window.innerWidth;
+        bgCanvas.height = window.innerHeight;
+      }
+      resizeBg();
+      window.addEventListener("resize", resizeBg);
+
+      const BG_SYMBOLS = ["•", "•", "•", "✦", "♪", "♫"];
+      for (let i = 0; i < 42; i++) {
+        bgParticles.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: 1.5 + Math.random() * 2.5,
+          vy: 0.25 + Math.random() * 0.55,
+          vx: (Math.random() - 0.5) * 0.25,
+          alpha: 0.14 + Math.random() * 0.32,
+          phase: Math.random() * Math.PI * 2,
+          sym: BG_SYMBOLS[Math.floor(Math.random() * BG_SYMBOLS.length)],
+          color: Math.random() > 0.35 ? "#f8d57e" : (Math.random() > 0.5 ? "#fb7185" : "#c4b5fd")
+        });
+      }
+
+      function animateBg() {
+        bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+        const speedMult = isMusicEnergetic ? 2.1 : 1;
+        bgParticles.forEach((p) => {
+          p.y -= p.vy * speedMult;
+          p.phase += 0.02 * speedMult;
+          p.x += Math.sin(p.phase) * 0.3 + p.vx;
+          if (p.y < -20) {
+            p.y = bgCanvas.height + 20;
+            p.x = Math.random() * bgCanvas.width;
+          }
+          const twinkle = 0.65 + 0.35 * Math.sin(p.phase * 1.6);
+          bgCtx.save();
+          bgCtx.globalAlpha = p.alpha * twinkle * (isMusicEnergetic ? 1.35 : 1);
+          bgCtx.fillStyle = p.color;
+          if (p.sym === "•") {
+            bgCtx.beginPath();
+            bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            bgCtx.fill();
+          } else {
+            bgCtx.font = `${10 + p.r * 3}px Outfit, sans-serif`;
+            bgCtx.fillText(p.sym, p.x, p.y);
+          }
+          bgCtx.restore();
+        });
+        requestAnimationFrame(animateBg);
+      }
+      requestAnimationFrame(animateBg);
+
+      // ========== FIREWORKS + CONFETTI CELEBRATION ENGINE ==========
+      const fxCanvas = document.getElementById("fxCanvas");
+      const fxCtx = fxCanvas.getContext("2d");
+      let fxParticles = [];
+      let fxRaf = null;
+
+      function launchCelebration(type = "line") {
+        fxCanvas.width = window.innerWidth;
+        fxCanvas.height = window.innerHeight;
+        const colors = ["#fff1c9", "#f8d57e", "#fb7185", "#4ade80", "#38bdf8", "#c084fc"];
+        const bursts = type === "bingo" ? 5 : 2;
+
+        for (let b = 0; b < bursts; b++) {
+          setTimeout(() => {
+            const cx = window.innerWidth * (0.2 + Math.random() * 0.6);
+            const cy = window.innerHeight * (0.18 + Math.random() * 0.34);
+            const count = type === "bingo" ? 65 : 45;
+            for (let i = 0; i < count; i++) {
+              const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+              const speed = 3 + Math.random() * 8.5;
+              fxParticles.push({
+                kind: i % 3 === 0 ? "spark" : "confetti",
+                x: cx,
+                y: cy,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed - 2.2,
+                size: 4 + Math.random() * 5,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.28,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                life: 1
+              });
+            }
+            if (!fxRaf) animateFx();
+          }, b * 240);
+        }
+      }
+
+      function animateFx() {
+        fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+        fxParticles = fxParticles.filter((p) => p.life > 0.02 && p.y < fxCanvas.height + 30);
+        fxParticles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.kind === "spark" ? 0.14 : 0.26;
+          p.vx *= 0.985;
+          p.rot += p.vrot;
+          p.life -= p.kind === "spark" ? 0.015 : 0.0095;
+          fxCtx.save();
+          fxCtx.globalAlpha = Math.max(0, p.life);
+          fxCtx.fillStyle = p.color;
+          if (p.kind === "spark") {
+            fxCtx.shadowColor = p.color;
+            fxCtx.shadowBlur = 10;
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, p.size * 0.48, 0, Math.PI * 2);
+            fxCtx.fill();
+          } else {
+            fxCtx.translate(p.x, p.y);
+            fxCtx.rotate(p.rot);
+            fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.62);
+          }
+          fxCtx.restore();
+        });
+        if (fxParticles.length > 0) {
+          fxRaf = requestAnimationFrame(animateFx);
+        } else {
+          fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+          fxRaf = null;
+        }
+      }
+
+      // ========== STATE ==========
+      const defaultState = {
+        drawn: [],
+        revealed: false,
+        hideByDefault: true,
+        autoPlay: true,
+        autoRevealAt10: true,
+        clipDuration: 20,
+        volume: 90
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { ...defaultState };
+          const p = JSON.parse(raw);
+          const validDrawn = Array.isArray(p.drawn)
+            ? p.drawn.filter((id) => Number.isInteger(id) && id >= 0 && id < TOTAL)
+            : [];
+          const dur = [15, 20, 25, 30].includes(Number(p.clipDuration)) ? Number(p.clipDuration) : 20;
+          const vol = Number.isFinite(Number(p.volume)) ? Math.min(100, Math.max(0, Number(p.volume))) : 90;
+          return {
+            drawn: Array.from(new Set(validDrawn)),
+            revealed: Boolean(p.revealed),
+            hideByDefault: p.hideByDefault !== undefined ? Boolean(p.hideByDefault) : true,
+            autoPlay: p.autoPlay !== undefined ? Boolean(p.autoPlay) : true,
+            autoRevealAt10: p.autoRevealAt10 !== undefined ? Boolean(p.autoRevealAt10) : true,
+            clipDuration: dur,
+            volume: vol
+          };
+        } catch {
+          return { ...defaultState };
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      let state = loadState();
+
+      // DOM refs
+      const audio = document.getElementById("audio");
+      const el = {
+        heroMeta: document.getElementById("heroMeta"),
+        playlist: document.getElementById("playlist"),
+        tvOpen: document.getElementById("tvOpen"),
+        tvOpenFromGuide: document.getElementById("tvOpenFromGuide"),
+        tvClose: document.getElementById("tvClose"),
+        tabs: Array.from(document.querySelectorAll("nav button[data-tab]")),
+        sections: {
+          game: document.getElementById("game"),
+          cards: document.getElementById("cards"),
+          catalog: document.getElementById("catalog"),
+          rules: document.getElementById("rules")
+        },
+        turntableMain: document.getElementById("turntableMain"),
+        turntableTv: document.getElementById("turntableTv"),
+        shockMain: document.getElementById("shockMain"),
+        shockTv: document.getElementById("shockTv"),
+        ringMain: document.getElementById("ringMain"),
+        ringTv: document.getElementById("ringTv"),
+        flipMain: document.getElementById("flipMain"),
+        flipTv: document.getElementById("flipTv"),
+        roundFront: document.getElementById("roundFront"),
+        roundBack: document.getElementById("roundBack"),
+        countryFront: document.getElementById("countryFront"),
+        countryBack: document.getElementById("countryBack"),
+        clueFront: document.getElementById("clueFront"),
+        mysteryTitle: document.getElementById("mysteryTitle"),
+        mysterySub: document.getElementById("mysterySub"),
+        songTitle: document.getElementById("songTitle"),
+        songArtist: document.getElementById("songArtist"),
+        tvRoundFront: document.getElementById("tvRoundFront"),
+        tvRoundBack: document.getElementById("tvRoundBack"),
+        tvCountryFront: document.getElementById("tvCountryFront"),
+        tvCountryBack: document.getElementById("tvCountryBack"),
+        tvClueFront: document.getElementById("tvClueFront"),
+        tvMysteryTitle: document.getElementById("tvMysteryTitle"),
+        tvMysterySub: document.getElementById("tvMysterySub"),
+        tvTitle: document.getElementById("tvTitle"),
+        tvSub: document.getElementById("tvSub"),
+        visMain: document.getElementById("visMain"),
+        visTv: document.getElementById("visTv"),
+        draw: document.getElementById("draw"),
+        drawLabel: document.getElementById("drawLabel"),
+        reveal: document.getElementById("reveal"),
+        revealLabel: document.getElementById("revealLabel"),
+        spotifySong: document.getElementById("spotifySong"),
+        timer: document.getElementById("timer"),
+        tvTimer: document.getElementById("tvTimer"),
+        audioStatus: document.getElementById("audioStatus"),
+        audioBar: document.getElementById("audioBar"),
+        playPause: document.getElementById("playPause"),
+        stopBtn: document.getElementById("stopBtn"),
+        durPills: Array.from(document.querySelectorAll("#durPills button[data-dur]")),
+        volume: document.getElementById("volume"),
+        autoPlay: document.getElementById("autoPlay"),
+        hideByDefault: document.getElementById("hideByDefault"),
+        autoRevealAt10: document.getElementById("autoRevealAt10"),
+        count: document.getElementById("count"),
+        tvCount: document.getElementById("tvCount"),
+        bar: document.getElementById("bar"),
+        status: document.getElementById("status"),
+        history: document.getElementById("history"),
+        undo: document.getElementById("undo"),
+        reset: document.getElementById("reset"),
+        cardno: document.getElementById("cardno"),
+        line: document.getElementById("line"),
+        bingo: document.getElementById("bingo"),
+        result: document.getElementById("result"),
+        checkcard: document.getElementById("checkcard"),
+        quantity: document.getElementById("quantity"),
+        printBtn: document.getElementById("printBtn"),
+        printSummary: document.getElementById("printSummary"),
+        cardsGrid: document.getElementById("cardsGrid"),
+        catalogSearch: document.getElementById("catalogSearch"),
+        copy: document.getElementById("copy"),
+        stopCatalogAudio: document.getElementById("stopCatalogAudio"),
+        catalogGrid: document.getElementById("catalogGrid"),
+        tvDraw: document.getElementById("tvDraw"),
+        tvPlayPause: document.getElementById("tvPlayPause"),
+        tvStop: document.getElementById("tvStop"),
+        tvReveal: document.getElementById("tvReveal"),
+        tvHistory: document.getElementById("tvHistory")
+      };
+
+      // Build 18 visualizer bars for main & TV
+      const VIS_BARS = 18;
+      function buildVis(container) {
+        container.innerHTML = Array.from({ length: VIS_BARS }, () => "<span></span>").join("");
+        return Array.from(container.children);
+      }
+      const visMainBars = buildVis(el.visMain);
+      const visTvBars = buildVis(el.visTv);
+
+      el.playlist.href = data.playlist;
+      el.heroMeta.textContent = `${TOTAL} cançons amb àudio`;
+      el.volume.value = String(state.volume);
+      el.autoPlay.checked = state.autoPlay;
+      el.hideByDefault.checked = state.hideByDefault;
+      el.autoRevealAt10.checked = state.autoRevealAt10;
+
+      function syncDurPills() {
+        el.durPills.forEach((btn) => btn.classList.toggle("active", Number(btn.dataset.dur) === state.clipDuration));
+      }
+      syncDurPills();
+
+      function triggerShockwave() {
+        [el.shockMain, el.shockTv].forEach((node) => {
+          node.classList.remove("burst");
+          void node.offsetWidth;
+          node.classList.add("burst");
+        });
+      }
+
+      // JSONP helper
+      let jsonpSeq = 0;
+      function fetchJsonp(url, callbackParam = "callback") {
+        return new Promise((resolve, reject) => {
+          const cbName = `__quina_jsonp_${++jsonpSeq}_${Date.now()}`;
+          const script = document.createElement("script");
+          let settled = false;
+          const cleanup = () => {
+            try { delete window[cbName]; } catch { window[cbName] = undefined; }
+            if (script.parentNode) script.parentNode.removeChild(script);
+          };
+          const timer = setTimeout(() => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            reject(new Error("Temps d'espera exhaurit"));
+          }, 8000);
+          window[cbName] = (payload) => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            cleanup();
+            resolve(payload);
+          };
+          script.onerror = () => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            cleanup();
+            reject(new Error("Error de xarxa"));
+          };
+          const sep = url.includes("?") ? "&" : "?";
+          script.src = `${url}${sep}${callbackParam}=${cbName}`;
+          document.head.appendChild(script);
+        });
+      }
+
+      async function resolveAudioUrl(song, forceRefresh = false) {
+        if (song.deezerId && (!song._freshPreview || forceRefresh || (Date.now() - (song._freshAt || 0) > 10 * 60 * 1000))) {
+          const res = await fetchJsonp(`https://api.deezer.com/track/${song.deezerId}?output=jsonp`);
+          if (res && res.preview) {
+            song._freshPreview = res.preview;
+            song._freshAt = Date.now();
+            return res.preview;
+          }
+        }
+        if (song._freshPreview && !forceRefresh) return song._freshPreview;
+        if (song.preview && !forceRefresh) return song.preview;
+        if (song.itunesId) {
+          const res = await fetchJsonp(`https://itunes.apple.com/lookup?id=${song.itunesId}&country=ES`);
+          const item = res && Array.isArray(res.results) ? res.results[0] : null;
+          if (item && item.previewUrl) {
+            song._freshPreview = item.previewUrl;
+            song._freshAt = Date.now();
+            return item.previewUrl;
+          }
+        }
+        throw new Error("No s'ha trobat cap fragment d'àudio disponible.");
+      }
+
+      // ========== AUDIO + SYNCED RING TIMER + LIVE VISUALIZER ==========
+      let loadedSongId = null;
+      let isPreviewingOther = false;
+      let playRequestSeq = 0;
+      let playbackDone = false;
+      let rafId = null;
+      let retriedRefresh = false;
+      let isShuffling = false;
+      let autoRevealedForSongId = null;
+
+      function targetVolume() {
+        return Math.min(1, Math.max(0, state.volume / 100));
+      }
+
+      function effectiveClipLimit() {
+        const dur = Number.isFinite(audio.duration) && audio.duration > 1 ? audio.duration : 30;
+        return Math.min(state.clipDuration, dur);
+      }
+
+      function formatSeconds(sec) {
+        const whole = Math.max(0, Math.ceil(sec));
+        const m = Math.floor(whole / 60);
+        const s = whole % 60;
+        return `${m}:${String(s).padStart(2, "0")}`;
+      }
+
+      function setAudioStatus(text, kind = "") {
+        el.audioStatus.textContent = text;
+        el.audioStatus.className = kind ? `audio-status ${kind}` : "audio-status";
+      }
+
+      function updateVisualizer(playing, timeSec) {
+        el.visMain.classList.toggle("active", playing);
+        el.visTv.classList.toggle("active", playing);
+        for (let i = 0; i < VIS_BARS; i++) {
+          let h = 5;
+          if (playing) {
+            const centerWeight = 1 - Math.abs((i - (VIS_BARS - 1) / 2) / ((VIS_BARS - 1) / 2)) * 0.45;
+            const wave =
+              0.5 +
+              0.32 * Math.sin(timeSec * 8.5 + i * 0.75) +
+              0.22 * Math.cos(timeSec * 13.2 - i * 1.15);
+            h = Math.max(6, Math.min(36, Math.round(wave * centerWeight * 36)));
+          }
+          visMainBars[i].style.height = `${h}px`;
+          visTvBars[i].style.height = `${Math.round(h * 1.22)}px`;
+        }
+      }
+
+      function syncPlayerUI() {
+        const song = currentSong();
+        const hasSong = Boolean(song);
+        const limit = effectiveClipLimit();
+        const elapsed = hasSong && !isPreviewingOther && loadedSongId === song.id ? (audio.currentTime || 0) : 0;
+        const remaining = playbackDone ? 0 : Math.max(0, limit - elapsed);
+        const ratio = limit > 0 ? Math.min(1, elapsed / limit) : 0;
+        const isPlayingMain = hasSong && !isPreviewingOther && loadedSongId === song.id && !audio.paused && !audio.ended;
+
+        isMusicEnergetic = isPlayingMain;
+
+        el.timer.textContent = formatSeconds(remaining);
+        el.tvTimer.textContent = formatSeconds(remaining);
+        el.timer.classList.toggle("done", playbackDone);
+        el.tvTimer.classList.toggle("done", playbackDone);
+
+        const offset = playbackDone ? RING_CIRCUMFERENCE : RING_CIRCUMFERENCE * ratio;
+        el.ringMain.style.strokeDashoffset = String(offset);
+        el.ringTv.style.strokeDashoffset = String(offset);
+        el.audioBar.style.width = `${(playbackDone ? 1 : ratio) * 100}%`;
+
+        el.turntableMain.classList.toggle("playing", isPlayingMain);
+        el.turntableTv.classList.toggle("playing", isPlayingMain);
+        el.turntableMain.classList.toggle("shuffling", isShuffling);
+        el.turntableTv.classList.toggle("shuffling", isShuffling);
+
+        if (!isPlayingMain) updateVisualizer(false, 0);
+
+        el.playPause.disabled = !hasSong || isShuffling;
+        el.tvPlayPause.disabled = !hasSong || isShuffling;
+        el.stopBtn.disabled = !hasSong || isShuffling;
+        el.tvStop.disabled = !hasSong || isShuffling;
+
+        if (isPlayingMain) {
+          el.playPause.textContent = "⏸ Pausa";
+          el.tvPlayPause.textContent = "⏸ Pausa";
+          el.playPause.classList.add("playing");
+          el.tvPlayPause.classList.add("playing");
+        } else {
+          const playLabel = playbackDone ? "↻ Repeteix" : (elapsed > 0.2 ? "▶ Continua" : "▶ Reprodueix");
+          el.playPause.textContent = playLabel;
+          el.tvPlayPause.textContent = playLabel;
+          el.playPause.classList.remove("playing");
+          el.tvPlayPause.classList.remove("playing");
+        }
+
+        el.stopCatalogAudio.hidden = !(isPreviewingOther && !audio.paused);
+
+        const activePreviewId = isPreviewingOther && !audio.paused ? loadedSongId : -1;
+        el.catalogGrid.querySelectorAll(".track-item").forEach((item) => {
+          item.classList.toggle("now-playing", Number(item.dataset.songId) === activePreviewId);
+        });
+      }
+
+      function stopRaf() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      function tickPlayback() {
+        stopRaf();
+        if (audio.paused || audio.ended) {
+          syncPlayerUI();
+          return;
+        }
+
+        const baseVol = targetVolume();
+        const t = audio.currentTime || 0;
+
+        if (!isPreviewingOther) {
+          const limit = effectiveClipLimit();
+          const remaining = limit - t;
+
+          if (remaining <= 0.04) {
+            audio.pause();
+            audio.currentTime = limit;
+            audio.volume = baseVol;
+            playbackDone = true;
+            setAudioStatus("Fragment acabat · Pots girar la targeta o repetir");
+            syncPlayerUI();
+            return;
+          }
+
+          // Auto-reveal song title when 10 seconds remain (once per round)
+          const cur = currentSong();
+          if (
+            state.autoRevealAt10 &&
+            !state.revealed &&
+            !isShuffling &&
+            cur &&
+            loadedSongId === cur.id &&
+            autoRevealedForSongId !== cur.id &&
+            remaining <= 10.05 &&
+            remaining > 0.1
+          ) {
+            autoRevealedForSongId = cur.id;
+            state.revealed = true;
+            saveState();
+            triggerShockwave();
+            renderAll();
+          }
+
+          if (remaining < FADE_SECONDS) {
+            audio.volume = Math.max(0, baseVol * (remaining / FADE_SECONDS));
+          } else {
+            audio.volume = baseVol;
+          }
+          updateVisualizer(true, performance.now() / 1000);
+        } else {
+          audio.volume = baseVol;
+        }
+
+        syncPlayerUI();
+        rafId = requestAnimationFrame(tickPlayback);
+      }
+
+      function playSong(song, options = {}) {
+        const { fromStart = true, previewMode = false, forceRefresh = false } = options;
+        const reqId = ++playRequestSeq;
+
+        isPreviewingOther = previewMode;
+        if (!previewMode) playbackDone = false;
+        retriedRefresh = forceRefresh;
+
+        const sameSong = loadedSongId === song.id && audio.src && !forceRefresh;
+        const syncUrl = (!forceRefresh && !song.deezerId) ? (song._freshPreview || song.preview) : null;
+
+        const startPlayback = (url) => {
+          if (reqId !== playRequestSeq) return;
+          if (url) {
+            audio.pause();
+            audio.src = url;
+            loadedSongId = song.id;
+            audio.currentTime = 0;
+          } else if (fromStart || playbackDone || audio.currentTime >= effectiveClipLimit() - 0.1) {
+            audio.currentTime = 0;
+          }
+
+          audio.volume = targetVolume();
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === "function") {
+            playPromise.then(() => {
+              if (reqId !== playRequestSeq) return;
+              if (previewMode) {
+                setAudioStatus(`Provant: ${song.title} — ${song.artist}`, "playing");
+              } else {
+                setAudioStatus(`● Sonant (${state.clipDuration} s)`, "playing");
+              }
+              tickPlayback();
+            }).catch((err) => {
+              if (reqId !== playRequestSeq) return;
+              if (!forceRefresh && err && err.name !== "NotAllowedError") {
+                playSong(song, { fromStart: true, previewMode, forceRefresh: true });
+                return;
+              }
+              if (err && err.name === "NotAllowedError") {
+                setAudioStatus("Prem «▶ Reprodueix» per activar el so");
+              } else {
+                setAudioStatus("No s'ha pogut carregar l'àudio (pots obrir Spotify ↗)", "error");
+              }
+              syncPlayerUI();
+            });
+          } else {
+            tickPlayback();
+          }
+        };
+
+        if (sameSong) {
+          startPlayback(null);
+          return;
+        }
+        if (syncUrl) {
+          setAudioStatus("Carregant àudio...");
+          syncPlayerUI();
+          startPlayback(syncUrl);
+          return;
+        }
+
+        audio.pause();
+        setAudioStatus("Carregant àudio...");
+        syncPlayerUI();
+        resolveAudioUrl(song, forceRefresh)
+          .then((audioUrl) => startPlayback(audioUrl))
+          .catch(() => {
+            if (reqId !== playRequestSeq) return;
+            setAudioStatus("No s'ha pogut carregar l'àudio (pots obrir Spotify ↗)", "error");
+            syncPlayerUI();
+          });
+      }
+
+      function togglePlayPauseMain() {
+        const song = currentSong();
+        if (!song || isShuffling) return;
+
+        if (!isPreviewingOther && loadedSongId === song.id && !audio.paused && !audio.ended) {
+          audio.pause();
+          stopRaf();
+          setAudioStatus("En pausa");
+          syncPlayerUI();
+          return;
+        }
+
+        const shouldRestart = isPreviewingOther || loadedSongId !== song.id || playbackDone || audio.ended;
+        playSong(song, { fromStart: shouldRestart, previewMode: false });
+      }
+
+      function stopPlayback(silentStatus = false) {
+        playRequestSeq++;
+        stopRaf();
+        audio.pause();
+        try { audio.currentTime = 0; } catch {}
+        audio.volume = targetVolume();
+        isPreviewingOther = false;
+        playbackDone = false;
+        if (!silentStatus) {
+          setAudioStatus(currentSong() ? "Aturat · Llest per reproduir" : "Llest per començar la festa");
+        }
+        syncPlayerUI();
+      }
+
+      audio.addEventListener("ended", () => {
+        stopRaf();
+        audio.volume = targetVolume();
+        if (!isPreviewingOther) {
+          playbackDone = true;
+          setAudioStatus("Fragment acabat · Pots girar la targeta o repetir");
+        } else {
+          isPreviewingOther = false;
+          setAudioStatus(currentSong() ? "Llest per reproduir" : "Llest per començar la festa");
+        }
+        syncPlayerUI();
+      });
+
+      audio.addEventListener("error", () => {
+        if (!retriedRefresh && loadedSongId !== null && SONGS[loadedSongId]) {
+          playSong(SONGS[loadedSongId], { fromStart: true, previewMode: isPreviewingOther, forceRefresh: true });
+          return;
+        }
+        stopRaf();
+        setAudioStatus("Error carregant l'àudio (usa Spotify ↗)", "error");
+        syncPlayerUI();
+      });
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function currentSong() {
+        if (state.drawn.length === 0) return null;
+        return SONGS[state.drawn[state.drawn.length - 1]];
+      }
+
+      // Snappy roulette draw animation + instant synchronous audio preload/play
+      function drawNext() {
+        if (isShuffling || state.drawn.length >= TOTAL) return;
+        const drawnSet = new Set(state.drawn);
+        const remaining = SONGS.filter((s) => !drawnSet.has(s.id));
+        const pick = remaining[Math.floor(Math.random() * remaining.length)];
+
+        stopPlayback(true);
+        isShuffling = true;
+        autoRevealedForSongId = null;
+
+        // Reset card to front face during roulette spin
+        el.flipMain.classList.remove("is-revealed");
+        el.flipTv.classList.remove("is-revealed");
+        el.countryFront.hidden = true;
+        el.tvCountryFront.hidden = true;
+        el.clueFront.hidden = true;
+        el.tvClueFront.hidden = true;
+        el.draw.disabled = true;
+        el.tvDraw.disabled = true;
+        el.reveal.disabled = true;
+        el.tvReveal.disabled = true;
+        syncPlayerUI();
+
+        // Start playback immediately inside the user click gesture if autoPlay is on!
+        // That guarantees mobile & desktop browsers never block audio!
+        if (state.autoPlay) {
+          playSong(pick, { fromStart: true, previewMode: false });
+        }
+
+        const groupsList = Object.entries(GROUP_META);
+        let tick = 0;
+        const roulette = setInterval(() => {
+          const [gName, gMeta] = groupsList[tick % groupsList.length];
+          el.roundFront.textContent = `${gMeta.icon} ${gName}`;
+          el.tvRoundFront.textContent = `${gMeta.icon} ${gName}`;
+          el.mysteryTitle.textContent = "Sortejant…";
+          el.tvMysteryTitle.textContent = "Sortejant…";
+          el.mysterySub.textContent = "Preparant el vinil!";
+          el.tvMysterySub.textContent = "Preparant el vinil!";
+          tick++;
+        }, 75);
+
+        setTimeout(() => {
+          clearInterval(roulette);
+          isShuffling = false;
+          state.drawn.push(pick.id);
+          state.revealed = !state.hideByDefault;
+          saveState();
+
+          el.result.textContent = "";
+          el.result.className = "";
+          el.checkcard.innerHTML = "";
+          triggerShockwave();
+          renderAll();
+
+          if (!state.autoPlay) {
+            setAudioStatus("Cançó a punt · Prem «▶ Reprodueix»");
+            syncPlayerUI();
+          }
+        }, 520);
+      }
+
+      function toggleReveal() {
+        if (isShuffling || state.drawn.length === 0) return;
+        state.revealed = !state.revealed;
+        saveState();
+        renderAll();
+      }
+
+      function undoLast() {
+        if (isShuffling || state.drawn.length === 0) return;
+        stopPlayback(true);
+        state.drawn.pop();
+        state.revealed = state.drawn.length > 0;
+        loadedSongId = null;
+        autoRevealedForSongId = null;
+        saveState();
+        renderAll();
+        setAudioStatus(currentSong() ? "S'ha desfet l'última cançó" : "Llest per començar la festa");
+        syncPlayerUI();
+      }
+
+      function resetGame() {
+        if (isShuffling) return;
+        if (state.drawn.length > 0 && !confirm("Vols reiniciar la partida i esborrar l'historial de cançons sortejades?")) {
+          return;
+        }
+        stopPlayback(true);
+        state.drawn = [];
+        state.revealed = false;
+        loadedSongId = null;
+        autoRevealedForSongId = null;
+        saveState();
+        el.result.textContent = "";
+        el.result.className = "";
+        el.checkcard.innerHTML = "";
+        renderAll();
+        setAudioStatus("Llest per començar la festa");
+        syncPlayerUI();
+      }
+
+      function setSpotifyLink(anchor, url) {
+        if (url) {
+          anchor.href = url;
+          anchor.removeAttribute("aria-disabled");
+        } else {
+          anchor.removeAttribute("href");
+          anchor.setAttribute("aria-disabled", "true");
+        }
+      }
+
+      function renderStageAndTV() {
+        const count = state.drawn.length;
+        const pct = (count / TOTAL) * 100;
+        const song = currentSong();
+        const finished = count >= TOTAL;
+
+        el.count.textContent = `${count} / ${TOTAL}`;
+        el.tvCount.textContent = `${count} / ${TOTAL}`;
+        el.bar.style.width = `${pct}%`;
+        el.hideByDefault.checked = state.hideByDefault;
+        el.autoPlay.checked = state.autoPlay;
+        el.autoRevealAt10.checked = state.autoRevealAt10;
+
+        el.draw.disabled = finished || isShuffling;
+        el.tvDraw.disabled = finished || isShuffling;
+        el.drawLabel.textContent = finished ? "Fi del repertori!" : (count === 0 ? "Sortegem una cançó" : "Següent cançó");
+        el.tvDraw.textContent = finished ? "Fi del repertori!" : "🎲 Sorteja";
+        el.undo.disabled = count === 0 || isShuffling;
+
+        if (!song) {
+          el.flipMain.classList.remove("is-revealed");
+          el.flipTv.classList.remove("is-revealed");
+          el.roundFront.textContent = "✦ Preparats?";
+          el.tvRoundFront.textContent = "✦ Preparats?";
+          el.countryFront.hidden = true;
+          el.countryBack.hidden = true;
+          el.tvCountryFront.hidden = true;
+          el.tvCountryBack.hidden = true;
+          el.clueFront.hidden = true;
+          el.tvClueFront.hidden = true;
+          el.mysteryTitle.textContent = "Comença la quina";
+          el.tvMysteryTitle.textContent = "Comença la quina";
+          el.mysterySub.textContent = "Prem el botó daurat per sortejar la primera cançó";
+          el.tvMysterySub.textContent = "Prem Sorteja per començar";
+          el.reveal.disabled = true;
+          el.revealLabel.textContent = "Mostra títol";
+          el.tvReveal.disabled = true;
+          el.tvReveal.textContent = "👀 Mostra títol";
+          setSpotifyLink(el.spotifySong, null);
+        } else {
+          const badgeTxt = `${song.icon} Ronda ${count} · ${song.group}`;
+          el.roundFront.textContent = badgeTxt;
+          el.roundBack.textContent = badgeTxt;
+          el.tvRoundFront.textContent = badgeTxt;
+          el.tvRoundBack.textContent = badgeTxt;
+
+          if (song.country) {
+            const cHtml = `${flagSvg(song.flag)}<span>${escapeHtml(song.country)}</span>`;
+            el.countryFront.innerHTML = cHtml;
+            el.countryBack.innerHTML = cHtml;
+            el.tvCountryFront.innerHTML = cHtml;
+            el.tvCountryBack.innerHTML = cHtml;
+            el.countryFront.hidden = false;
+            el.countryBack.hidden = false;
+            el.tvCountryFront.hidden = false;
+            el.tvCountryBack.hidden = false;
+          } else {
+            el.countryFront.hidden = true;
+            el.countryBack.hidden = true;
+            el.tvCountryFront.hidden = true;
+            el.tvCountryBack.hidden = true;
+          }
+
+          if (song.hint) {
+            const clueHtml = `<strong>💡 Pista:</strong> ${escapeHtml(song.hint)}`;
+            el.clueFront.innerHTML = clueHtml;
+            el.tvClueFront.innerHTML = clueHtml;
+            el.clueFront.hidden = false;
+            el.tvClueFront.hidden = false;
+          } else {
+            el.clueFront.hidden = true;
+            el.tvClueFront.hidden = true;
+          }
+
+          el.mysteryTitle.textContent = "Quina cançó és?";
+          el.tvMysteryTitle.textContent = "Quina cançó és?";
+          el.mysterySub.textContent = state.autoRevealAt10
+            ? "El títol es revelarà automàticament quan faltin 10 s"
+            : "Escolta el vinil i gira la targeta per descobrir-la";
+          el.tvMysterySub.textContent = state.autoRevealAt10
+            ? "El títol apareixerà als últims 10 segons!"
+            : "Escolta el fragment!";
+
+          el.songTitle.textContent = song.title;
+          el.songArtist.textContent = song.artist;
+          el.tvTitle.textContent = song.title;
+          el.tvSub.textContent = song.artist;
+
+          el.flipMain.classList.toggle("is-revealed", state.revealed);
+          el.flipTv.classList.toggle("is-revealed", state.revealed);
+
+          el.reveal.disabled = false;
+          el.tvReveal.disabled = false;
+          el.revealLabel.textContent = state.revealed ? "Amaga títol" : "Mostra títol";
+          el.tvReveal.textContent = state.revealed ? "🙈 Amaga títol" : "👀 Mostra títol";
+          setSpotifyLink(el.spotifySong, song.url);
+        }
+
+        if (count === 0) {
+          el.status.textContent = "Encara no ha sortit cap cançó.";
+          el.history.innerHTML = "";
+          el.tvHistory.innerHTML = "";
+        } else {
+          el.status.textContent = `${count} sortejades · ${TOTAL - count} pendents`;
+          const items = [];
+          const tvChips = [];
+          for (let i = count - 1; i >= 0; i--) {
+            const s = SONGS[state.drawn[i]];
+            const isLatestHidden = i === count - 1 && !state.revealed;
+            const labelTitle = isLatestHidden ? "Cançó oculta" : escapeHtml(s.title);
+            const labelArtist = isLatestHidden ? `${s.icon} ${escapeHtml(s.group)}` : `${s.icon} ${escapeHtml(s.artist)}`;
+
+            items.push(
+              `<li>` +
+                `<b>#${i + 1}</b>` +
+                `<div class="h-info"><span>${labelTitle}</span><small>${labelArtist}</small></div>` +
+                (isLatestHidden
+                  ? ""
+                  : `<button class="mini play-btn" type="button" data-play-id="${s.id}" title="Torna a escoltar">▶</button>`) +
+              `</li>`
+            );
+
+            if (!isLatestHidden && tvChips.length < 7) {
+              tvChips.push(`<span><b>#${i + 1}</b> ${escapeHtml(s.title)}</span>`);
+            }
+          }
+          el.history.innerHTML = items.join("");
+          el.tvHistory.innerHTML = tvChips.join("");
+        }
+
+        syncPlayerUI();
+      }
+
+      function renderTicketHtml(card, options = {}) {
+        const drawnSet = options.drawnSet || null;
+        const winRows = options.winRows || new Set();
+        const numStr = String(card.number).padStart(2, "0");
+
+        const cells = card.songIds.map((id, idx) => {
+          const s = SONGS[id];
+          const rowIdx = Math.floor(idx / 5);
+          const colIdx = idx % 5;
+          const isHit = drawnSet ? drawnSet.has(id) : false;
+          const isWinRow = winRows.has(rowIdx);
+          const cls = isHit ? (isWinRow ? "cell hit hit-row" : "cell hit") : "cell";
+          const delayStyle = isWinRow ? ` style="animation-delay:${colIdx * 0.12}s"` : "";
+          return `<div class="${cls}"${delayStyle}><strong>${escapeHtml(s.title)}</strong><small>${escapeHtml(s.artist)}</small></div>`;
+        }).join("");
+
+        return (
+          `<article class="ticket">` +
+            `<div class="ticket-head">` +
+              `<b>♫ QUINA MUSICAL · CAP D’ANY 2026</b>` +
+              `<span class="ticket-num">CARTRÓ ${numStr}</span>` +
+            `</div>` +
+            `<div class="ticket-grid">${cells}</div>` +
+          `</article>`
+        );
+      }
+
+      function checkPrize(type) {
+        const num = parseInt(el.cardno.value, 10);
+        if (isNaN(num) || num < 1 || num > CARD_COUNT) {
+          el.result.textContent = `Introdueix un número de cartró entre 1 i ${CARD_COUNT}.`;
+          el.result.className = "miss";
+          el.checkcard.innerHTML = "";
+          return;
+        }
+
+        const card = CARDS[num - 1];
+        const drawnSet = new Set(state.drawn);
+        const rows = [
+          card.songIds.slice(0, 5),
+          card.songIds.slice(5, 10),
+          card.songIds.slice(10, 15)
+        ];
+
+        const completedRows = [];
+        rows.forEach((row, idx) => {
+          if (row.every((id) => drawnSet.has(id))) completedRows.push(idx);
+        });
+
+        const totalHits = card.songIds.filter((id) => drawnSet.has(id)).length;
+        const winRows = new Set(completedRows);
+
+        if (type === "line") {
+          if (completedRows.length > 0) {
+            const rowNames = completedRows.map((r) => r + 1).join(", ");
+            el.result.textContent = `🎉 LÍNIA VÀLIDA! Cartró ${String(num).padStart(2, "0")} — fila completa: ${rowNames} (${totalHits}/15 encerts).`;
+            el.result.className = "ok";
+            launchCelebration("line");
+          } else {
+            el.result.textContent = `Encara no hi ha cap fila completa al cartró ${String(num).padStart(2, "0")} (${totalHits}/15 encerts).`;
+            el.result.className = "miss";
+          }
+        } else {
+          if (totalHits === CARD_SIZE) {
+            el.result.textContent = `🏆 QUINA VÀLIDA! El cartró ${String(num).padStart(2, "0")} té totes les 15 cançons!`;
+            el.result.className = "ok";
+            launchCelebration("bingo");
+          } else {
+            el.result.textContent = `Encara falta per a quina al cartró ${String(num).padStart(2, "0")}: ${totalHits} de ${CARD_SIZE} cançons sortejades.`;
+            el.result.className = "miss";
+          }
+        }
+
+        el.checkcard.innerHTML = renderTicketHtml(card, { drawnSet, winRows });
+      }
+
+      function renderCards() {
+        const qty = parseInt(el.quantity.value, 10) || CARD_COUNT;
+        const subset = CARDS.slice(0, qty);
+        const sheets = Math.ceil(subset.length / 4);
+        el.printSummary.textContent = `${subset.length} ${subset.length === 1 ? "cartró" : "cartrons"} · ${sheets} ${sheets === 1 ? "full" : "fulls"} A4 horitzontal (escala 100%, sense capçaleres ni peus).`;
+
+        const html = [];
+        for (let i = 0; i < subset.length; i += 4) {
+          const chunk = subset.slice(i, i + 4);
+          let sheetHtml = `<div class="sheet">`;
+          chunk.forEach((card) => { sheetHtml += renderTicketHtml(card); });
+          for (let pad = chunk.length; pad < 4; pad++) {
+            sheetHtml += `<article class="ticket blank" aria-hidden="true"></article>`;
+          }
+          sheetHtml += `</div>`;
+          html.push(sheetHtml);
+        }
+        el.cardsGrid.innerHTML = html.join("");
+      }
+
+      function renderCatalog() {
+        const query = (el.catalogSearch.value || "").trim().toLowerCase();
+        const drawnSet = new Set(state.drawn);
+        const html = data.groups.map((group) => {
+          const meta = GROUP_META[group.name] || { icon: "♫", color: "#f8d57e" };
+          const filtered = group.songs.filter((s) => {
+            if (!query) return true;
+            return s.title.toLowerCase().includes(query) || s.artist.toLowerCase().includes(query) || group.name.toLowerCase().includes(query);
+          });
+          if (filtered.length === 0) return "";
+
+          const items = filtered.map((s) => {
+            const match = SONGS.find((x) => x.title === s.title && x.artist === s.artist);
+            const isDrawn = match && drawnSet.has(match.id);
+            return (
+              `<div class="track-item${isDrawn ? " drawn" : ""}" data-song-id="${match.id}">` +
+                `<div>` +
+                  `<span class="t-name">${escapeHtml(s.title)}</span>` +
+                  `<small style="display:inline-flex;align-items:center;gap:5px">${flagSvg(s.flag)} ${escapeHtml(s.artist)} · ${escapeHtml(s.country || "")}</small>` +
+                `</div>` +
+                `<div class="track-actions">` +
+                  `<button class="mini play-btn" type="button" data-play-id="${match.id}" title="Escolta fragment">▶</button>` +
+                  `<a class="sp-mini" href="${escapeHtml(s.url)}" target="_blank" rel="noopener" title="Obre a Spotify">↗</a>` +
+                `</div>` +
+              `</div>`
+            );
+          }).join("");
+
+          return (
+            `<div class="group" style="--accent:${meta.color}">` +
+              `<h3>${meta.icon} ${escapeHtml(group.name)} <span>${filtered.length}</span></h3>` +
+              items +
+            `</div>`
+          );
+        }).join("");
+
+        el.catalogGrid.innerHTML = html || `<p class="muted">No s'ha trobat cap cançó amb «${escapeHtml(query)}».</p>`;
+        syncPlayerUI();
+      }
+
+      function renderAll() {
+        renderStageAndTV();
+        renderCatalog();
+      }
+
+      function setTab(tabName) {
+        el.tabs.forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabName));
+        Object.entries(el.sections).forEach(([key, sec]) => {
+          sec.hidden = key !== tabName;
+        });
+      }
+
+      el.tabs.forEach((btn) => btn.addEventListener("click", () => setTab(btn.dataset.tab)));
+
+      function openTV() {
+        document.body.classList.add("tv-mode");
+        if (document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      }
+
+      function closeTV() {
+        document.body.classList.remove("tv-mode");
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      }
+
+      el.tvOpen.addEventListener("click", openTV);
+      el.tvOpenFromGuide.addEventListener("click", openTV);
+      el.tvClose.addEventListener("click", closeTV);
+
+      el.draw.addEventListener("click", drawNext);
+      el.tvDraw.addEventListener("click", drawNext);
+      el.reveal.addEventListener("click", toggleReveal);
+      el.tvReveal.addEventListener("click", toggleReveal);
+      el.playPause.addEventListener("click", togglePlayPauseMain);
+      el.tvPlayPause.addEventListener("click", togglePlayPauseMain);
+      el.stopBtn.addEventListener("click", () => stopPlayback(false));
+      el.tvStop.addEventListener("click", () => stopPlayback(false));
+      el.stopCatalogAudio.addEventListener("click", () => stopPlayback(false));
+      el.undo.addEventListener("click", undoLast);
+      el.reset.addEventListener("click", resetGame);
+
+      el.durPills.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.clipDuration = parseInt(btn.dataset.dur, 10) || 20;
+          saveState();
+          playbackDone = false;
+          syncDurPills();
+          syncPlayerUI();
+        });
+      });
+
+      el.volume.addEventListener("input", () => {
+        state.volume = parseInt(el.volume.value, 10);
+        audio.volume = targetVolume();
+        saveState();
+      });
+
+      el.autoPlay.addEventListener("change", () => {
+        state.autoPlay = el.autoPlay.checked;
+        saveState();
+      });
+
+      el.hideByDefault.addEventListener("change", () => {
+        state.hideByDefault = el.hideByDefault.checked;
+        saveState();
+      });
+
+      el.autoRevealAt10.addEventListener("change", () => {
+        state.autoRevealAt10 = el.autoRevealAt10.checked;
+        saveState();
+        renderStageAndTV();
+      });
+
+      el.catalogSearch.addEventListener("input", renderCatalog);
+
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-play-id]");
+        if (!btn) return;
+        const id = parseInt(btn.dataset.playId, 10);
+        if (!Number.isInteger(id) || !SONGS[id]) return;
+        if (isPreviewingOther && loadedSongId === id && !audio.paused) {
+          stopPlayback(false);
+          return;
+        }
+        playSong(SONGS[id], { fromStart: true, previewMode: true });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key === "Escape" && document.body.classList.contains("tv-mode")) {
+          closeTV();
+          return;
+        }
+        if (e.code === "Space") {
+          e.preventDefault();
+          togglePlayPauseMain();
+        } else if (e.key === "n" || e.key === "N") {
+          drawNext();
+        } else if (e.key === "r" || e.key === "R") {
+          toggleReveal();
+        } else if (e.key === "s" || e.key === "S") {
+          stopPlayback(false);
+        }
+      });
+
+      el.line.addEventListener("click", () => checkPrize("line"));
+      el.bingo.addEventListener("click", () => checkPrize("bingo"));
+      el.quantity.addEventListener("change", renderCards);
+      el.printBtn.addEventListener("click", () => window.print());
+
+      el.copy.addEventListener("click", async () => {
+        const lines = data.groups.map((g) =>
+          `${g.name}\n` + g.songs.map((s) => `- ${s.title} — ${s.artist}`).join("\n")
+        ).join("\n\n");
+        try {
+          await navigator.clipboard.writeText(lines);
+          const prev = el.copy.textContent;
+          el.copy.textContent = "✓ Copiat!";
+          setTimeout(() => { el.copy.textContent = prev; }, 2000);
+        } catch {
+          alert("No s'ha pogut copiar automàticament al porta-retalls.");
+        }
+      });
+
+      renderCards();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
