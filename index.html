@@ -1821,6 +1821,17 @@
       animation: voicePop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    .voice-alert-card.is-quina {
+      background:
+        radial-gradient(ellipse 85% 55% at 50% 0%, rgba(250, 204, 21, 0.38), transparent 65%),
+        linear-gradient(155deg, rgba(64, 34, 18, 0.97), rgba(28, 14, 42, 0.99));
+      border-color: #ffe89e;
+      box-shadow:
+        0 30px 95px rgba(0, 0, 0, 0.8),
+        0 0 85px rgba(250, 204, 21, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+    }
+
     .voice-alert-badge {
       display: inline-flex;
       align-items: center;
@@ -2347,7 +2358,7 @@
             </label>
           </div>
 
-          <p class="kbd-hint"><kbd>N</kbd> sorteja · <kbd>Espai</kbd> pausa/reprèn · <kbd>S</kbd> atura · <kbd>R</kbd> gira targeta · <kbd>L</kbd> avís línia</p>
+          <p class="kbd-hint"><kbd>N</kbd> sorteja · <kbd>Espai</kbd> pausa/reprèn · <kbd>S</kbd> atura · <kbd>R</kbd> gira targeta · <kbd>L</kbd>/<kbd>Q</kbd> avís línia/quina</p>
         </div>
 
         <aside class="panel">
@@ -4188,6 +4199,8 @@
           stopPlayback(false);
         } else if (e.key === "l" || e.key === "L") {
           triggerVoiceCallout("linia", "drecera de teclat L");
+        } else if (e.key === "q" || e.key === "Q") {
+          triggerVoiceCallout("quina", "drecera de teclat Q");
         }
       });
 
@@ -5284,7 +5297,7 @@
           } else if (voiceHoldUntilDraw) {
             labelSpan.textContent = "⏸ Veu en pausa";
           } else {
-            labelSpan.textContent = "🎙️ Escoltant «Línia»";
+            labelSpan.textContent = "🎙️ Escoltant «Línia / Quina»";
           }
         });
       }
@@ -5298,8 +5311,16 @@
           .replace(/\s+/g, " ")
           .trim();
         if (!clean) return null;
+
+        // Check "Quina!" / "Bingo!" first (filtering out Catalan questions like "quina cançó és?")
+        if (/\b(bingo|kina|kinas|kines)\b/.test(clean)) return "quina";
+        if (/\b(quina|quines|quinas)\b/.test(clean)) {
+          const isCatalanQuestion = /\bquina\s+(canco|es|era|son|musica|pista|hora|fila|linia|linea|banda|grup|pel|serie|decada|pena|rabia|llastima|sort|por|cosa|passada|broma|gracia|meravella|bogeria|festa|canya|veu|lletra)\b/.test(clean);
+          if (!isCatalanQuestion) return "quina";
+        }
+
+        // Check "Línia!" / "Línea!"
         if (/\b(linia|linea|linies|lineas|linias)\b/.test(clean)) return "linia";
-        if (/\b(quina|bingo)\b/.test(clean)) return "quina";
         return null;
       }
 
@@ -5414,7 +5435,12 @@
         voiceAlertOpen = true;
         stopVoiceRecognitionEngine();
 
-        el.voiceAlertBadge.textContent = "🛑 Aplicació aturada automàticament";
+        const alertCard = el.voiceAlertOverlay.querySelector(".voice-alert-card");
+        if (alertCard) alertCard.classList.toggle("is-quina", isQuina);
+
+        el.voiceAlertBadge.textContent = isQuina
+          ? "🏆 QUINA CANTADA · APLICACIÓ ATURADA"
+          : "🛑 Aplicació aturada automàticament";
         el.voiceAlertIcon.textContent = isQuina ? "🏆" : "🎉";
         el.voiceAlertTitle.textContent = isQuina ? "Han cantat quina!" : "Han cantat línia!";
         el.voiceAlertSub.innerHTML =
@@ -5465,7 +5491,7 @@
           startVoiceRecognitionEngine();
         }
         if (audio.paused && !isAutoNextPending() && !voiceHoldUntilDraw) {
-          setAudioStatus("🎙️ Detector de veu actiu · Si algú canta «Línia!» s'atura sol", "playing");
+          setAudioStatus("🎙️ Detector de veu actiu · Si algú canta «Línia!» o «Quina!» s'atura sol", "playing");
         }
       }
 
