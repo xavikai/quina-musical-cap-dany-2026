@@ -1893,6 +1893,107 @@
       width: 100%;
     }
 
+    /* ========== CAST / TRANSMET A LA TELE ========== */
+    .cast-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(167, 139, 250, 0.2));
+      border-color: rgba(56, 189, 248, 0.48);
+      color: #e2f5ff;
+    }
+
+    .cast-btn:hover {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(167, 139, 250, 0.3));
+      border-color: rgba(56, 189, 248, 0.78);
+    }
+
+    .cast-btn.live {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.28), rgba(56, 189, 248, 0.28));
+      border-color: rgba(74, 222, 128, 0.75);
+      color: #d8ffe5;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+    }
+
+    .cast-modal-backdrop {
+      z-index: 10040;
+    }
+
+    .cast-actions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .cast-option-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 15px;
+    }
+
+    .cast-tip-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 13px;
+      line-height: 1.45;
+      color: #d9f2ff;
+    }
+
+    .cast-feedback {
+      font-size: 13.5px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(248, 213, 126, 0.12);
+      border: 1px solid rgba(248, 213, 126, 0.36);
+      color: var(--gold-bright);
+    }
+
+    /* TV Receiver Mode (?tv=XXXX): clean spoiler-free live display */
+    body.tv-receiver .tv-controls,
+    body.tv-receiver #tvVoiceToggleBtn,
+    body.tv-receiver #tvRoomOpenBtn,
+    body.tv-receiver #tvCastOpenBtn,
+    body.tv-receiver #tvClose,
+    body.tv-receiver .voice-alert-actions {
+      display: none !important;
+    }
+
+    .tv-receiver-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    body.tv-receiver .tv-receiver-bar {
+      display: inline-flex;
+    }
+
+    .tv-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      color: #c8ffda;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .tv-live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+    }
+
     @media (max-width: 680px) {
       .room-modal-grid { grid-template-columns: 1fr; justify-items: center; }
     }
@@ -2207,6 +2308,10 @@
       <div class="topbar-actions">
         <button id="voiceToggleBtn" class="mini voice-btn" type="button" title="Activa el micròfon: si algú canta Línia o Quina, s'atura la partida automàticament"><span class="mic-dot" aria-hidden="true"></span><span>🎙️ Veu: OFF</span></button>
         <button id="roomOpenBtn" class="mini" type="button" title="Obre una sala amb QR perquè els mòbils rebin cartrons únics">📡 Sala QR</button>
+        <button id="castOpenBtn" class="mini cast-btn" type="button" title="Transmet la partida en directe a la tele (Chromecast, Smart TV o HDMI)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a9 9 0 0 1 8 8"/><path d="M2 16a5 5 0 0 1 4 4"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg>
+          <span>Transmet</span>
+        </button>
         <a class="linkbtn" id="playlist" target="_blank" rel="noopener">Spotify ↗</a>
         <button id="tvOpen" class="tv-btn" type="button">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
@@ -2547,8 +2652,17 @@
         <div class="row">
           <span class="tv-count" id="tvCount">0 / 90</span>
           <button id="tvVoiceToggleBtn" class="mini voice-btn" type="button" title="Detector de veu per a Línia o Quina"><span class="mic-dot" aria-hidden="true"></span><span>🎙️ Veu: OFF</span></button>
+          <button id="tvCastOpenBtn" class="mini cast-btn" type="button" title="Transmet a la tele (Chromecast, Smart TV o HDMI)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a9 9 0 0 1 8 8"/><path d="M2 16a5 5 0 0 1 4 4"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg>
+            <span>Transmet</span>
+          </button>
           <button id="tvRoomOpenBtn" class="mini" type="button">📲 QR Sala</button>
           <button id="tvClose" type="button">Torna al joc</button>
+          <div class="tv-receiver-bar" id="tvReceiverBar">
+            <span class="tv-live-pill" id="tvReceiverStatus"><span class="tv-live-dot" aria-hidden="true"></span><span>En directe</span></span>
+            <button id="tvReceiverSoundBtn" class="mini" type="button">🔇 So TV: OFF</button>
+            <button id="tvReceiverFullscreenBtn" class="mini" type="button">⛶ Pantalla completa</button>
+          </div>
         </div>
       </div>
 
@@ -2693,6 +2807,51 @@
         <button id="voiceResumeDrawBtn" class="primary hero-draw attention" type="button">⏭ Sortegem cançó</button>
         <button id="voiceCheckCardBtn" class="play-btn" type="button">🏆 Comprova cartró</button>
         <button id="voiceDismissOnlyBtn" class="subtle" type="button">Tanca (mantén aturat)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TRANSMET A LA TELE (CHROMECAST / SMART TV / HDMI 2A PANTALLA) -->
+  <div class="modal-backdrop cast-modal-backdrop no-print" id="castModal" hidden role="dialog" aria-modal="true" aria-labelledby="castModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="castModalTitle" style="margin:0;display:flex;align-items:center;gap:9px">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a9 9 0 0 1 8 8"/><path d="M2 16a5 5 0 0 1 4 4"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg>
+            Transmet a la tele
+          </h2>
+          <span class="muted" id="castStatusText" style="font-size:13.5px">Sincronització en directe preparada</span>
+        </div>
+        <button id="castCloseBtn" class="mini" type="button">✕ Tanca</button>
+      </div>
+
+      <div class="room-modal-grid">
+        <div class="qr-card">
+          <div class="qr-box" id="castQrBox"></div>
+          <div class="qr-code-big" id="castCodeDisplay">----</div>
+          <small style="color:#444;font-weight:600;text-align:center">Obre a la Smart TV o tablet</small>
+        </div>
+
+        <div class="cast-actions-col">
+          <button id="castNativeBtn" class="primary cast-option-btn" type="button">
+            📡 Envia a Chromecast / Tele sense fils
+          </button>
+          <button id="castPopupBtn" class="play-btn cast-option-btn" type="button">
+            🪟 Obre finestra TV (per a HDMI o 2a pantalla)
+          </button>
+          <div class="row">
+            <button id="castCopyLinkBtn" class="mini" type="button">📋 Copia enllaç TV</button>
+            <button id="castHereTvBtn" class="mini tv-btn" type="button">📺 Mode tele aquí</button>
+            <button id="castNewCodeBtn" class="subtle mini" type="button">🔄 Nou codi</button>
+          </div>
+          <div class="cast-feedback" id="castFeedback" hidden></div>
+          <div class="cast-tip-box" id="castBrowserTip">
+            <strong>Consell ràpid Chromecast / AirPlay:</strong><br>
+            • <b>Chrome / Edge (PC):</b> Menú <b>⋮</b> → <b>Desar i compartir</b> → <b>Transmet…</b> i tria la tele.<br>
+            • <b>iPhone / Mac (AirPlay):</b> Centre de control → <b>Duplicar pantalla</b>.<br>
+            • <b>Sense cables (Smart TV):</b> obre l’enllaç copiat o escaneja el QR a la tele: es sincronitza en directe sense espòilers!
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -2896,7 +3055,10 @@
       let fxParticles = [];
       let fxRaf = null;
 
-      function launchCelebration(type = "line") {
+      function launchCelebration(type = "line", fromRemote = false) {
+        if (!fromRemote && typeof notifyTvCelebration === "function") {
+          notifyTvCelebration(type);
+        }
         fxCanvas.width = window.innerWidth;
         fxCanvas.height = window.innerHeight;
         const colors = ["#fff1c9", "#f8d57e", "#fb7185", "#4ade80", "#38bdf8", "#c084fc"];
@@ -3223,6 +3385,11 @@
       let autoNextTargetAt = 0;
       let voiceHoldUntilDraw = false;
       let voiceAlertOpen = false;
+      let lastVoiceAlertKind = "linia";
+      let lastVoiceAlertHeard = "";
+      let tvReceiverMode = false;
+      let broadcastTvState = () => {};
+      let notifyTvCelebration = () => {};
 
       function isAutoNextPending() {
         return autoNextTimeoutId !== null;
@@ -3330,6 +3497,7 @@
       }
 
       function syncPlayerUI() {
+        if (tvReceiverMode) return;
         const song = currentSong();
         const hasSong = Boolean(song);
         const limit = effectiveClipLimit();
@@ -3404,6 +3572,8 @@
         el.catalogGrid.querySelectorAll(".track-item").forEach((item) => {
           item.classList.toggle("now-playing", Number(item.dataset.songId) === activePreviewId);
         });
+
+        broadcastTvState(false);
       }
 
       function stopRaf() {
@@ -4079,6 +4249,7 @@
       function renderAll() {
         renderStageAndTV();
         renderCatalog();
+        broadcastTvState(true);
       }
 
       function setTab(tabName) {
@@ -4180,6 +4351,10 @@
       document.addEventListener("keydown", (e) => {
         const tag = (e.target && e.target.tagName) || "";
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key === "Escape" && !document.getElementById("castModal").hidden) {
+          document.getElementById("castModal").hidden = true;
+          return;
+        }
         if (e.key === "Escape" && voiceAlertOpen) {
           hideVoiceAlert(false);
           return;
@@ -4613,9 +4788,13 @@
 
       // Check URL parameter ?sala=XXXX, ?cartro=XX, or ?mode=cartro
       const urlParams = new URLSearchParams(window.location.search);
+      const paramTv = (urlParams.get("tv") || "").trim().toUpperCase();
       const paramSala = (urlParams.get("sala") || "").trim().toUpperCase();
       const paramCard = parseInt(urlParams.get("cartro"), 10);
-      if (paramSala) {
+      if (paramTv) {
+        tvReceiverMode = true;
+        document.body.classList.add("tv-mode", "tv-receiver");
+      } else if (paramSala) {
         setTab("mycard");
       } else if (Number.isInteger(paramCard) && paramCard >= 1 && paramCard <= CARD_COUNT) {
         myCardState.cardNumber = paramCard;
@@ -4740,9 +4919,9 @@
 
         return {
           get client() { return currentClient; },
-          publish(topic, obj) {
+          publish(topic, obj, opts = {}) {
             if (currentClient && currentClient.connected) {
-              currentClient.publish(topic, JSON.stringify(obj), { qos: 1 });
+              currentClient.publish(topic, JSON.stringify(obj), { qos: 1, ...opts });
               return true;
             }
             return false;
@@ -5433,6 +5612,8 @@
         stopPlayback(true);
         voiceHoldUntilDraw = true;
         voiceAlertOpen = true;
+        lastVoiceAlertKind = kind;
+        lastVoiceAlertHeard = heardText || "";
         stopVoiceRecognitionEngine();
 
         const alertCard = el.voiceAlertOverlay.querySelector(".voice-alert-card");
@@ -5465,6 +5646,7 @@
         );
         syncVoiceButtons();
         syncPlayerUI();
+        broadcastTvState(true);
         playAttentionChime(isQuina);
         launchCelebration(isQuina ? "bingo" : "line");
       }
@@ -5516,6 +5698,466 @@
       });
 
       syncVoiceButtons();
+
+      // ========== TV CAST / TRANSMET A LA TELE (CHROMECAST + HDMI POPOUT + SMART TV LIVE SYNC) ==========
+      const TV_CAST_KEY = "quina_musical_2026_tv_cast_v1";
+      const castEl = {
+        openBtn: document.getElementById("castOpenBtn"),
+        tvOpenBtn: document.getElementById("tvCastOpenBtn"),
+        modal: document.getElementById("castModal"),
+        closeBtn: document.getElementById("castCloseBtn"),
+        statusText: document.getElementById("castStatusText"),
+        qrBox: document.getElementById("castQrBox"),
+        codeDisplay: document.getElementById("castCodeDisplay"),
+        nativeBtn: document.getElementById("castNativeBtn"),
+        popupBtn: document.getElementById("castPopupBtn"),
+        copyLinkBtn: document.getElementById("castCopyLinkBtn"),
+        hereTvBtn: document.getElementById("castHereTvBtn"),
+        newCodeBtn: document.getElementById("castNewCodeBtn"),
+        feedback: document.getElementById("castFeedback"),
+        receiverStatus: document.getElementById("tvReceiverStatus"),
+        receiverSoundBtn: document.getElementById("tvReceiverSoundBtn"),
+        receiverFsBtn: document.getElementById("tvReceiverFullscreenBtn")
+      };
+
+      function loadTvCastCode() {
+        try {
+          const saved = (localStorage.getItem(TV_CAST_KEY) || "").trim().toUpperCase();
+          if (saved.length >= 3 && saved.length <= 8) return saved;
+        } catch {}
+        const fresh = randomRoomCode();
+        try { localStorage.setItem(TV_CAST_KEY, fresh); } catch {}
+        return fresh;
+      }
+
+      let tvCastCode = loadTvCastCode();
+      let tvCastActive = false;
+      let tvCastConn = null;
+      let tvBroadcastChannel = null;
+      let tvHeartbeatTimer = null;
+      let tvLastBroadcastSig = "";
+      let tvCelebrationSeq = 0;
+      let tvLastCelebration = null;
+
+      function getTvCastUrl(code, preferSameOrigin = false) {
+        const isLocal = location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost";
+        const base = (preferSameOrigin && location.protocol !== "file:")
+          ? (location.origin + location.pathname)
+          : (isLocal ? PUBLIC_APP_URL : (location.origin + location.pathname));
+        const u = new URL(base);
+        u.searchParams.set("tv", code);
+        return u.toString();
+      }
+
+      function syncCastButtons() {
+        [castEl.openBtn, castEl.tvOpenBtn].filter(Boolean).forEach((btn) => {
+          btn.classList.toggle("live", tvCastActive);
+          const sp = btn.querySelector("span");
+          if (sp) sp.textContent = tvCastActive ? `TV ${tvCastCode}` : "Transmet";
+        });
+      }
+
+      function showCastFeedback(msg) {
+        if (!msg) {
+          castEl.feedback.hidden = true;
+          castEl.feedback.textContent = "";
+          return;
+        }
+        castEl.feedback.textContent = msg;
+        castEl.feedback.hidden = false;
+      }
+
+      function renderCastQr() {
+        castEl.codeDisplay.textContent = tvCastCode;
+        castEl.qrBox.innerHTML = "";
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData(getTvCastUrl(tvCastCode, false));
+          qr.make();
+          castEl.qrBox.innerHTML = qr.createSvgTag({ cellSize: 5, margin: 0, scalable: true });
+        }
+      }
+
+      function buildTvSnapshot() {
+        const song = currentSong();
+        const hasSong = Boolean(song);
+        const isPlayingMain = hasSong && !isPreviewingOther && loadedSongId === song.id && !audio.paused && !audio.ended;
+        const elapsed = hasSong && !isPreviewingOther && loadedSongId === song.id ? (audio.currentTime || 0) : 0;
+        return {
+          type: "tv_state",
+          sentAt: Date.now(),
+          drawn: state.drawn.slice(),
+          revealed: state.revealed,
+          clipDuration: state.clipDuration,
+          autoRevealAt10: state.autoRevealAt10,
+          isShuffling: isShuffling,
+          isPlaying: isPlayingMain,
+          elapsed: Math.round(elapsed * 100) / 100,
+          playbackDone: playbackDone,
+          autoNextTargetAt: autoNextTargetAt || 0,
+          voiceAlert: voiceAlertOpen ? {
+            kind: lastVoiceAlertKind,
+            heardText: lastVoiceAlertHeard
+          } : null,
+          celebration: tvLastCelebration
+        };
+      }
+
+      broadcastTvState = function (force = false) {
+        if (tvReceiverMode || !tvCastActive) return;
+        const snap = buildTvSnapshot();
+        const sig = JSON.stringify([
+          snap.drawn.length,
+          snap.drawn[snap.drawn.length - 1],
+          snap.revealed,
+          snap.clipDuration,
+          snap.isShuffling,
+          snap.isPlaying,
+          snap.playbackDone,
+          snap.autoNextTargetAt,
+          snap.voiceAlert ? snap.voiceAlert.kind : "",
+          snap.celebration ? snap.celebration.seq : 0
+        ]);
+        if (!force && sig === tvLastBroadcastSig) return;
+        tvLastBroadcastSig = sig;
+
+        if (tvBroadcastChannel) {
+          try { tvBroadcastChannel.postMessage(snap); } catch {}
+        }
+        if (tvCastConn) {
+          tvCastConn.publish(`${TOPIC_PREFIX}/tv/${tvCastCode}/state`, snap, { retain: true });
+        }
+      };
+
+      notifyTvCelebration = function (type) {
+        if (tvReceiverMode) return;
+        tvLastCelebration = { seq: ++tvCelebrationSeq, type };
+        broadcastTvState(true);
+      };
+
+      function startTvBroadcast() {
+        if (tvReceiverMode) return;
+        tvCastActive = true;
+        syncCastButtons();
+        renderCastQr();
+
+        if (tvBroadcastChannel) {
+          try { tvBroadcastChannel.close(); } catch {}
+          tvBroadcastChannel = null;
+        }
+        if (typeof window.BroadcastChannel === "function") {
+          try {
+            tvBroadcastChannel = new BroadcastChannel(`quina_tv_${tvCastCode}`);
+            tvBroadcastChannel.onmessage = (ev) => {
+              if (ev.data && ev.data.type === "tv_hello") {
+                broadcastTvState(true);
+              }
+            };
+          } catch {}
+        }
+
+        if (tvCastConn) {
+          tvCastConn.close();
+          tvCastConn = null;
+        }
+        castEl.statusText.textContent = "Connectant canal de TV en directe…";
+        tvCastConn = connectMqttWithFailover(
+          (client) => {
+            castEl.statusText.textContent = `🟢 Transmetent en directe · Canal TV ${tvCastCode}`;
+            client.subscribe(`${TOPIC_PREFIX}/tv/${tvCastCode}/hello`, { qos: 0 });
+            broadcastTvState(true);
+          },
+          (topic, msg) => {
+            if (msg && msg.type === "tv_hello") {
+              broadcastTvState(true);
+            }
+          },
+          (status, text) => {
+            if (status === "error") {
+              castEl.statusText.textContent = "🟡 Mode local actiu (finestra HDMI / 2a pantalla)";
+            } else if (status === "connecting") {
+              castEl.statusText.textContent = text;
+            }
+          }
+        );
+
+        if (tvHeartbeatTimer) clearInterval(tvHeartbeatTimer);
+        tvHeartbeatTimer = setInterval(() => {
+          if (!tvCastActive) return;
+          const song = currentSong();
+          const isPlayingMain = Boolean(song && !isPreviewingOther && loadedSongId === song.id && !audio.paused && !audio.ended);
+          if (isPlayingMain) broadcastTvState(true);
+        }, 3000);
+
+        broadcastTvState(true);
+      }
+
+      function openCastModal() {
+        showCastFeedback("");
+        castEl.modal.hidden = false;
+        if (!tvCastActive) {
+          startTvBroadcast();
+        } else {
+          renderCastQr();
+          broadcastTvState(true);
+        }
+      }
+
+      castEl.openBtn.addEventListener("click", openCastModal);
+      castEl.tvOpenBtn.addEventListener("click", openCastModal);
+      castEl.closeBtn.addEventListener("click", () => { castEl.modal.hidden = true; });
+      castEl.modal.addEventListener("click", (e) => {
+        if (e.target === castEl.modal) castEl.modal.hidden = true;
+      });
+
+      castEl.nativeBtn.addEventListener("click", async () => {
+        if (!tvCastActive) startTvBroadcast();
+        const castUrl = getTvCastUrl(tvCastCode, false);
+        const PresReq = window.PresentationRequest;
+        if (typeof PresReq === "function") {
+          try {
+            showCastFeedback("Cercant Chromecast o pantalles sense fils a la xarxa Wi-Fi…");
+            const req = new PresReq([castUrl]);
+            const conn = await req.start();
+            showCastFeedback("🟢 Connectat a la tele! El joc s'està transmetent en directe.");
+            broadcastTvState(true);
+            conn.onterminate = () => {
+              showCastFeedback("Transmissió aturada des de la tele.");
+            };
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") {
+              showCastFeedback("Selecció cancel·lada. Si no apareix la tele, usa Menú ⋮ → Transmet… a Chrome/Edge o obre l'enllaç TV.");
+              return;
+            }
+          }
+        }
+        showCastFeedback(
+          "Per enviar aquesta pantalla al Chromecast des de Chrome/Edge: prem Menú ⋮ (dalt a la dreta) → «Desar i compartir» → «Transmet…». També pots obrir la finestra TV o escanejar el QR a la Smart TV!"
+        );
+      });
+
+      castEl.popupBtn.addEventListener("click", () => {
+        if (!tvCastActive) startTvBroadcast();
+        const localUrl = getTvCastUrl(tvCastCode, true);
+        const win = window.open(localUrl, "quina_tv_screen", "width=1280,height=760,noopener=no");
+        if (!win) {
+          showCastFeedback("El navegador ha blocat la finestra emergent. Permet finestres emergents o copia l'enllaç TV.");
+        } else {
+          showCastFeedback("🪟 Finestra TV oberta! Arrossega-la a la tele (HDMI) o transmet només aquella pestanya.");
+          setTimeout(() => broadcastTvState(true), 700);
+          setTimeout(() => broadcastTvState(true), 1600);
+        }
+      });
+
+      castEl.copyLinkBtn.addEventListener("click", async () => {
+        const url = getTvCastUrl(tvCastCode, false);
+        try {
+          await navigator.clipboard.writeText(url);
+          castEl.copyLinkBtn.textContent = "✓ Enllaç TV copiat!";
+          setTimeout(() => { castEl.copyLinkBtn.textContent = "📋 Copia enllaç TV"; }, 2200);
+        } catch {
+          window.prompt("Copia aquest enllaç i obre'l a la Smart TV:", url);
+        }
+      });
+
+      castEl.hereTvBtn.addEventListener("click", () => {
+        castEl.modal.hidden = true;
+        openTV();
+      });
+
+      castEl.newCodeBtn.addEventListener("click", () => {
+        tvCastCode = randomRoomCode();
+        try { localStorage.setItem(TV_CAST_KEY, tvCastCode); } catch {}
+        startTvBroadcast();
+        showCastFeedback(`Nou canal TV creat: ${tvCastCode}`);
+      });
+
+      // --- TV RECEIVER ENGINE (WHEN OPENED WITH ?tv=XXXX) ---
+      if (tvReceiverMode) {
+        let remoteTvState = null;
+        let tvReceiverSoundOn = false;
+        let tvReceiverLastCelebSeq = 0;
+        let tvReceiverPlayedSongId = null;
+        let tvReceiverRaf = null;
+
+        const setReceiverBadge = (txt) => {
+          const sp = castEl.receiverStatus && castEl.receiverStatus.querySelector("span:last-child");
+          if (sp) sp.textContent = txt;
+        };
+
+        setReceiverBadge(`Connectant TV ${paramTv}…`);
+        requestWakeLock();
+
+        castEl.receiverFsBtn.addEventListener("click", () => {
+          if (document.fullscreenElement) {
+            document.exitFullscreen().catch(() => {});
+          } else if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+        });
+
+        castEl.receiverSoundBtn.addEventListener("click", () => {
+          tvReceiverSoundOn = !tvReceiverSoundOn;
+          castEl.receiverSoundBtn.textContent = tvReceiverSoundOn ? "🔊 So TV: ON" : "🔇 So TV: OFF";
+          castEl.receiverSoundBtn.classList.toggle("playing", tvReceiverSoundOn);
+          if (!tvReceiverSoundOn) {
+            audio.pause();
+            tvReceiverPlayedSongId = null;
+          } else if (remoteTvState && remoteTvState.isPlaying) {
+            syncTvReceiverAudio(remoteTvState, true);
+          }
+        });
+
+        function syncTvReceiverAudio(snap, forceSeek = false) {
+          if (!tvReceiverSoundOn) return;
+          const song = currentSong();
+          if (!song || !snap.isPlaying || snap.playbackDone || snap.voiceAlert) {
+            audio.pause();
+            return;
+          }
+          const driftElapsed = Math.max(0, (snap.elapsed || 0) + Math.max(0, Date.now() - (snap.sentAt || Date.now())) / 1000);
+          if (driftElapsed >= (snap.clipDuration || 20) - 0.3) {
+            audio.pause();
+            return;
+          }
+          const sameTrack = tvReceiverPlayedSongId === song.id && audio.src;
+          if (!sameTrack) {
+            tvReceiverPlayedSongId = song.id;
+            resolveAudioUrl(song, false).then((url) => {
+              if (!tvReceiverSoundOn || !remoteTvState || !remoteTvState.isPlaying) return;
+              audio.src = url;
+              audio.volume = targetVolume();
+              const startAt = Math.max(0, (remoteTvState.elapsed || 0) + Math.max(0, Date.now() - (remoteTvState.sentAt || Date.now())) / 1000);
+              audio.currentTime = Math.min(startAt, Math.max(0, (remoteTvState.clipDuration || 20) - 0.5));
+              audio.play().catch(() => {});
+            }).catch(() => {});
+          } else {
+            if (forceSeek || Math.abs((audio.currentTime || 0) - driftElapsed) > 1.2) {
+              try { audio.currentTime = driftElapsed; } catch {}
+            }
+            if (audio.paused) audio.play().catch(() => {});
+          }
+        }
+
+        function tvReceiverTick() {
+          if (!remoteTvState) {
+            tvReceiverRaf = requestAnimationFrame(tvReceiverTick);
+            return;
+          }
+          const snap = remoteTvState;
+          const limit = snap.clipDuration || 20;
+          const now = Date.now();
+          let elapsed = snap.elapsed || 0;
+          if (snap.isPlaying && !snap.playbackDone && !snap.voiceAlert) {
+            elapsed = Math.min(limit, elapsed + Math.max(0, now - (snap.sentAt || now)) / 1000);
+          }
+          const done = snap.playbackDone || (snap.isPlaying && elapsed >= limit - 0.04);
+          const remaining = done ? 0 : Math.max(0, limit - elapsed);
+          const ratio = limit > 0 ? Math.min(1, elapsed / limit) : 0;
+          const playingNow = Boolean(snap.isPlaying && !done && !snap.voiceAlert && !snap.isShuffling);
+
+          const autoNextLeft = (snap.autoNextTargetAt && snap.autoNextTargetAt > now && !snap.voiceAlert)
+            ? Math.max(1, Math.ceil((snap.autoNextTargetAt - now) / 1000))
+            : 0;
+
+          isMusicEnergetic = playingNow;
+          el.tvTimer.textContent = autoNextLeft ? `⏭ ${autoNextLeft} s` : formatSeconds(remaining);
+          el.tvTimer.classList.toggle("done", done && !autoNextLeft);
+          el.tvTimer.classList.toggle("countdown", Boolean(autoNextLeft));
+
+          const offset = done ? RING_CIRCUMFERENCE : RING_CIRCUMFERENCE * ratio;
+          el.ringTv.style.strokeDashoffset = String(offset);
+          el.turntableTv.classList.toggle("playing", playingNow);
+          el.turntableTv.classList.toggle("shuffling", Boolean(snap.isShuffling));
+          updateVisualizer(playingNow, performance.now() / 1000);
+
+          if (tvReceiverSoundOn && done && !audio.paused) {
+            audio.pause();
+          }
+          tvReceiverRaf = requestAnimationFrame(tvReceiverTick);
+        }
+
+        function applyRemoteTvState(snap) {
+          if (!snap || snap.type !== "tv_state") return;
+          const prevDrawnLen = state.drawn.length;
+          const prevRevealed = state.revealed;
+
+          remoteTvState = snap;
+          state.drawn = Array.isArray(snap.drawn)
+            ? snap.drawn.filter((id) => Number.isInteger(id) && id >= 0 && id < TOTAL)
+            : [];
+          state.revealed = Boolean(snap.revealed);
+          state.clipDuration = [15, 20, 25, 30].includes(Number(snap.clipDuration)) ? Number(snap.clipDuration) : 20;
+          state.autoRevealAt10 = snap.autoRevealAt10 !== undefined ? Boolean(snap.autoRevealAt10) : true;
+          isShuffling = Boolean(snap.isShuffling);
+
+          renderStageAndTV();
+
+          if (state.drawn.length !== prevDrawnLen || (state.revealed && !prevRevealed)) {
+            triggerShockwave();
+          }
+
+          // Mirror full-screen Voice Alert ("Han cantat línia!" / "Han cantat quina!")
+          if (snap.voiceAlert) {
+            const isQuina = snap.voiceAlert.kind === "quina";
+            const wasOpen = !el.voiceAlertOverlay.hidden;
+            const alertCard = el.voiceAlertOverlay.querySelector(".voice-alert-card");
+            if (alertCard) alertCard.classList.toggle("is-quina", isQuina);
+            el.voiceAlertBadge.textContent = isQuina
+              ? "🏆 QUINA CANTADA · APLICACIÓ ATURADA"
+              : "🛑 Aplicació aturada automàticament";
+            el.voiceAlertIcon.textContent = isQuina ? "🏆" : "🎉";
+            el.voiceAlertTitle.textContent = isQuina ? "Han cantat quina!" : "Han cantat línia!";
+            el.voiceAlertSub.innerHTML =
+              "L’aplicació s’ha aturat per comprovar el cartró. Atents a la validació!";
+            el.voiceAlertQuote.hidden = true;
+            el.voiceAlertOverlay.hidden = false;
+            if (!wasOpen) {
+              if (tvReceiverSoundOn) playAttentionChime(isQuina);
+              launchCelebration(isQuina ? "bingo" : "line", true);
+            }
+          } else {
+            el.voiceAlertOverlay.hidden = true;
+          }
+
+          if (snap.celebration && snap.celebration.seq > tvReceiverLastCelebSeq) {
+            tvReceiverLastCelebSeq = snap.celebration.seq;
+            launchCelebration(snap.celebration.type || "line", true);
+          }
+
+          setReceiverBadge(`En directe · TV ${paramTv}`);
+          syncTvReceiverAudio(snap, false);
+        }
+
+        // 1) Instant local BroadcastChannel (for HDMI / 2nd window in same browser)
+        if (typeof window.BroadcastChannel === "function") {
+          try {
+            const bc = new BroadcastChannel(`quina_tv_${paramTv}`);
+            bc.onmessage = (ev) => applyRemoteTvState(ev.data);
+            bc.postMessage({ type: "tv_hello" });
+          } catch {}
+        }
+
+        // 2) Cross-device MQTT WSS (for Smart TV / tablet / Chromecast receiver)
+        connectMqttWithFailover(
+          (client) => {
+            setReceiverBadge(`En directe · TV ${paramTv}`);
+            client.subscribe(`${TOPIC_PREFIX}/tv/${paramTv}/state`, { qos: 1 });
+            client.publish(`${TOPIC_PREFIX}/tv/${paramTv}/hello`, JSON.stringify({ type: "tv_hello" }), { qos: 0 });
+          },
+          (topic, msg) => {
+            applyRemoteTvState(msg);
+          },
+          (status) => {
+            if (status === "error" && !remoteTvState) {
+              setReceiverBadge(`Esperant senyal TV ${paramTv}…`);
+            }
+          }
+        );
+
+        tvReceiverRaf = requestAnimationFrame(tvReceiverTick);
+      }
 
       renderCards();
       renderMyCard(false);
