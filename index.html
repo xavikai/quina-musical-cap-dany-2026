@@ -1507,6 +1507,204 @@
       margin-top: 14px;
     }
 
+    /* ========== ONLINE ROOM MODAL, QR & PLAYER JOIN ========== */
+    .room-join-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(248, 213, 126, 0.1));
+      border: 1px solid rgba(56, 189, 248, 0.34);
+    }
+
+    .room-join-box input[type="text"] {
+      background: rgba(13, 10, 24, 0.9);
+      border: 1px solid rgba(255, 223, 138, 0.28);
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 10px 13px;
+    }
+
+    .code-input {
+      width: 118px;
+      text-transform: uppercase;
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-align: center;
+    }
+
+    .name-input {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .room-connected-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+    }
+
+    .room-connected-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #c5ffd8;
+      font-size: 14.5px;
+    }
+
+    .room-msg {
+      width: 100%;
+      font-size: 13px;
+      color: var(--gold-bright);
+    }
+
+    .room-msg.err { color: var(--pink); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(6, 4, 14, 0.8);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      overflow: auto;
+    }
+
+    .modal-card {
+      width: min(100%, 720px);
+      background: #181229;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+      animation: tabIn 0.22s ease-out;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .room-modal-grid {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .qr-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .qr-box {
+      width: 196px;
+      height: 196px;
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-code-big {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: 0.2em;
+      color: #151026;
+      line-height: 1;
+      padding-left: 0.2em;
+    }
+
+    .players-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      max-height: 210px;
+      overflow: auto;
+      margin: 10px 0 14px;
+    }
+
+    .player-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .player-chip b {
+      color: var(--gold-bright);
+      font-family: var(--font-display);
+    }
+
+    .player-chip button {
+      padding: 2px 6px;
+      font-size: 11px;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.16);
+      border-color: transparent;
+      color: var(--pink);
+    }
+
+    .claim-toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 10002;
+      max-width: min(92vw, 390px);
+      background: linear-gradient(145deg, #2b1d45, #18112b);
+      border: 2px solid var(--gold-bright);
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72), 0 0 30px rgba(248, 213, 126, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      animation: tabIn 0.25s ease-out;
+    }
+
+    .claim-toast strong {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--gold-bright);
+    }
+
+    @media (max-width: 680px) {
+      .room-modal-grid { grid-template-columns: 1fr; justify-items: center; }
+    }
+
     /* Fullscreen distraction-free mobile player mode */
     body.player-focus .topbar,
     body.player-focus .hero-bar {
@@ -1815,6 +2013,7 @@
       </div>
 
       <div class="topbar-actions">
+        <button id="roomOpenBtn" class="mini" type="button" title="Obre una sala amb QR perquè els mòbils rebin cartrons únics">📡 Sala QR</button>
         <a class="linkbtn" id="playlist" target="_blank" rel="noopener">Spotify ↗</a>
         <button id="tvOpen" class="tv-btn" type="button">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
@@ -1997,8 +2196,25 @@
     <!-- EL MEU CARTRÓ (MODE ONLINE MÒBIL) -->
     <section id="mycard" class="tab-section" hidden>
       <div class="panel">
-        <div class="player-card-bar">
+        <!-- Connexió a sala online (cartró únic garantit) -->
+        <div class="room-join-box" id="playerJoinBox">
+          <span style="font-weight:700;font-size:14px;color:var(--gold-bright)">📡 Sala online:</span>
+          <input id="joinRoomCode" class="code-input" type="text" maxlength="6" placeholder="CODI" aria-label="Codi de la sala">
+          <input id="joinPlayerName" class="name-input" type="text" maxlength="24" placeholder="El teu nom (ex. Laia)" aria-label="El teu nom">
+          <button id="joinRoomBtn" class="primary mini" type="button">Entra i rep cartró únic</button>
+          <div class="room-msg" id="playerRoomMsg" hidden></div>
+        </div>
+
+        <div class="room-connected-bar" id="playerConnectedBox" hidden>
+          <span class="room-connected-info" id="playerRoomBadge">🟢 Connectat</span>
           <div class="row">
+            <button id="playerSwapCardBtn" class="mini" type="button">🔄 Canvia de cartró</button>
+            <button id="playerLeaveRoomBtn" class="subtle mini" type="button">Surt</button>
+          </div>
+        </div>
+
+        <div class="player-card-bar">
+          <div class="row" id="manualCardControls">
             <div class="card-stepper" aria-label="Selector de número de cartró">
               <button id="myCardPrev" type="button" title="Cartró anterior">−</button>
               <input id="myCardNum" type="number" min="1" max="80" value="1" aria-label="Número de cartró">
@@ -2007,7 +2223,7 @@
             <button id="myCardRandom" class="primary mini" type="button">🎲 A l’atzar</button>
             <button id="myCardShare" class="mini" type="button">🔗 Comparteix</button>
           </div>
-          <div class="row">
+          <div class="row" style="margin-left:auto">
             <span class="pill gold" id="myCardScore">0 / 15 marcades</span>
             <button id="myCardFocus" class="mini tv-btn" type="button">⛶ Pantalla neta</button>
           </div>
@@ -2126,7 +2342,8 @@
           <span>Quina musical · Cap d’Any 2026</span>
         </div>
         <div class="row">
-          <span class="tv-count" id="tvCount">0 / 65</span>
+          <span class="tv-count" id="tvCount">0 / 90</span>
+          <button id="tvRoomOpenBtn" class="mini" type="button">📲 QR Sala</button>
           <button id="tvClose" type="button">Torna al joc</button>
         </div>
       </div>
@@ -2200,9 +2417,67 @@
 
       <div class="tv-history" id="tvHistory"></div>
     </section>
+    <!-- MODAL SALA ONLINE (HOST QR + JUGADORS) -->
+    <div class="modal-backdrop no-print" id="roomModal" hidden role="dialog" aria-modal="true" aria-label="Sala online amb QR">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <h2 style="margin:0">📡 Sala online · Cartrons únics</h2>
+            <span class="muted" id="roomHostStatus" style="font-size:13.5px">Obrint sala…</span>
+          </div>
+          <button id="roomCloseBtn" class="mini" type="button">✕ Tanca</button>
+        </div>
+
+        <div class="room-modal-grid">
+          <div class="qr-card">
+            <div class="qr-box" id="roomQrBox"></div>
+            <div class="qr-code-big" id="roomCodeDisplay">----</div>
+            <small style="color:#444;font-weight:600;text-align:center">Escaneja amb el mòbil</small>
+          </div>
+
+          <div>
+            <p class="muted" style="font-size:14px;margin-bottom:12px">
+              Cada persona que escanegi el QR o posi el codi rebrà automàticament un <strong>cartró diferent</strong> (sense repetits!).
+            </p>
+
+            <div class="row" style="margin-bottom:12px">
+              <button id="roomCopyLink" class="primary mini" type="button">📋 Copia enllaç</button>
+              <button id="roomNewCode" class="mini" type="button">🔄 Nou codi</button>
+            </div>
+
+            <div class="row" style="margin-bottom:14px;font-size:13.5px">
+              <label for="roomStartFrom" class="muted">Assigna des del cartró #</label>
+              <input id="roomStartFrom" type="number" min="1" max="80" value="1" style="width:74px;padding:6px">
+              <span class="muted" style="font-size:12px">(posa 21 si l’1–20 són en paper)</span>
+            </div>
+
+            <div class="row" style="justify-content:space-between">
+              <strong style="font-size:15px">👥 Jugadors a la sala (<span id="roomPlayerCount">0</span>)</strong>
+              <button id="roomResetPlayers" class="subtle mini" type="button">↺ Allibera tots</button>
+            </div>
+
+            <div class="players-chips" id="roomPlayersList">
+              <span class="muted" style="font-size:13.5px">Encara no s’ha connectat ningú…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AVÍS DE LÍNIA / QUINA RECLAMADA EN DIRECTE -->
+    <div class="claim-toast no-print" id="claimToast" hidden role="alert">
+      <strong id="claimToastTitle">🎉 Reclamació!</strong>
+      <div class="muted" id="claimToastDesc" style="font-size:14px"></div>
+      <div class="row">
+        <button id="claimVerifyBtn" class="primary mini" type="button">Comprova cartró</button>
+        <button id="claimDismissBtn" class="subtle mini" type="button">Tanca</button>
+      </div>
+    </div>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <script src="repertori.js"></script>
   <script>
     (function () {
@@ -3893,15 +4168,646 @@
         } catch {}
       });
 
-      // Check URL parameter ?cartro=XX to open directly into a player's digital card!
+      // Check URL parameter ?sala=XXXX, ?cartro=XX, or ?mode=cartro
       const urlParams = new URLSearchParams(window.location.search);
+      const paramSala = (urlParams.get("sala") || "").trim().toUpperCase();
       const paramCard = parseInt(urlParams.get("cartro"), 10);
-      if (Number.isInteger(paramCard) && paramCard >= 1 && paramCard <= CARD_COUNT) {
+      if (paramSala) {
+        setTab("mycard");
+      } else if (Number.isInteger(paramCard) && paramCard >= 1 && paramCard <= CARD_COUNT) {
         myCardState.cardNumber = paramCard;
         saveMyCardState();
         setTab("mycard");
       } else if (urlParams.get("mode") === "cartro" || urlParams.get("mode") === "jugador") {
         setTab("mycard");
+      }
+
+      // ========== LIVE ROOM SYSTEM (QR + 4-CHAR CODE + ZERO DUPLICATE CARDS VIA MQTT WSS) ==========
+      const ROOM_HOST_KEY = "quina_musical_2026_room_host_v1";
+      const ROOM_PLAYER_KEY = "quina_musical_2026_room_player_v1";
+      const PUBLIC_APP_URL = "https://xavikai.github.io/quina-musical-cap-dany-2026/";
+      const MQTT_BROKERS = [
+        "wss://broker.emqx.io:8084/mqtt",
+        "wss://broker.hivemq.com:8884/mqtt"
+      ];
+      const TOPIC_PREFIX = "quina-capdany-2026-xavikai";
+
+      const roomEl = {
+        openBtn: document.getElementById("roomOpenBtn"),
+        tvOpenBtn: document.getElementById("tvRoomOpenBtn"),
+        modal: document.getElementById("roomModal"),
+        closeBtn: document.getElementById("roomCloseBtn"),
+        hostStatus: document.getElementById("roomHostStatus"),
+        qrBox: document.getElementById("roomQrBox"),
+        codeDisplay: document.getElementById("roomCodeDisplay"),
+        copyLink: document.getElementById("roomCopyLink"),
+        newCode: document.getElementById("roomNewCode"),
+        startFrom: document.getElementById("roomStartFrom"),
+        playerCount: document.getElementById("roomPlayerCount"),
+        playersList: document.getElementById("roomPlayersList"),
+        resetPlayers: document.getElementById("roomResetPlayers"),
+        claimToast: document.getElementById("claimToast"),
+        claimToastTitle: document.getElementById("claimToastTitle"),
+        claimToastDesc: document.getElementById("claimToastDesc"),
+        claimVerifyBtn: document.getElementById("claimVerifyBtn"),
+        claimDismissBtn: document.getElementById("claimDismissBtn"),
+        playerJoinBox: document.getElementById("playerJoinBox"),
+        playerConnectedBox: document.getElementById("playerConnectedBox"),
+        joinCode: document.getElementById("joinRoomCode"),
+        joinName: document.getElementById("joinPlayerName"),
+        joinBtn: document.getElementById("joinRoomBtn"),
+        playerMsg: document.getElementById("playerRoomMsg"),
+        playerBadge: document.getElementById("playerRoomBadge"),
+        swapCardBtn: document.getElementById("playerSwapCardBtn"),
+        leaveRoomBtn: document.getElementById("playerLeaveRoomBtn"),
+        manualControls: document.getElementById("manualCardControls")
+      };
+
+      function randomRoomCode() {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+        let out = "";
+        for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+        return out;
+      }
+
+      function randomClientId() {
+        return "p_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+      }
+
+      function connectMqttWithFailover(onConnect, onMessage, onStatus) {
+        if (!window.mqtt || typeof window.mqtt.connect !== "function") {
+          onStatus("error", "No s'ha pogut carregar el mòdul de connexió.");
+          return null;
+        }
+        let brokerIdx = 0;
+        let currentClient = null;
+        let closedByUser = false;
+        let connectedOnce = false;
+
+        function tryNext() {
+          if (closedByUser) return;
+          if (brokerIdx >= MQTT_BROKERS.length) {
+            onStatus("error", "No s'ha pogut connectar al servidor de sala.");
+            return;
+          }
+          const url = MQTT_BROKERS[brokerIdx];
+          onStatus("connecting", brokerIdx === 0 ? "Connectant a la sala…" : "Connectant al servidor alternatiu…");
+
+          const client = window.mqtt.connect(url, {
+            clientId: "quina_" + Math.random().toString(36).slice(2, 10),
+            clean: true,
+            connectTimeout: 5500,
+            reconnectPeriod: 3000
+          });
+          currentClient = client;
+
+          const fallbackTimer = setTimeout(() => {
+            if (!connectedOnce && !closedByUser) {
+              try { client.end(true); } catch {}
+              brokerIdx++;
+              tryNext();
+            }
+          }, 6000);
+
+          client.on("connect", () => {
+            connectedOnce = true;
+            clearTimeout(fallbackTimer);
+            onStatus("connected", "Connectat en directe");
+            onConnect(client);
+          });
+
+          client.on("message", (topic, payload) => {
+            try {
+              const msg = JSON.parse(payload.toString());
+              onMessage(topic, msg, client);
+            } catch {}
+          });
+
+          client.on("error", () => {
+            if (!connectedOnce && !closedByUser) {
+              clearTimeout(fallbackTimer);
+              try { client.end(true); } catch {}
+              brokerIdx++;
+              tryNext();
+            }
+          });
+        }
+
+        tryNext();
+
+        return {
+          get client() { return currentClient; },
+          publish(topic, obj) {
+            if (currentClient && currentClient.connected) {
+              currentClient.publish(topic, JSON.stringify(obj), { qos: 1 });
+              return true;
+            }
+            return false;
+          },
+          close() {
+            closedByUser = true;
+            if (currentClient) {
+              try { currentClient.end(true); } catch {}
+              currentClient = null;
+            }
+          }
+        };
+      }
+
+      // --- HOST ROOM CONTROLLER ---
+      function loadHostRoom() {
+        try {
+          const raw = localStorage.getItem(ROOM_HOST_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p.code === "string" && p.code.length >= 3) {
+              return {
+                code: p.code.toUpperCase(),
+                startFrom: Math.min(CARD_COUNT, Math.max(1, parseInt(p.startFrom, 10) || 1)),
+                active: Boolean(p.active),
+                players: p.players && typeof p.players === "object" ? p.players : {}
+              };
+            }
+          }
+        } catch {}
+        return { code: randomRoomCode(), startFrom: 1, active: false, players: {} };
+      }
+
+      let hostRoom = loadHostRoom();
+      let hostConn = null;
+      let pendingClaim = null;
+
+      function saveHostRoom() {
+        try { localStorage.setItem(ROOM_HOST_KEY, JSON.stringify(hostRoom)); } catch {}
+      }
+
+      function getRoomJoinUrl(code) {
+        const isLocal = location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost";
+        const base = isLocal ? PUBLIC_APP_URL : (location.origin + location.pathname);
+        const u = new URL(base);
+        u.searchParams.set("sala", code);
+        return u.toString();
+      }
+
+      function renderRoomQr() {
+        const url = getRoomJoinUrl(hostRoom.code);
+        roomEl.codeDisplay.textContent = hostRoom.code;
+        roomEl.startFrom.value = String(hostRoom.startFrom);
+        if (window.qrcode) {
+          const qr = window.qrcode(0, "M");
+          qr.addData(url);
+          qr.make();
+          roomEl.qrBox.innerHTML = qr.createSvgTag({ cellSize: 5, margin: 0, scalable: true });
+        } else {
+          roomEl.qrBox.innerHTML = `<span style="color:#222;font-size:13px">${escapeHtml(url)}</span>`;
+        }
+      }
+
+      function allocateUniqueCard(excludeCard = null) {
+        const used = new Set(Object.values(hostRoom.players).map((p) => p.cardNumber));
+        if (excludeCard) used.add(excludeCard);
+        for (let n = hostRoom.startFrom; n <= CARD_COUNT; n++) {
+          if (!used.has(n)) return n;
+        }
+        for (let n = 1; n < hostRoom.startFrom; n++) {
+          if (!used.has(n)) return n;
+        }
+        return null;
+      }
+
+      function renderHostPlayers() {
+        const entries = Object.entries(hostRoom.players).sort((a, b) => a[1].cardNumber - b[1].cardNumber);
+        roomEl.playerCount.textContent = String(entries.length);
+        const badgeLabel = hostRoom.active
+          ? `📡 Sala ${hostRoom.code}${entries.length ? ` (${entries.length})` : ""}`
+          : "📡 Sala QR";
+        roomEl.openBtn.textContent = badgeLabel;
+        roomEl.tvOpenBtn.textContent = hostRoom.active ? `📲 QR ${hostRoom.code} (${entries.length})` : "📲 QR Sala";
+
+        if (entries.length === 0) {
+          roomEl.playersList.innerHTML = `<span class="muted" style="font-size:13.5px">Encara no s’ha connectat ningú… Escaneja el QR!</span>`;
+          return;
+        }
+        roomEl.playersList.innerHTML = entries.map(([cid, info]) => {
+          const numStr = String(info.cardNumber).padStart(2, "0");
+          return (
+            `<span class="player-chip">` +
+              `<span>${escapeHtml(info.name)}</span>` +
+              `<b>#${numStr}</b>` +
+              `<button type="button" data-kick-cid="${escapeHtml(cid)}" title="Allibera aquest cartró">✕</button>` +
+            `</span>`
+          );
+        }).join("");
+      }
+
+      function showClaimToast(name, cardNumber, claimType) {
+        pendingClaim = { cardNumber, claimType };
+        const label = claimType === "bingo" ? "🏆 QUINA!" : "🎉 LÍNIA!";
+        const numStr = String(cardNumber).padStart(2, "0");
+        roomEl.claimToastTitle.textContent = `${label} — ${name}`;
+        roomEl.claimToastDesc.textContent = `${name} reclama ${claimType === "bingo" ? "QUINA" : "LÍNIA"} amb el Cartró ${numStr}.`;
+        roomEl.claimVerifyBtn.textContent = `Comprova Cartró ${numStr}`;
+        roomEl.claimToast.hidden = false;
+      }
+
+      function startHostRoom() {
+        if (hostConn) hostConn.close();
+        hostRoom.active = true;
+        saveHostRoom();
+        renderRoomQr();
+        renderHostPlayers();
+
+        const reqTopic = `${TOPIC_PREFIX}/${hostRoom.code}/req`;
+        hostConn = connectMqttWithFailover(
+          (client) => {
+            client.subscribe(reqTopic, { qos: 1 });
+          },
+          (_topic, msg) => {
+            if (!msg || !msg.clientId) return;
+            const respTopic = `${TOPIC_PREFIX}/${hostRoom.code}/resp/${msg.clientId}`;
+            const safeName = (String(msg.name || "Jugador").trim().slice(0, 24)) || "Jugador";
+
+            if (msg.type === "join") {
+              let existing = hostRoom.players[msg.clientId];
+              if (existing) {
+                existing.name = safeName;
+              } else {
+                const cardNumber = allocateUniqueCard();
+                if (!cardNumber) {
+                  hostConn.publish(respTopic, { type: "full" });
+                  return;
+                }
+                existing = { name: safeName, cardNumber };
+                hostRoom.players[msg.clientId] = existing;
+              }
+              saveHostRoom();
+              renderHostPlayers();
+              hostConn.publish(respTopic, {
+                type: "assigned",
+                cardNumber: existing.cardNumber,
+                name: existing.name,
+                totalPlayers: Object.keys(hostRoom.players).length
+              });
+            } else if (msg.type === "swap") {
+              const existing = hostRoom.players[msg.clientId];
+              const oldCard = existing ? existing.cardNumber : null;
+              const nextCard = allocateUniqueCard(oldCard);
+              if (!nextCard) {
+                hostConn.publish(respTopic, { type: "full" });
+                return;
+              }
+              hostRoom.players[msg.clientId] = { name: safeName, cardNumber: nextCard };
+              saveHostRoom();
+              renderHostPlayers();
+              hostConn.publish(respTopic, {
+                type: "assigned",
+                cardNumber: nextCard,
+                name: safeName,
+                swapped: true,
+                totalPlayers: Object.keys(hostRoom.players).length
+              });
+            } else if (msg.type === "leave") {
+              if (hostRoom.players[msg.clientId]) {
+                delete hostRoom.players[msg.clientId];
+                saveHostRoom();
+                renderHostPlayers();
+              }
+            } else if (msg.type === "claim") {
+              const cardNo = hostRoom.players[msg.clientId]?.cardNumber || msg.cardNumber;
+              if (cardNo) showClaimToast(safeName, cardNo, msg.claimType === "bingo" ? "bingo" : "line");
+            }
+          },
+          (status, text) => {
+            if (status === "connected") {
+              roomEl.hostStatus.textContent = `🟢 Sala ${hostRoom.code} activa · Llesta per escanejar`;
+              roomEl.hostStatus.style.color = "var(--green)";
+            } else if (status === "error") {
+              roomEl.hostStatus.textContent = `⚠️ ${text}`;
+              roomEl.hostStatus.style.color = "var(--pink)";
+            } else {
+              roomEl.hostStatus.textContent = `🟡 ${text}`;
+              roomEl.hostStatus.style.color = "var(--gold)";
+            }
+          }
+        );
+      }
+
+      function openRoomModal() {
+        roomEl.modal.hidden = false;
+        if (!hostConn || !hostRoom.active) {
+          startHostRoom();
+        } else {
+          renderRoomQr();
+          renderHostPlayers();
+        }
+      }
+
+      roomEl.openBtn.addEventListener("click", openRoomModal);
+      roomEl.tvOpenBtn.addEventListener("click", openRoomModal);
+      roomEl.closeBtn.addEventListener("click", () => { roomEl.modal.hidden = true; });
+      roomEl.modal.addEventListener("click", (e) => {
+        if (e.target === roomEl.modal) roomEl.modal.hidden = true;
+      });
+
+      roomEl.copyLink.addEventListener("click", async () => {
+        const url = getRoomJoinUrl(hostRoom.code);
+        try {
+          await navigator.clipboard.writeText(url);
+          const prev = roomEl.copyLink.textContent;
+          roomEl.copyLink.textContent = "✓ Enllaç copiat!";
+          setTimeout(() => { roomEl.copyLink.textContent = prev; }, 2000);
+        } catch {
+          prompt("Copia aquest enllaç per compartir-lo:", url);
+        }
+      });
+
+      roomEl.newCode.addEventListener("click", () => {
+        if (Object.keys(hostRoom.players).length > 0 && !confirm("Vols crear un codi de sala nou i reiniciar la llista de jugadors connectats?")) {
+          return;
+        }
+        hostRoom.code = randomRoomCode();
+        hostRoom.players = {};
+        saveHostRoom();
+        startHostRoom();
+      });
+
+      roomEl.startFrom.addEventListener("change", () => {
+        hostRoom.startFrom = Math.min(CARD_COUNT, Math.max(1, parseInt(roomEl.startFrom.value, 10) || 1));
+        roomEl.startFrom.value = String(hostRoom.startFrom);
+        saveHostRoom();
+      });
+
+      roomEl.resetPlayers.addEventListener("click", () => {
+        if (Object.keys(hostRoom.players).length === 0) return;
+        if (!confirm("Vols alliberar tots els cartrons assignats de la sala?")) return;
+        Object.keys(hostRoom.players).forEach((cid) => {
+          if (hostConn) hostConn.publish(`${TOPIC_PREFIX}/${hostRoom.code}/resp/${cid}`, { type: "kicked" });
+        });
+        hostRoom.players = {};
+        saveHostRoom();
+        renderHostPlayers();
+      });
+
+      roomEl.playersList.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-kick-cid]");
+        if (!btn) return;
+        const cid = btn.dataset.kickCid;
+        if (hostRoom.players[cid]) {
+          if (hostConn) hostConn.publish(`${TOPIC_PREFIX}/${hostRoom.code}/resp/${cid}`, { type: "kicked" });
+          delete hostRoom.players[cid];
+          saveHostRoom();
+          renderHostPlayers();
+        }
+      });
+
+      roomEl.claimDismissBtn.addEventListener("click", () => {
+        roomEl.claimToast.hidden = true;
+      });
+
+      roomEl.claimVerifyBtn.addEventListener("click", () => {
+        if (!pendingClaim) return;
+        closeTV();
+        setTab("game");
+        el.cardno.value = String(pendingClaim.cardNumber);
+        checkPrize(pendingClaim.claimType);
+        roomEl.claimToast.hidden = true;
+        document.querySelector(".check").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      // Auto-reconnect active host room after reload
+      if (hostRoom.active && !paramSala) {
+        startHostRoom();
+      } else {
+        renderHostPlayers();
+      }
+
+      // --- PLAYER ROOM CONTROLLER ---
+      function loadPlayerRoom() {
+        try {
+          const raw = localStorage.getItem(ROOM_PLAYER_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              clientId: p.clientId || randomClientId(),
+              code: p.code || "",
+              name: p.name || "",
+              connected: false
+            };
+          }
+        } catch {}
+        return { clientId: randomClientId(), code: "", name: "", connected: false };
+      }
+
+      let playerRoom = loadPlayerRoom();
+      let playerConn = null;
+      let joinRetryTimer = null;
+
+      function savePlayerRoom() {
+        try {
+          localStorage.setItem(ROOM_PLAYER_KEY, JSON.stringify({
+            clientId: playerRoom.clientId,
+            code: playerRoom.code,
+            name: playerRoom.name
+          }));
+        } catch {}
+      }
+
+      function setPlayerRoomMsg(text, isErr = false) {
+        roomEl.playerMsg.textContent = text;
+        roomEl.playerMsg.className = isErr ? "room-msg err" : "room-msg";
+        roomEl.playerMsg.hidden = !text;
+      }
+
+      function syncPlayerRoomUI() {
+        const connected = playerRoom.connected;
+        roomEl.playerJoinBox.hidden = connected;
+        roomEl.playerConnectedBox.hidden = !connected;
+        roomEl.manualControls.hidden = connected;
+        if (connected) {
+          const numStr = String(myCardState.cardNumber).padStart(2, "0");
+          roomEl.playerBadge.textContent = `🟢 Sala ${playerRoom.code} · ${playerRoom.name} · Cartró ${numStr} (únic)`;
+        }
+        // Refresh banner so "Avisa el presentador!" appears if connected
+        renderMyCard(false);
+      }
+
+      // Enhance renderMyCard banner with 1-tap claim button when connected to a room
+      const _origRenderMyCard = renderMyCard;
+      renderMyCard = function (triggerFx = false) {
+        _origRenderMyCard(triggerFx);
+        if (!el.myCardBanner.hidden && playerRoom.connected) {
+          const isBingo = getMarksSet(myCardState.cardNumber).size === CARD_SIZE;
+          const claimType = isBingo ? "bingo" : "line";
+          const existingBtn = el.myCardBanner.querySelector("button[data-send-claim]");
+          if (!existingBtn) {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "primary mini";
+            btn.style.marginLeft = "12px";
+            btn.dataset.sendClaim = claimType;
+            btn.textContent = "📣 Avisa el presentador!";
+            el.myCardBanner.appendChild(btn);
+          } else {
+            existingBtn.dataset.sendClaim = claimType;
+          }
+        }
+      };
+
+      el.myCardBanner.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-send-claim]");
+        if (!btn || !playerRoom.connected || !playerConn) return;
+        const claimType = btn.dataset.sendClaim;
+        playerConn.publish(`${TOPIC_PREFIX}/${playerRoom.code}/req`, {
+          type: "claim",
+          clientId: playerRoom.clientId,
+          name: playerRoom.name,
+          cardNumber: myCardState.cardNumber,
+          claimType
+        });
+        btn.textContent = "✓ Avís enviat!";
+        btn.disabled = true;
+        setTimeout(() => {
+          btn.textContent = "📣 Avisa el presentador!";
+          btn.disabled = false;
+        }, 4000);
+      });
+
+      function joinOnlineRoom(codeInput, nameInput) {
+        const code = String(codeInput || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+        const name = String(nameInput || "").trim().slice(0, 24) || "Jugador";
+        if (code.length < 3) {
+          setPlayerRoomMsg("Escriu el codi de 4 lletres de la sala (ex. K7M4).", true);
+          return;
+        }
+
+        if (joinRetryTimer) clearTimeout(joinRetryTimer);
+        if (playerConn) playerConn.close();
+
+        playerRoom.code = code;
+        playerRoom.name = name;
+        playerRoom.connected = false;
+        savePlayerRoom();
+
+        roomEl.joinBtn.disabled = true;
+        setPlayerRoomMsg("Connectant a la sala " + code + "…");
+
+        const reqTopic = `${TOPIC_PREFIX}/${code}/req`;
+        const respTopic = `${TOPIC_PREFIX}/${code}/resp/${playerRoom.clientId}`;
+        let gotReply = false;
+        let attempts = 0;
+
+        function sendJoinRequest() {
+          attempts++;
+          if (playerConn) {
+            playerConn.publish(reqTopic, {
+              type: "join",
+              clientId: playerRoom.clientId,
+              name: playerRoom.name
+            });
+          }
+          joinRetryTimer = setTimeout(() => {
+            if (gotReply) return;
+            if (attempts < 3) {
+              sendJoinRequest();
+            } else {
+              roomEl.joinBtn.disabled = false;
+              setPlayerRoomMsg(`No s'ha trobat la sala ${code}. Comprova que el presentador tingui «📡 Sala QR» oberta.`, true);
+            }
+          }, 2600);
+        }
+
+        playerConn = connectMqttWithFailover(
+          (client) => {
+            client.subscribe(respTopic, { qos: 1 }, () => {
+              sendJoinRequest();
+            });
+          },
+          (_topic, msg) => {
+            if (!msg) return;
+            if (msg.type === "assigned" && Number.isInteger(msg.cardNumber)) {
+              gotReply = true;
+              if (joinRetryTimer) clearTimeout(joinRetryTimer);
+              roomEl.joinBtn.disabled = false;
+              playerRoom.connected = true;
+              setPlayerRoomMsg("");
+
+              if (msg.swapped) {
+                myCardState.marks[String(msg.cardNumber)] = [];
+              }
+              setMyCardNumber(msg.cardNumber);
+              syncPlayerRoomUI();
+              requestWakeLock();
+            } else if (msg.type === "full") {
+              gotReply = true;
+              if (joinRetryTimer) clearTimeout(joinRetryTimer);
+              roomEl.joinBtn.disabled = false;
+              setPlayerRoomMsg("Tots els 80 cartrons de la sala estan ocupats!", true);
+            } else if (msg.type === "kicked") {
+              leaveOnlineRoom(false);
+              setPlayerRoomMsg("El presentador ha alliberat els cartrons. Torna a entrar per rebre'n un de nou.");
+            }
+          },
+          (status, text) => {
+            if (status === "error") {
+              roomEl.joinBtn.disabled = false;
+              setPlayerRoomMsg(text, true);
+            }
+          }
+        );
+      }
+
+      function leaveOnlineRoom(notifyHost = true) {
+        if (joinRetryTimer) clearTimeout(joinRetryTimer);
+        if (notifyHost && playerConn && playerRoom.connected) {
+          playerConn.publish(`${TOPIC_PREFIX}/${playerRoom.code}/req`, {
+            type: "leave",
+            clientId: playerRoom.clientId
+          });
+        }
+        if (playerConn) {
+          playerConn.close();
+          playerConn = null;
+        }
+        playerRoom.connected = false;
+        playerRoom.code = "";
+        savePlayerRoom();
+        roomEl.joinBtn.disabled = false;
+        syncPlayerRoomUI();
+      }
+
+      roomEl.joinBtn.addEventListener("click", () => {
+        joinOnlineRoom(roomEl.joinCode.value, roomEl.joinName.value);
+      });
+
+      roomEl.joinName.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") joinOnlineRoom(roomEl.joinCode.value, roomEl.joinName.value);
+      });
+
+      roomEl.swapCardBtn.addEventListener("click", () => {
+        if (!playerConn || !playerRoom.connected) return;
+        if (!confirm("Vols demanar un cartró nou i diferent a la sala?")) return;
+        playerConn.publish(`${TOPIC_PREFIX}/${playerRoom.code}/req`, {
+          type: "swap",
+          clientId: playerRoom.clientId,
+          name: playerRoom.name
+        });
+      });
+
+      roomEl.leaveRoomBtn.addEventListener("click", () => leaveOnlineRoom(true));
+
+      // Pre-fill room code from ?sala=XXXX or saved player session
+      if (paramSala) {
+        roomEl.joinCode.value = paramSala;
+        if (playerRoom.name) roomEl.joinName.value = playerRoom.name;
+        // If returning to the exact same room with a saved name, auto-rejoin immediately!
+        if (playerRoom.code === paramSala && playerRoom.name) {
+          joinOnlineRoom(paramSala, playerRoom.name);
+        } else {
+          setPlayerRoomMsg(`Sala ${paramSala} detectada! Escriu el teu nom i prem «Entra i rep cartró únic».`);
+        }
+      } else if (playerRoom.code && playerRoom.name) {
+        roomEl.joinCode.value = playerRoom.code;
+        roomEl.joinName.value = playerRoom.name;
       }
 
       renderCards();
