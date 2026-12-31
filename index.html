@@ -1334,6 +1334,207 @@
       color: var(--gold-bright);
     }
 
+    /* ========== ONLINE DIGITAL PLAYER CARD ("EL MEU CARTRÓ") ========== */
+    .player-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .card-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(13, 10, 24, 0.85);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 4px;
+    }
+
+    .card-stepper button {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.06);
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .card-stepper input[type="number"] {
+      width: 68px;
+      border: none;
+      background: transparent;
+      padding: 6px 4px;
+      font-size: 18px;
+    }
+
+    .digital-ticket {
+      border: 1.5px solid rgba(248, 213, 126, 0.42);
+      border-radius: 22px;
+      padding: 18px;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(219, 39, 119, 0.18), transparent 65%),
+        linear-gradient(160deg, rgba(38, 29, 64, 0.94), rgba(18, 13, 32, 0.97));
+      box-shadow: 0 18px 44px rgba(3, 1, 12, 0.58);
+    }
+
+    .digital-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(248, 213, 126, 0.2);
+    }
+
+    .digital-head-title {
+      font-family: var(--font-display);
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    .digital-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(0.92); }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .d-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 98px;
+      padding: 10px 6px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      background: rgba(11, 8, 22, 0.65);
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      overflow-wrap: anywhere;
+      line-height: 1.16;
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .d-cell:hover {
+      border-color: rgba(248, 213, 126, 0.45);
+      background: rgba(40, 31, 66, 0.8);
+    }
+
+    .d-cell strong {
+      font-size: clamp(11.5px, 1.8vw, 14px);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .d-cell small {
+      font-size: clamp(10px, 1.4vw, 11.5px);
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .d-cell.marked {
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.34), rgba(20, 83, 45, 0.55));
+      border-color: var(--green);
+      box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.4), 0 6px 18px rgba(34, 197, 94, 0.2);
+      animation: stampPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .d-cell.marked::after {
+      content: "✓";
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--green);
+      color: #072212;
+      font-size: 12px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .d-cell.marked.win-row {
+      background: linear-gradient(145deg, rgba(248, 213, 126, 0.38), rgba(34, 197, 94, 0.42));
+      border-color: var(--gold-bright);
+      animation: winCellPulse 1.4s ease-in-out infinite;
+    }
+
+    .d-cell.marked.win-row::after {
+      background: var(--gold-bright);
+      color: #211408;
+    }
+
+    .digital-banner {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-family: var(--font-display);
+      font-size: clamp(16px, 2.5vw, 22px);
+      font-weight: 800;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.24), rgba(248, 213, 126, 0.22));
+      border: 1.5px solid var(--gold);
+      color: var(--gold-bright);
+      animation: tabIn 0.25s ease-out;
+    }
+
+    .digital-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Fullscreen distraction-free mobile player mode */
+    body.player-focus .topbar,
+    body.player-focus .hero-bar {
+      display: none !important;
+    }
+
+    body.player-focus main {
+      padding: 12px 10px 28px;
+      max-width: 960px;
+    }
+
+    @media (max-width: 600px) {
+      .digital-ticket { padding: 12px 8px; border-radius: 16px; }
+      .digital-grid { gap: 5px; }
+      .d-cell {
+        min-height: 82px;
+        padding: 7px 3px;
+        border-radius: 10px;
+      }
+      .d-cell.marked::after {
+        width: 16px;
+        height: 16px;
+        font-size: 10px;
+        top: 3px;
+        right: 3px;
+      }
+    }
+
     .hidden, [hidden] { display: none !important; }
     .hint { font-size: 13.5px; color: var(--muted); }
     .blank { visibility: hidden; }
@@ -1507,7 +1708,7 @@
       }
       #bgCanvas, #fxCanvas { display: none !important; }
       main { padding: 0 !important; max-width: none !important; }
-      .topbar, .hero-bar, nav, .no-print, #game, #catalog, #rules, .print-controls, .tv-panel {
+      .topbar, .hero-bar, nav, .no-print, #game, #mycard, #catalog, #rules, .print-controls, .tv-panel {
         display: none !important;
       }
       #cards { display: block !important; animation: none !important; }
@@ -1632,6 +1833,7 @@
 
       <nav aria-label="Seccions">
         <button data-tab="game" class="active" type="button">🎲 Partida</button>
+        <button data-tab="mycard" type="button">📱 El meu cartró</button>
         <button data-tab="cards" type="button">🎟️ Cartrons</button>
         <button data-tab="catalog" type="button">🎵 Cançoner</button>
         <button data-tab="rules" type="button">✨ Guia</button>
@@ -1779,11 +1981,11 @@
       <div class="panel check">
         <div class="row" style="justify-content:space-between;margin-bottom:10px">
           <h2 style="margin:0">🏆 Comprova el premi</h2>
-          <span class="muted" style="font-size:13.5px">Cartrons 1–25</span>
+          <span class="muted" style="font-size:13.5px">Cartrons 1–40</span>
         </div>
         <div class="row">
           <label for="cardno" style="font-weight:600">Cartró</label>
-          <input id="cardno" type="number" min="1" max="25" value="1">
+          <input id="cardno" type="number" min="1" max="40" value="1">
           <button id="line" type="button">✨ Comprova línia</button>
           <button id="bingo" class="primary" type="button">🏆 Comprova quina</button>
         </div>
@@ -1792,23 +1994,62 @@
       </div>
     </section>
 
+    <!-- EL MEU CARTRÓ (MODE ONLINE MÒBIL) -->
+    <section id="mycard" class="tab-section" hidden>
+      <div class="panel">
+        <div class="player-card-bar">
+          <div class="row">
+            <div class="card-stepper" aria-label="Selector de número de cartró">
+              <button id="myCardPrev" type="button" title="Cartró anterior">−</button>
+              <input id="myCardNum" type="number" min="1" max="40" value="1" aria-label="Número de cartró">
+              <button id="myCardNext" type="button" title="Cartró següent">+</button>
+            </div>
+            <button id="myCardRandom" class="primary mini" type="button">🎲 A l’atzar</button>
+            <button id="myCardShare" class="mini" type="button">🔗 Comparteix</button>
+          </div>
+          <div class="row">
+            <span class="pill gold" id="myCardScore">0 / 15 marcades</span>
+            <button id="myCardFocus" class="mini tv-btn" type="button">⛶ Pantalla neta</button>
+          </div>
+        </div>
+
+        <div class="digital-ticket">
+          <div class="digital-head">
+            <span class="digital-head-title">♫ QUINA MUSICAL · CAP D’ANY 2026</span>
+            <span class="ticket-num" id="myCardBadge">CARTRÓ 01</span>
+          </div>
+          <div class="digital-grid" id="myCardGrid"></div>
+          <div class="digital-banner" id="myCardBanner" hidden></div>
+        </div>
+
+        <div class="digital-footer">
+          <span class="muted" style="font-size:13.5px">Toca qualsevol cançó per marcar-la o desmarcar-la. Es desa automàticament al teu mòbil.</span>
+          <button id="myCardClear" class="stop-btn mini" type="button">↺ Neteja marques</button>
+        </div>
+      </div>
+    </section>
+
     <!-- CARTRONS -->
     <section id="cards" class="tab-section" hidden>
       <div class="panel print-controls no-print">
         <div class="row" style="justify-content:space-between;margin-bottom:8px">
-          <h2 style="margin:0">🎟️ Cartrons de joc</h2>
+          <h2 style="margin:0">🎟️ Cartrons de joc (fins a 40)</h2>
           <span class="pill gold">4 per full · A4 horitzontal</span>
         </div>
         <div class="row">
           <label for="quantity" style="font-weight:600">Quantitat</label>
           <select id="quantity">
-            <option value="25" selected>25 cartrons</option>
-            <option value="24">24 cartrons</option>
-            <option value="20">20 cartrons</option>
-            <option value="16">16 cartrons</option>
-            <option value="12">12 cartrons</option>
-            <option value="8">8 cartrons</option>
-            <option value="4">4 cartrons</option>
+            <option value="40" selected>40 cartrons (10 fulls)</option>
+            <option value="36">36 cartrons (9 fulls)</option>
+            <option value="32">32 cartrons (8 fulls)</option>
+            <option value="28">28 cartrons (7 fulls)</option>
+            <option value="25">25 cartrons (7 fulls)</option>
+            <option value="24">24 cartrons (6 fulls)</option>
+            <option value="20">20 cartrons (5 fulls)</option>
+            <option value="16">16 cartrons (4 fulls)</option>
+            <option value="12">12 cartrons (3 fulls)</option>
+            <option value="8">8 cartrons (2 fulls)</option>
+            <option value="4">4 cartrons (1 full)</option>
             <option value="1">1 cartró</option>
           </select>
           <button id="printBtn" class="primary" type="button">🖨️ Imprimeix cartrons</button>
@@ -1961,7 +2202,8 @@
   <script>
     (function () {
       const STORAGE_KEY = "quina_musical_2026_familiar_90_v2";
-      const CARD_COUNT = 25;
+      const MY_CARD_KEY = "quina_musical_2026_mycard_v1";
+      const CARD_COUNT = 40;
       const CARD_SIZE = 15;
       const FADE_SECONDS = 1.5;
       const RING_CIRCUMFERENCE = 2 * Math.PI * 94; // 590.62
@@ -2269,10 +2511,22 @@
         tabs: Array.from(document.querySelectorAll("nav button[data-tab]")),
         sections: {
           game: document.getElementById("game"),
+          mycard: document.getElementById("mycard"),
           cards: document.getElementById("cards"),
           catalog: document.getElementById("catalog"),
           rules: document.getElementById("rules")
         },
+        myCardPrev: document.getElementById("myCardPrev"),
+        myCardNext: document.getElementById("myCardNext"),
+        myCardNum: document.getElementById("myCardNum"),
+        myCardRandom: document.getElementById("myCardRandom"),
+        myCardShare: document.getElementById("myCardShare"),
+        myCardScore: document.getElementById("myCardScore"),
+        myCardFocus: document.getElementById("myCardFocus"),
+        myCardBadge: document.getElementById("myCardBadge"),
+        myCardGrid: document.getElementById("myCardGrid"),
+        myCardBanner: document.getElementById("myCardBanner"),
+        myCardClear: document.getElementById("myCardClear"),
         turntableMain: document.getElementById("turntableMain"),
         turntableTv: document.getElementById("turntableTv"),
         shockMain: document.getElementById("shockMain"),
@@ -3249,7 +3503,179 @@
         }
       });
 
+      // ========== ONLINE DIGITAL PLAYER CARD ("EL MEU CARTRÓ") ==========
+      function loadMyCardState() {
+        try {
+          const raw = localStorage.getItem(MY_CARD_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            const num = Math.min(CARD_COUNT, Math.max(1, parseInt(p.cardNumber, 10) || 1));
+            const marks = p.marks && typeof p.marks === "object" ? p.marks : {};
+            return { cardNumber: num, marks };
+          }
+        } catch {}
+        return { cardNumber: 1, marks: {} };
+      }
+
+      function saveMyCardState() {
+        try { localStorage.setItem(MY_CARD_KEY, JSON.stringify(myCardState)); } catch {}
+      }
+
+      let myCardState = loadMyCardState();
+      let lastMyCardWinLevel = 0; // 0 = none, 1 = line, 2 = bingo
+      let wakeLock = null;
+
+      async function requestWakeLock() {
+        try {
+          if ("wakeLock" in navigator && !wakeLock) {
+            wakeLock = await navigator.wakeLock.request("screen");
+            wakeLock.addEventListener("release", () => { wakeLock = null; });
+          }
+        } catch {}
+      }
+
+      function getMarksSet(cardNum) {
+        const list = myCardState.marks[String(cardNum)];
+        return new Set(Array.isArray(list) ? list : []);
+      }
+
+      function renderMyCard(triggerFx = false) {
+        const num = myCardState.cardNumber;
+        const card = CARDS[num - 1];
+        const marks = getMarksSet(num);
+        const numStr = String(num).padStart(2, "0");
+
+        el.myCardNum.value = String(num);
+        el.myCardBadge.textContent = `CARTRÓ ${numStr}`;
+        el.myCardScore.textContent = `${marks.size} / ${CARD_SIZE} marcades`;
+
+        const rows = [
+          card.songIds.slice(0, 5),
+          card.songIds.slice(5, 10),
+          card.songIds.slice(10, 15)
+        ];
+        const winRows = new Set();
+        rows.forEach((row, idx) => {
+          if (row.every((id) => marks.has(id))) winRows.add(idx);
+        });
+
+        const isBingo = marks.size === CARD_SIZE;
+        const isLine = winRows.size > 0;
+        const winLevel = isBingo ? 2 : (isLine ? 1 : 0);
+
+        if (isBingo) {
+          el.myCardBanner.textContent = `🏆 QUINA!! Crida «QUINA!» — Cartró ${numStr}`;
+          el.myCardBanner.hidden = false;
+          if (triggerFx && winLevel > lastMyCardWinLevel) launchCelebration("bingo");
+        } else if (isLine) {
+          const rowNums = Array.from(winRows).map((r) => r + 1).join(", ");
+          el.myCardBanner.textContent = `🎉 LÍNIA! (Fila ${rowNums}) — Crida «Línia!» · Cartró ${numStr}`;
+          el.myCardBanner.hidden = false;
+          if (triggerFx && winLevel > lastMyCardWinLevel) launchCelebration("line");
+        } else {
+          el.myCardBanner.hidden = true;
+        }
+        lastMyCardWinLevel = winLevel;
+
+        el.myCardGrid.innerHTML = card.songIds.map((id, idx) => {
+          const s = SONGS[id];
+          const rowIdx = Math.floor(idx / 5);
+          const colIdx = idx % 5;
+          const isMarked = marks.has(id);
+          const isWin = isMarked && winRows.has(rowIdx);
+          const cls = isMarked ? (isWin ? "d-cell marked win-row" : "d-cell marked") : "d-cell";
+          const style = isWin ? ` style="animation-delay:${colIdx * 0.12}s"` : "";
+          return (
+            `<button type="button" class="${cls}" data-my-song="${id}" aria-pressed="${isMarked}"${style}>` +
+              `<strong>${escapeHtml(s.title)}</strong>` +
+              `<small>${escapeHtml(s.artist)}</small>` +
+            `</button>`
+          );
+        }).join("");
+      }
+
+      function setMyCardNumber(num) {
+        const clamped = Math.min(CARD_COUNT, Math.max(1, parseInt(num, 10) || 1));
+        myCardState.cardNumber = clamped;
+        lastMyCardWinLevel = 0;
+        saveMyCardState();
+        renderMyCard(false);
+      }
+
+      el.myCardGrid.addEventListener("click", (e) => {
+        const cell = e.target.closest("button[data-my-song]");
+        if (!cell) return;
+        const songId = parseInt(cell.dataset.mySong, 10);
+        if (!Number.isInteger(songId)) return;
+
+        const key = String(myCardState.cardNumber);
+        const marks = getMarksSet(myCardState.cardNumber);
+        if (marks.has(songId)) marks.delete(songId);
+        else marks.add(songId);
+
+        myCardState.marks[key] = Array.from(marks);
+        saveMyCardState();
+        requestWakeLock();
+        renderMyCard(true);
+      });
+
+      el.myCardPrev.addEventListener("click", () => setMyCardNumber(myCardState.cardNumber > 1 ? myCardState.cardNumber - 1 : CARD_COUNT));
+      el.myCardNext.addEventListener("click", () => setMyCardNumber(myCardState.cardNumber < CARD_COUNT ? myCardState.cardNumber + 1 : 1));
+      el.myCardNum.addEventListener("change", () => setMyCardNumber(el.myCardNum.value));
+
+      el.myCardRandom.addEventListener("click", () => {
+        let pick = myCardState.cardNumber;
+        while (pick === myCardState.cardNumber) {
+          pick = 1 + Math.floor(Math.random() * CARD_COUNT);
+        }
+        setMyCardNumber(pick);
+      });
+
+      el.myCardClear.addEventListener("click", () => {
+        const marks = getMarksSet(myCardState.cardNumber);
+        if (marks.size === 0) return;
+        if (!confirm(`Vols esborrar totes les marques del Cartró ${String(myCardState.cardNumber).padStart(2, "0")}?`)) return;
+        myCardState.marks[String(myCardState.cardNumber)] = [];
+        lastMyCardWinLevel = 0;
+        saveMyCardState();
+        renderMyCard(false);
+      });
+
+      el.myCardFocus.addEventListener("click", () => {
+        const active = document.body.classList.toggle("player-focus");
+        el.myCardFocus.textContent = active ? "✕ Mostra menú" : "⛶ Pantalla neta";
+        if (active) requestWakeLock();
+      });
+
+      el.myCardShare.addEventListener("click", async () => {
+        const url = new URL(window.location.href);
+        url.searchParams.set("cartro", String(myCardState.cardNumber));
+        const link = url.toString();
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: `Cartró ${String(myCardState.cardNumber).padStart(2, "0")} · Quina musical`, url: link });
+          } else {
+            await navigator.clipboard.writeText(link);
+            const prev = el.myCardShare.textContent;
+            el.myCardShare.textContent = "✓ Enllaç copiat!";
+            setTimeout(() => { el.myCardShare.textContent = prev; }, 2000);
+          }
+        } catch {}
+      });
+
+      // Check URL parameter ?cartro=XX to open directly into a player's digital card!
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramCard = parseInt(urlParams.get("cartro"), 10);
+      if (Number.isInteger(paramCard) && paramCard >= 1 && paramCard <= CARD_COUNT) {
+        myCardState.cardNumber = paramCard;
+        saveMyCardState();
+        setTab("mycard");
+      } else if (urlParams.get("mode") === "cartro" || urlParams.get("mode") === "jugador") {
+        setTab("mycard");
+      }
+
       renderCards();
+      renderMyCard(false);
       renderAll();
     })();
   </script>
