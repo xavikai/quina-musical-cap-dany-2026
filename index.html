@@ -2299,11 +2299,15 @@
           </select>
           <label for="printMode" style="font-weight:600">Impressió</label>
           <select id="printMode">
-            <option value="duplex" selected>Doble cara (Cara A + Cara B)</option>
+            <option value="duplex" selected>Doble cara manual (Cara A + Cara B)</option>
             <option value="single">Una cara</option>
           </select>
-          <button id="downloadPdfBtn" class="primary" type="button">📄 Descarrega PDF</button>
-          <button id="printBtn" type="button">🖨️ Imprimeix</button>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button id="downloadPdfABtn" class="primary" type="button">📄 1. PDF Cara A</button>
+          <button id="downloadPdfBBtn" class="play-btn" type="button">📄 2. PDF Cara B (dors)</button>
+          <button id="downloadPdfBtn" class="mini" type="button">📄 PDF complet</button>
+          <button id="printBtn" class="mini" type="button">🖨️ Imprimeix</button>
         </div>
         <p class="hint" id="printSummary" style="margin-top:10px;margin-bottom:0"></p>
       </div>
@@ -2896,6 +2900,8 @@
         checkcard: document.getElementById("checkcard"),
         quantity: document.getElementById("quantity"),
         printMode: document.getElementById("printMode"),
+        downloadPdfABtn: document.getElementById("downloadPdfABtn"),
+        downloadPdfBBtn: document.getElementById("downloadPdfBBtn"),
         downloadPdfBtn: document.getElementById("downloadPdfBtn"),
         printBtn: document.getElementById("printBtn"),
         printSummary: document.getElementById("printSummary"),
@@ -3677,14 +3683,19 @@
         const physicalSheets = Math.ceil(qty / 4);
         const totalCards = duplex ? qty * 2 : qty;
 
+        el.downloadPdfABtn.hidden = !duplex;
+        el.downloadPdfBBtn.hidden = !duplex;
+        el.downloadPdfBtn.className = duplex ? "mini" : "primary";
+        el.downloadPdfBtn.textContent = duplex ? "📄 PDF complet (A+B)" : "📄 Descarrega PDF";
+
         if (duplex) {
           const aEnd = String(qty).padStart(2, "0");
           const bStart = String(qty + 1).padStart(2, "0");
           const bEnd = String(totalCards).padStart(2, "0");
-          el.printSummary.textContent =
-            `${physicalSheets} ${physicalSheets === 1 ? "cartolina" : "cartolines"} A4 a doble cara (${pages.length} pàgines PDF) · ` +
-            `${qty} targetes físiques = ${totalCards} cartrons diferents (01–${aEnd} Cara A / ${bStart}–${bEnd} Cara B). ` +
-            `En imprimir: A4 horitzontal, escala 100% i «Doble cara · gir per la vora curta».`;
+          el.printSummary.innerHTML =
+            `<strong>${physicalSheets} ${physicalSheets === 1 ? "cartolina" : "cartolines"} A4</strong> = ` +
+            `<strong>${qty} targetes físiques</strong> (${totalCards} cartrons: 01–${aEnd} Cara A morat/or · ${bStart}–${bEnd} Cara B maragda/or).<br>` +
+            `<strong>Impressora manual (sense doble cara):</strong> 1) Imprimeix <b>PDF Cara A</b> (${physicalSheets} pàg.). 2) Gira la pila de cartolines i torna-les a la safata. 3) Imprimeix <b>PDF Cara B</b> (${physicalSheets} pàg.). Escala 100%, A4 horitzontal.`;
         } else {
           el.printSummary.textContent =
             `${physicalSheets} ${physicalSheets === 1 ? "cartolina" : "cartolines"} A4 a una cara · ` +
@@ -3852,8 +3863,8 @@
 
       el.line.addEventListener("click", () => checkPrize("line"));
       el.bingo.addEventListener("click", () => checkPrize("bingo"));
-      // Vector A4 Landscape PDF generator (4 cards per sheet, single or duplex Cara A / Cara B + cut guides)
-      function downloadCardsPdf() {
+      // Vector A4 Landscape Board-Game Color PDF generator (single, Cara A only, Cara B only, or combined A+B)
+      function downloadCardsPdf(whichSide = "all") {
         const jspdfLib = window.jspdf && window.jspdf.jsPDF;
         if (!jspdfLib) {
           alert("No s'ha pogut carregar el generador de PDF (comprova la connexió). Pots fer servir «Imprimeix» i triar «Desa com a PDF».");
@@ -3862,6 +3873,10 @@
         }
 
         const { qty, duplex, pages } = buildPrintPages();
+        let targetPages = pages;
+        if (whichSide === "A") targetPages = pages.filter((p) => p.side === "CARA A");
+        else if (whichSide === "B") targetPages = pages.filter((p) => p.side === "CARA B");
+
         const totalCards = duplex ? qty * 2 : qty;
         const doc = new jspdfLib({ orientation: "landscape", unit: "mm", format: "a4" });
 
@@ -3874,14 +3889,25 @@
         const CARD_W = (PAGE_W - MARGIN_X * 2 - GAP_X) / 2; // 136.5mm
         const CARD_H = (PAGE_H - MARGIN_Y * 2 - GAP_Y) / 2; // 93mm
 
+        // Ink-smart board-game accent colors per musical group (thin top color tab + ultra-light tint)
+        const GROUP_PRINT_RGB = {
+          "70 i 80":         { bar: [217, 119, 6],   tint: [255, 251, 242] }, // Warm Amber
+          "Anys 90":         { bar: [219, 39, 119],  tint: [254, 246, 250] }, // Magenta
+          "Anys 2000":       { bar: [2, 132, 199],   tint: [243, 250, 255] }, // Sky Blue
+          "Anys 2010":       { bar: [124, 58, 237],  tint: [248, 245, 255] }, // Violet
+          "Anys 2020":       { bar: [225, 29, 72],   tint: [255, 245, 247] }, // Coral Rose
+          "Tota la família": { bar: [5, 150, 105],   tint: [242, 253, 248] }, // Emerald
+          "Especial Nadal":  { bar: [185, 28, 28],   tint: [255, 246, 244] }  // Holly Red
+        };
+
         const pdfSafe = (str) => String(str || "")
           .replace(/[\u2018\u2019]/g, "'")
           .replace(/[\u201C\u201D]/g, '"')
           .replace(/\u2013|\u2014/g, "-");
 
-        function drawMiniNote(x, y) {
-          doc.setFillColor(20, 16, 32);
-          doc.setDrawColor(20, 16, 32);
+        function drawMiniNote(x, y, rgb) {
+          doc.setFillColor(...rgb);
+          doc.setDrawColor(...rgb);
           doc.setLineWidth(0.45);
           doc.ellipse(x + 1.0, y + 2.9, 1.0, 0.72, "F");
           doc.ellipse(x + 3.5, y + 2.4, 1.0, 0.72, "F");
@@ -3891,18 +3917,41 @@
           doc.line(x + 1.8, y + 0.3, x + 4.5, y - 0.1);
         }
 
-        pages.forEach((page, pageIdx) => {
+        function drawTinyStar(cx, cy, r, rgb) {
+          doc.setFillColor(...rgb);
+          doc.triangle(cx, cy - r, cx - r * 0.32, cy, cx + r * 0.32, cy, "F");
+          doc.triangle(cx, cy + r, cx - r * 0.32, cy, cx + r * 0.32, cy, "F");
+          doc.triangle(cx - r, cy, cx, cy - r * 0.32, cx, cy + r * 0.32, "F");
+          doc.triangle(cx + r, cy, cx, cy - r * 0.32, cx, cy + r * 0.32, "F");
+        }
+
+        targetPages.forEach((page, pageIdx) => {
           if (pageIdx > 0) doc.addPage("a4", "landscape");
 
+          const isBack = page.side === "CARA B";
+
           // Subtle dashed cut guides between the 4 cards
-          doc.setDrawColor(180, 180, 185);
+          doc.setDrawColor(185, 178, 195);
           doc.setLineWidth(0.25);
           doc.setLineDashPattern([2, 2], 0);
           doc.line(PAGE_W / 2, 4, PAGE_W / 2, PAGE_H - 4);
           doc.line(4, PAGE_H / 2, PAGE_W - 4, PAGE_H / 2);
           doc.setLineDashPattern([], 0);
 
-          const isBack = page.side === "CARA B";
+          // Tiny margin sheet helper for manual flipping
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(6.5);
+          doc.setTextColor(145, 140, 155);
+          const sheetTag = page.side
+            ? `${page.side} · Full ${pageIdx + 1}/${targetPages.length}`
+            : `Full ${pageIdx + 1}/${targetPages.length}`;
+          doc.text(sheetTag, PAGE_W - 8, 5.2, { align: "right" });
+
+          // Board-game color themes: Cara A = Deep Midnight Plum + Gold; Cara B = Festive Forest Teal + Gold
+          const headerBg = isBack ? [18, 76, 70] : [45, 27, 78];
+          const borderCol = isBack ? [20, 92, 84] : [62, 38, 104];
+          const goldRgb = [238, 184, 58];
+          const goldLight = [253, 232, 166];
 
           page.slots.forEach((card, slot) => {
             if (!card) return;
@@ -3912,55 +3961,57 @@
             const y0 = MARGIN_Y + row * (CARD_H + GAP_Y);
             const numStr = String(card.number).padStart(2, "0");
 
-            // Outer card border (Cara A: solid dark border; Cara B: subtle double-feel warm slate border)
-            doc.setDrawColor(isBack ? 65 : 24, isBack ? 52 : 20, isBack ? 86 : 40);
+            // Card outer frame (clean white body, colored board-game border)
             doc.setFillColor(255, 255, 255);
-            doc.setLineWidth(0.55);
-            doc.roundedRect(x0, y0, CARD_W, CARD_H, 2.5, 2.5, "FD");
+            doc.setDrawColor(...borderCol);
+            doc.setLineWidth(0.75);
+            doc.roundedRect(x0, y0, CARD_W, CARD_H, 3.0, 3.0, "FD");
 
-            // Header strip
+            // Colored festive header ribbon at top of card
+            const headH = 10.2;
+            doc.setFillColor(...headerBg);
+            doc.roundedRect(x0, y0, CARD_W, headH, 3.0, 3.0, "F");
+            doc.rect(x0, y0 + headH - 3.0, CARD_W, 3.0, "F");
+
+            // Thin warm gold accent line under header ribbon
+            doc.setFillColor(...goldRgb);
+            doc.rect(x0 + 0.35, y0 + headH, CARD_W - 0.7, 1.0, "F");
+
+            // Re-stroke outer border so corners stay razor sharp
+            doc.setDrawColor(...borderCol);
+            doc.setLineWidth(0.75);
+            doc.roundedRect(x0, y0, CARD_W, CARD_H, 3.0, 3.0, "S");
+
+            // Gold mini note + sparkles + crisp white title inside header ribbon
             const pad = 3.2;
-            const headH = 8.6;
-            drawMiniNote(x0 + pad, y0 + 3.2);
+            drawMiniNote(x0 + pad + 0.5, y0 + 3.4, goldLight);
+            drawTinyStar(x0 + pad + 77.5, y0 + 5.1, 1.5, goldRgb);
 
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(10.2);
-            doc.setTextColor(22, 18, 34);
-            doc.text("QUINA MUSICAL · CAP D'ANY 2026", x0 + pad + 6.4, y0 + 6.3);
+            doc.setFontSize(10.0);
+            doc.setTextColor(255, 252, 245);
+            doc.text("QUINA MUSICAL · CAP D'ANY 2026", x0 + pad + 7.2, y0 + 6.5);
 
-            // Number pill badge (Cara A: solid dark pill; Cara B: clean outlined pill with CARA B)
+            // Warm gold pill badge on right of header ribbon
             const badgeText = page.side ? `CARTRÓ ${numStr} · ${page.side}` : `CARTRÓ ${numStr}`;
-            const badgeW = page.side ? 36 : 24;
-            const badgeH = 5.6;
+            const badgeW = page.side ? 36.5 : 24.5;
+            const badgeH = 5.8;
             const badgeX = x0 + CARD_W - pad - badgeW;
             const badgeY = y0 + 2.2;
 
-            if (isBack) {
-              doc.setFillColor(244, 241, 250);
-              doc.setDrawColor(28, 22, 42);
-              doc.setLineWidth(0.42);
-              doc.roundedRect(badgeX, badgeY, badgeW, badgeH, 2.4, 2.4, "FD");
-              doc.setTextColor(22, 18, 34);
-            } else {
-              doc.setFillColor(22, 18, 34);
-              doc.roundedRect(badgeX, badgeY, badgeW, badgeH, 2.4, 2.4, "F");
-              doc.setTextColor(255, 255, 255);
-            }
+            doc.setFillColor(...goldRgb);
+            doc.roundedRect(badgeX, badgeY, badgeW, badgeH, 2.5, 2.5, "F");
             doc.setFont("helvetica", "bold");
             doc.setFontSize(7.6);
-            doc.text(badgeText, badgeX + badgeW / 2, badgeY + 3.85, { align: "center" });
+            doc.setTextColor(28, 17, 6);
+            doc.text(badgeText, badgeX + badgeW / 2, badgeY + 4.0, { align: "center" });
 
-            // Header separator
-            doc.setDrawColor(45, 38, 62);
-            doc.setLineWidth(0.35);
-            doc.line(x0 + pad, y0 + headH + 0.6, x0 + CARD_W - pad, y0 + headH + 0.6);
-
-            // 5x3 grid of songs
+            // 5x3 grid of board-game song tiles
             const gridX = x0 + pad;
-            const gridY = y0 + headH + 2.2;
+            const gridY = y0 + headH + 2.8;
             const gridW = CARD_W - pad * 2;
-            const gridH = CARD_H - headH - pad - 2.2;
-            const cellGap = 1.4;
+            const gridH = CARD_H - headH - pad - 2.8;
+            const cellGap = 1.6;
             const cellW = (gridW - cellGap * 4) / 5;
             const cellH = (gridH - cellGap * 2) / 3;
 
@@ -3970,41 +4021,48 @@
               const gr = Math.floor(idx / 5);
               const cx = gridX + gc * (cellW + cellGap);
               const cy = gridY + gr * (cellH + cellGap);
+              const colInfo = GROUP_PRINT_RGB[s.group] || { bar: [100, 90, 120], tint: [252, 251, 255] };
 
-              doc.setDrawColor(115, 110, 128);
-              doc.setFillColor(252, 251, 255);
+              // Soft pastel tint cell background
+              doc.setFillColor(...colInfo.tint);
+              doc.setDrawColor(195, 190, 208);
               doc.setLineWidth(0.28);
-              doc.roundedRect(cx, cy, cellW, cellH, 1.4, 1.4, "FD");
+              doc.roundedRect(cx, cy, cellW, cellH, 1.8, 1.8, "FD");
+
+              // Crisp colored category accent bar along top of each tile
+              doc.setFillColor(...colInfo.bar);
+              doc.roundedRect(cx + 0.15, cy + 0.15, cellW - 0.3, 1.8, 1.0, 1.0, "F");
+              doc.rect(cx + 0.15, cy + 1.15, cellW - 0.3, 0.85, "F");
 
               const maxTextW = cellW - 2.2;
               const titleStr = pdfSafe(s.title);
               const artistStr = pdfSafe(s.artist);
 
-              let titleSize = titleStr.length > 26 ? 6.9 : (titleStr.length > 18 ? 7.6 : 8.2);
+              let titleSize = titleStr.length > 26 ? 6.8 : (titleStr.length > 18 ? 7.5 : 8.1);
               doc.setFont("helvetica", "bold");
               doc.setFontSize(titleSize);
               let titleLines = doc.splitTextToSize(titleStr, maxTextW);
               if (titleLines.length > 3) {
-                titleSize = 6.4;
+                titleSize = 6.3;
                 doc.setFontSize(titleSize);
                 titleLines = doc.splitTextToSize(titleStr, maxTextW).slice(0, 3);
               }
 
-              const artistSize = artistStr.length > 22 ? 5.9 : 6.5;
+              const artistSize = artistStr.length > 22 ? 5.8 : 6.4;
               doc.setFont("helvetica", "normal");
               doc.setFontSize(artistSize);
               const artistLines = doc.splitTextToSize(artistStr, maxTextW).slice(0, 2);
 
               const titleLineH = titleSize * 0.42;
               const artistLineH = artistSize * 0.42;
-              const gapBetween = 1.4;
+              const gapBetween = 1.3;
               const totalH = titleLines.length * titleLineH + gapBetween + artistLines.length * artistLineH;
 
-              let curY = cy + (cellH - totalH) / 2 + titleLineH * 0.78;
+              let curY = cy + 1.4 + (cellH - 1.4 - totalH) / 2 + titleLineH * 0.78;
 
               doc.setFont("helvetica", "bold");
               doc.setFontSize(titleSize);
-              doc.setTextColor(18, 16, 26);
+              doc.setTextColor(22, 18, 32);
               titleLines.forEach((line) => {
                 doc.text(line, cx + cellW / 2, curY, { align: "center" });
                 curY += titleLineH;
@@ -4022,14 +4080,18 @@
           });
         });
 
-        const modeTag = duplex ? "doble-cara" : "una-cara";
-        const filename = `quina-musical-2026-${totalCards}-cartrons-${modeTag}.pdf`;
+        let filename = `quina-musical-2026-${totalCards}-cartrons.pdf`;
+        if (whichSide === "A") filename = `quina-musical-2026-1-CARA-A-(01-${String(qty).padStart(2, "0")}).pdf`;
+        else if (whichSide === "B") filename = `quina-musical-2026-2-CARA-B-(${String(qty + 1).padStart(2, "0")}-${String(qty * 2).padStart(2, "0")}).pdf`;
+        else if (duplex) filename = `quina-musical-2026-${totalCards}-cartrons-complet-A-i-B.pdf`;
         doc.save(filename);
       }
 
       el.quantity.addEventListener("change", renderCards);
       el.printMode.addEventListener("change", renderCards);
-      el.downloadPdfBtn.addEventListener("click", downloadCardsPdf);
+      el.downloadPdfABtn.addEventListener("click", () => downloadCardsPdf("A"));
+      el.downloadPdfBBtn.addEventListener("click", () => downloadCardsPdf("B"));
+      el.downloadPdfBtn.addEventListener("click", () => downloadCardsPdf("all"));
       el.printBtn.addEventListener("click", () => window.print());
 
       el.copy.addEventListener("click", async () => {
