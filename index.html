@@ -659,6 +659,16 @@
       transform: translateX(-50%) scale(1.06);
     }
 
+    .turntable-timer.countdown {
+      color: #fff6d6;
+      border-color: var(--gold-bright);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(219, 39, 119, 0.34));
+      box-shadow: 0 0 22px rgba(248, 213, 126, 0.5);
+      transform: translateX(-50%) scale(1.08);
+      white-space: nowrap;
+      font-size: 19px;
+    }
+
     /* ========== 3D FLIP SONG CARD ========== */
     .flip-scene {
       width: min(100%, 540px);
@@ -867,6 +877,7 @@
     }
 
     .audio-status.playing { color: var(--green); }
+    .audio-status.countdown { color: var(--gold-bright); }
     .audio-status.error { color: var(--pink); }
 
     .audio-bar {
@@ -2177,6 +2188,10 @@
 
           <div class="toggles-row">
             <label class="toggle-inline">
+              <input type="checkbox" id="autoNext" checked>
+              Sorteig automàtic (+3 s)
+            </label>
+            <label class="toggle-inline">
               <input type="checkbox" id="autoPlay" checked>
               Reprodueix en sortejar
             </label>
@@ -2521,6 +2536,7 @@
       const CARD_COUNT = 80;
       const CARD_SIZE = 15;
       const FADE_SECONDS = 1.5;
+      const AUTO_NEXT_GAP_SECONDS = 3;
       const RING_CIRCUMFERENCE = 2 * Math.PI * 94; // 590.62
 
       const GROUP_META = {
@@ -2780,6 +2796,7 @@
         revealed: false,
         hideByDefault: true,
         autoPlay: true,
+        autoNext: true,
         autoRevealAt10: true,
         clipDuration: 20,
         volume: 90
@@ -2800,6 +2817,7 @@
             revealed: Boolean(p.revealed),
             hideByDefault: p.hideByDefault !== undefined ? Boolean(p.hideByDefault) : true,
             autoPlay: p.autoPlay !== undefined ? Boolean(p.autoPlay) : true,
+            autoNext: p.autoNext !== undefined ? Boolean(p.autoNext) : true,
             autoRevealAt10: p.autoRevealAt10 !== undefined ? Boolean(p.autoRevealAt10) : true,
             clipDuration: dur,
             volume: vol
@@ -2883,6 +2901,7 @@
         stopBtn: document.getElementById("stopBtn"),
         durPills: Array.from(document.querySelectorAll("#durPills button[data-dur]")),
         volume: document.getElementById("volume"),
+        autoNext: document.getElementById("autoNext"),
         autoPlay: document.getElementById("autoPlay"),
         hideByDefault: document.getElementById("hideByDefault"),
         autoRevealAt10: document.getElementById("autoRevealAt10"),
@@ -2929,6 +2948,7 @@
       el.playlist.href = data.playlist;
       el.heroMeta.textContent = `${TOTAL} cançons amb àudio`;
       el.volume.value = String(state.volume);
+      el.autoNext.checked = state.autoNext;
       el.autoPlay.checked = state.autoPlay;
       el.hideByDefault.checked = state.hideByDefault;
       el.autoRevealAt10.checked = state.autoRevealAt10;
@@ -3015,6 +3035,75 @@
       let retriedRefresh = false;
       let isShuffling = false;
       let autoRevealedForSongId = null;
+      let autoNextTimeoutId = null;
+      let autoNextIntervalId = null;
+      let autoNextTargetAt = 0;
+
+      function isAutoNextPending() {
+        return autoNextTimeoutId !== null;
+      }
+
+      function autoNextSecondsLeft() {
+        if (!autoNextTimeoutId) return 0;
+        return Math.max(1, Math.ceil((autoNextTargetAt - Date.now()) / 1000));
+      }
+
+      function cancelAutoNext() {
+        if (autoNextTimeoutId !== null) {
+          clearTimeout(autoNextTimeoutId);
+          autoNextTimeoutId = null;
+        }
+        if (autoNextIntervalId !== null) {
+          clearInterval(autoNextIntervalId);
+          autoNextIntervalId = null;
+        }
+        autoNextTargetAt = 0;
+      }
+
+      function startAutoNextCountdown() {
+        cancelAutoNext();
+        if (!state.autoNext || state.drawn.length >= TOTAL || isShuffling) return;
+        const ms = AUTO_NEXT_GAP_SECONDS * 1000;
+        autoNextTargetAt = Date.now() + ms;
+
+        const updateCountdownNotice = () => {
+          if (!isAutoNextPending()) return;
+          const secLeft = autoNextSecondsLeft();
+          setAudioStatus(`⏳ Següent cançó en ${secLeft} s… (prem «Atura» per pausar)`, "countdown");
+          syncPlayerUI();
+        };
+
+        updateCountdownNotice();
+        autoNextIntervalId = setInterval(updateCountdownNotice, 120);
+        autoNextTimeoutId = setTimeout(() => {
+          cancelAutoNext();
+          if (state.autoNext && state.drawn.length < TOTAL && !isShuffling) {
+            drawNext();
+          } else {
+            syncPlayerUI();
+          }
+        }, ms);
+      }
+
+      function handleMainClipFinished() {
+        if (playbackDone || isPreviewingOther) return;
+        stopRaf();
+        const limit = effectiveClipLimit();
+        audio.pause();
+        try { audio.currentTime = limit; } catch {}
+        audio.volume = targetVolume();
+        playbackDone = true;
+
+        if (state.drawn.length >= TOTAL) {
+          setAudioStatus("Fi del repertori! Han sortit totes les cançons 🎉");
+          syncPlayerUI();
+        } else if (state.autoNext) {
+          startAutoNextCountdown();
+        } else {
+          setAudioStatus("Fragment acabat · Pots girar la targeta o sortejar la següent");
+          syncPlayerUI();
+        }
+      }
 
       function targetVolume() {
         return Math.min(1, Math.max(0, state.volume / 100));
@@ -3064,12 +3153,28 @@
         const ratio = limit > 0 ? Math.min(1, elapsed / limit) : 0;
         const isPlayingMain = hasSong && !isPreviewingOther && loadedSongId === song.id && !audio.paused && !audio.ended;
 
+        const waitingAutoNext = isAutoNextPending();
+        const secLeft = waitingAutoNext ? autoNextSecondsLeft() : 0;
+
         isMusicEnergetic = isPlayingMain;
 
-        el.timer.textContent = formatSeconds(remaining);
-        el.tvTimer.textContent = formatSeconds(remaining);
-        el.timer.classList.toggle("done", playbackDone);
-        el.tvTimer.classList.toggle("done", playbackDone);
+        const timerText = waitingAutoNext ? `⏭ ${secLeft} s` : formatSeconds(remaining);
+        el.timer.textContent = timerText;
+        el.tvTimer.textContent = timerText;
+        el.timer.classList.toggle("done", playbackDone && !waitingAutoNext);
+        el.tvTimer.classList.toggle("done", playbackDone && !waitingAutoNext);
+        el.timer.classList.toggle("countdown", waitingAutoNext);
+        el.tvTimer.classList.toggle("countdown", waitingAutoNext);
+
+        if (state.drawn.length < TOTAL && !isShuffling) {
+          if (waitingAutoNext) {
+            el.drawLabel.textContent = `Següent ara (${secLeft} s)`;
+            el.tvDraw.textContent = `⏭ Següent ara (${secLeft} s)`;
+          } else {
+            el.drawLabel.textContent = state.drawn.length === 0 ? "Sortegem una cançó" : "Següent cançó";
+            el.tvDraw.textContent = state.drawn.length === 0 ? "⏭ Comença sorteig" : "⏭ Següent cançó";
+          }
+        }
 
         const offset = playbackDone ? RING_CIRCUMFERENCE : RING_CIRCUMFERENCE * ratio;
         el.ringMain.style.strokeDashoffset = String(offset);
@@ -3135,12 +3240,7 @@
           const remaining = limit - t;
 
           if (remaining <= 0.04) {
-            audio.pause();
-            audio.currentTime = limit;
-            audio.volume = baseVol;
-            playbackDone = true;
-            setAudioStatus("Fragment acabat · Pots girar la targeta o repetir");
-            syncPlayerUI();
+            handleMainClipFinished();
             return;
           }
 
@@ -3178,6 +3278,7 @@
       }
 
       function playSong(song, options = {}) {
+        cancelAutoNext();
         const { fromStart = true, previewMode = false, forceRefresh = false } = options;
         const reqId = ++playRequestSeq;
 
@@ -3254,6 +3355,7 @@
       function togglePlayPauseMain() {
         const song = currentSong();
         if (!song || isShuffling) return;
+        cancelAutoNext();
 
         if (!isPreviewingOther && loadedSongId === song.id && !audio.paused && !audio.ended) {
           audio.pause();
@@ -3268,6 +3370,7 @@
       }
 
       function stopPlayback(silentStatus = false) {
+        cancelAutoNext();
         playRequestSeq++;
         stopRaf();
         audio.pause();
@@ -3281,17 +3384,42 @@
         syncPlayerUI();
       }
 
+      audio.addEventListener("timeupdate", () => {
+        if (isPreviewingOther || audio.paused || playbackDone) return;
+        const limit = effectiveClipLimit();
+        const remaining = limit - (audio.currentTime || 0);
+        const cur = currentSong();
+        if (
+          state.autoRevealAt10 &&
+          !state.revealed &&
+          !isShuffling &&
+          cur &&
+          loadedSongId === cur.id &&
+          autoRevealedForSongId !== cur.id &&
+          remaining <= 10.05 &&
+          remaining > 0.1
+        ) {
+          autoRevealedForSongId = cur.id;
+          state.revealed = true;
+          saveState();
+          triggerShockwave();
+          renderAll();
+        }
+        if (remaining <= 0.04) {
+          handleMainClipFinished();
+        }
+      });
+
       audio.addEventListener("ended", () => {
         stopRaf();
         audio.volume = targetVolume();
         if (!isPreviewingOther) {
-          playbackDone = true;
-          setAudioStatus("Fragment acabat · Pots girar la targeta o repetir");
+          handleMainClipFinished();
         } else {
           isPreviewingOther = false;
           setAudioStatus(currentSong() ? "Llest per reproduir" : "Llest per començar la festa");
+          syncPlayerUI();
         }
-        syncPlayerUI();
       });
 
       audio.addEventListener("error", () => {
@@ -3439,6 +3567,7 @@
         el.tvCount.textContent = `${count} / ${TOTAL}`;
         el.bar.style.width = `${pct}%`;
         el.hideByDefault.checked = state.hideByDefault;
+        el.autoNext.checked = state.autoNext;
         el.autoPlay.checked = state.autoPlay;
         el.autoRevealAt10.checked = state.autoRevealAt10;
 
@@ -3594,6 +3723,7 @@
       }
 
       function checkPrize(type) {
+        cancelAutoNext();
         const num = parseInt(el.cardno.value, 10);
         if (isNaN(num) || num < 1 || num > CARD_COUNT) {
           el.result.textContent = `Introdueix un número de cartró entre 1 i ${CARD_COUNT}.`;
@@ -3798,6 +3928,7 @@
 
       el.durPills.forEach((btn) => {
         btn.addEventListener("click", () => {
+          cancelAutoNext();
           state.clipDuration = parseInt(btn.dataset.dur, 10) || 20;
           saveState();
           playbackDone = false;
@@ -3810,6 +3941,16 @@
         state.volume = parseInt(el.volume.value, 10);
         audio.volume = targetVolume();
         saveState();
+      });
+
+      el.autoNext.addEventListener("change", () => {
+        state.autoNext = el.autoNext.checked;
+        saveState();
+        if (!state.autoNext && isAutoNextPending()) {
+          cancelAutoNext();
+          setAudioStatus("Fragment acabat · Sorteig automàtic pausat");
+          syncPlayerUI();
+        }
       });
 
       el.autoPlay.addEventListener("change", () => {
