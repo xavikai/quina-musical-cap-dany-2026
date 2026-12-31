@@ -1952,6 +1952,15 @@
       color: var(--gold-bright);
     }
 
+    .cast-devices { display: grid; gap: 8px; max-height: 210px; overflow-y: auto; }
+    .cast-device { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border: 1px solid rgba(148,163,184,.22); border-radius: 12px; }
+    .cast-device-info { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; }
+    .cast-section { border-top: 1px solid rgba(148,163,184,.22); padding-top: 10px; display: grid; gap: 8px; }
+    .cast-join { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .cast-join input { width: 110px; text-transform: uppercase; }
+    .tv-live-pill.waiting { background: rgba(248,213,126,.13); border-color: rgba(248,213,126,.45); color: var(--gold-bright); }
+    .tv-live-pill.waiting .tv-live-dot { background: var(--gold-bright); box-shadow: none; }
+
     /* TV Receiver Mode (?tv=XXXX): clean spoiler-free live display */
     body.tv-receiver .tv-controls,
     body.tv-receiver #tvVoiceToggleBtn,
@@ -2663,7 +2672,9 @@
           <button id="tvRoomOpenBtn" class="mini" type="button">📲 QR Sala</button>
           <button id="tvClose" type="button">Torna al joc</button>
           <div class="tv-receiver-bar" id="tvReceiverBar">
-            <span class="tv-live-pill" id="tvReceiverStatus"><span class="tv-live-dot" aria-hidden="true"></span><span>En directe</span></span>
+            <span class="tv-live-pill" id="tvReceiverStatus"><span class="tv-live-dot" aria-hidden="true"></span><span>Esperant connexió…</span></span>
+            <button id="tvReceiverNameBtn" class="mini" type="button">✎ Nom pantalla</button>
+            <button id="tvReceiverLinkBtn" class="mini" type="button">Desconnecta</button>
             <button id="tvReceiverSoundBtn" class="mini" type="button">🔇 So TV: OFF</button>
             <button id="tvReceiverFullscreenBtn" class="mini" type="button">⛶ Pantalla completa</button>
           </div>
@@ -2823,7 +2834,7 @@
         <div>
           <h2 id="castModalTitle" style="margin:0;display:flex;align-items:center;gap:9px">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M2 12a9 9 0 0 1 8 8"/><path d="M2 16a5 5 0 0 1 4 4"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg>
-            Transmet a la tele
+            Connecta una pantalla
           </h2>
           <span class="muted" id="castStatusText" style="font-size:13.5px">Sincronització en directe preparada</span>
         </div>
@@ -2839,8 +2850,15 @@
 
         <div class="cast-actions-col">
           <button id="castNativeBtn" class="primary cast-option-btn" type="button">
-            📡 Envia a Chromecast / Tele sense fils
+            📡 Cerca i tria una pantalla compatible
           </button>
+          <div class="muted" id="castAvailability" role="status" style="font-size:13px">Comprovant disponibilitat…</div>
+          <section class="cast-section">
+            <strong>Pantalles vinculades (<span id="castDeviceCount">0</span>)</strong>
+            <div class="cast-devices" id="castDevices" aria-live="polite">
+              <small class="muted">Encara no hi ha pantalles vinculades. Obre l'enllaç o el QR al dispositiu.</small>
+            </div>
+          </section>
           <button id="castPopupBtn" class="play-btn cast-option-btn" type="button">
             🪟 Obre finestra TV (per a HDMI o 2a pantalla)
           </button>
@@ -2849,6 +2867,14 @@
             <button id="castHereTvBtn" class="mini tv-btn" type="button">📺 Mode tele aquí</button>
             <button id="castNewCodeBtn" class="subtle mini" type="button">🔄 Nou codi</button>
           </div>
+          <section class="cast-section">
+            <strong>Vincula aquest dispositiu</strong>
+            <form class="cast-join" id="castJoinForm">
+              <input id="castJoinCode" type="text" class="code-input" maxlength="4" placeholder="CODI" aria-label="Codi de pantalla" required pattern="[A-Za-z0-9]{4}" autocomplete="off">
+              <button class="mini" type="submit">Connecta</button>
+            </form>
+            <small class="muted">En una Smart TV o tablet, obre aquesta web i introdueix el codi que mostra el presentador.</small>
+          </section>
           <div class="cast-feedback" id="castFeedback" hidden></div>
           <div class="cast-tip-box" id="castBrowserTip">
             <strong>Consell ràpid Chromecast / AirPlay:</strong><br>
@@ -4908,10 +4934,10 @@
             onConnect(client);
           });
 
-          client.on("message", (topic, payload) => {
+          client.on("message", (topic, payload, packet) => {
             try {
               const msg = JSON.parse(payload.toString());
-              onMessage(topic, msg, client);
+              onMessage(topic, msg, client, packet);
             } catch {}
           });
 
@@ -5207,7 +5233,7 @@
       });
 
       // Auto-reconnect active host room after reload
-      if (hostRoom.active && !paramSala) {
+      if (hostRoom.active && !paramSala && !tvReceiverMode) {
         startHostRoom();
       } else {
         renderHostPlayers();
@@ -5745,6 +5771,13 @@
         hereTvBtn: document.getElementById("castHereTvBtn"),
         newCodeBtn: document.getElementById("castNewCodeBtn"),
         feedback: document.getElementById("castFeedback"),
+        availability: document.getElementById("castAvailability"),
+        devices: document.getElementById("castDevices"),
+        deviceCount: document.getElementById("castDeviceCount"),
+        joinForm: document.getElementById("castJoinForm"),
+        joinCode: document.getElementById("castJoinCode"),
+        receiverNameBtn: document.getElementById("tvReceiverNameBtn"),
+        receiverLinkBtn: document.getElementById("tvReceiverLinkBtn"),
         receiverStatus: document.getElementById("tvReceiverStatus"),
         receiverSoundBtn: document.getElementById("tvReceiverSoundBtn"),
         receiverFsBtn: document.getElementById("tvReceiverFullscreenBtn")
@@ -5768,6 +5801,121 @@
       let tvLastBroadcastSig = "";
       let tvCelebrationSeq = 0;
       let tvLastCelebration = null;
+      const TV_PRESENCE_TIMEOUT = 25000;
+      let tvHostSessionId = "";
+      const tvDevices = new Map();
+      let tvDeviceSignature = "";
+      let tvAvailability = null;
+      let tvAvailabilityRequest = null;
+      let tvAvailabilityGeneration = 0;
+
+      function tvUniqueId() {
+        return typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+          ? crypto.randomUUID() : randomClientId();
+      }
+
+      function renderTvDevices() {
+        const now = Date.now();
+        for (const [id, info] of tvDevices) {
+          if (now - info.lastSeen > TV_PRESENCE_TIMEOUT) tvDevices.delete(id);
+        }
+        const entries = Array.from(tvDevices.entries());
+        const signature = JSON.stringify(entries.map(([id, d]) => [id, d.name, d.receiving]));
+        if (signature === tvDeviceSignature) return;
+        tvDeviceSignature = signature;
+        castEl.deviceCount.textContent = String(entries.length);
+        castEl.devices.replaceChildren();
+        if (!entries.length) {
+          const empty = document.createElement("small");
+          empty.className = "muted";
+          empty.textContent = "Encara no hi ha pantalles vinculades. Obre l'enllaç o el QR al dispositiu.";
+          castEl.devices.append(empty);
+          return;
+        }
+        for (const [id, info] of entries) {
+          const row = document.createElement("div");
+          row.className = "cast-device";
+          const details = document.createElement("div");
+          details.className = "cast-device-info";
+          const name = document.createElement("strong");
+          name.textContent = info.name;
+          const status = document.createElement("small");
+          status.className = "muted";
+          status.textContent = info.receiving ? "🟢 Rebent la partida" : "🟡 Esperant sincronització";
+          details.append(name, status);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mini subtle";
+          btn.textContent = "Desconnecta";
+          btn.addEventListener("click", () => {
+            sendTvMessage({ type: "tv_disconnect", receiverId: id }, false);
+            tvDevices.delete(id);
+            renderTvDevices();
+          });
+          row.append(details, btn);
+          castEl.devices.append(row);
+        }
+      }
+
+      function handleTvPresence(msg) {
+        if (!msg || typeof msg !== "object") return;
+        const id = typeof msg.receiverId === "string" && msg.receiverId.length <= 100 ? msg.receiverId : "";
+        if (msg.type === "tv_bye" && id) {
+          tvDevices.delete(id);
+          renderTvDevices();
+        } else if (msg.type === "tv_hello") {
+          if (!id) { broadcastTvState(true); return; } // Older receivers
+          const receiving = msg.hostSessionId === tvHostSessionId && msg.receiving === true;
+          const wasKnown = tvDevices.has(id);
+          if (!wasKnown && tvDevices.size >= 100) return;
+          tvDevices.set(id, {
+            name: String(msg.name || "Pantalla").trim().slice(0, 40) || "Pantalla",
+            lastSeen: Date.now(),
+            receiving
+          });
+          renderTvDevices();
+          if (!wasKnown || !receiving) broadcastTvState(true);
+        }
+      }
+
+      function sendTvMessage(msg, retain = false) {
+        if (tvBroadcastChannel) {
+          try { tvBroadcastChannel.postMessage(msg); } catch {}
+        }
+        if (tvCastConn) {
+          tvCastConn.publish(`${TOPIC_PREFIX}/tv/${tvCastCode}/state`, msg, { retain });
+        }
+      }
+
+      async function checkTvAvailability() {
+        const generation = ++tvAvailabilityGeneration;
+        if (tvAvailability) tvAvailability.onchange = null;
+        tvAvailability = null;
+        tvAvailabilityRequest = null;
+        if (typeof window.PresentationRequest !== "function") {
+          castEl.availability.textContent = "Aquest navegador no permet detectar pantalles. Utilitza el QR, el codi o la funció Transmet del sistema.";
+          return;
+        }
+        castEl.availability.textContent = "Comprovant pantalles compatibles…";
+        try {
+          const req = new window.PresentationRequest([getTvCastUrl(tvCastCode, false)]);
+          tvAvailabilityRequest = req;
+          const available = await req.getAvailability();
+          if (generation !== tvAvailabilityGeneration) return;
+          tvAvailability = available;
+          const update = () => {
+            castEl.availability.textContent = available.value
+              ? "🟢 Hi ha pantalles compatibles. Prem el botó per veure'n els noms i triar-ne una."
+              : "No s'ha detectat cap pantalla compatible de moment. Pots provar el selector o vincular-la amb el codi.";
+          };
+          available.onchange = update;
+          update();
+        } catch {
+          if (generation === tvAvailabilityGeneration) {
+            castEl.availability.textContent = "No es pot comprovar automàticament. Prova el selector de pantalles o el codi.";
+          }
+        }
+      }
 
       function getTvCastUrl(code, preferSameOrigin = false) {
         const isLocal = location.protocol === "file:" || location.hostname === "127.0.0.1" || location.hostname === "localhost";
@@ -5815,6 +5963,7 @@
         const elapsed = hasSong && !isPreviewingOther && loadedSongId === song.id ? (audio.currentTime || 0) : 0;
         return {
           type: "tv_state",
+          hostSessionId: tvHostSessionId,
           sentAt: Date.now(),
           drawn: state.drawn.slice(),
           revealed: state.revealed,
@@ -5851,12 +6000,7 @@
         if (!force && sig === tvLastBroadcastSig) return;
         tvLastBroadcastSig = sig;
 
-        if (tvBroadcastChannel) {
-          try { tvBroadcastChannel.postMessage(snap); } catch {}
-        }
-        if (tvCastConn) {
-          tvCastConn.publish(`${TOPIC_PREFIX}/tv/${tvCastCode}/state`, snap, { retain: true });
-        }
+        sendTvMessage(snap, true);
       };
 
       notifyTvCelebration = function (type) {
@@ -5868,6 +6012,9 @@
       function startTvBroadcast() {
         if (tvReceiverMode) return;
         tvCastActive = true;
+        tvHostSessionId = tvUniqueId();
+        tvDevices.clear();
+        renderTvDevices();
         syncCastButtons();
         renderCastQr();
 
@@ -5879,9 +6026,7 @@
           try {
             tvBroadcastChannel = new BroadcastChannel(`quina_tv_${tvCastCode}`);
             tvBroadcastChannel.onmessage = (ev) => {
-              if (ev.data && ev.data.type === "tv_hello") {
-                broadcastTvState(true);
-              }
+              handleTvPresence(ev.data);
             };
           } catch {}
         }
@@ -5898,9 +6043,7 @@
             broadcastTvState(true);
           },
           (topic, msg) => {
-            if (msg && msg.type === "tv_hello") {
-              broadcastTvState(true);
-            }
+            handleTvPresence(msg);
           },
           (status, text) => {
             if (status === "error") {
@@ -5914,10 +6057,9 @@
         if (tvHeartbeatTimer) clearInterval(tvHeartbeatTimer);
         tvHeartbeatTimer = setInterval(() => {
           if (!tvCastActive) return;
-          const song = currentSong();
-          const isPlayingMain = Boolean(song && !isPreviewingOther && loadedSongId === song.id && !audio.paused && !audio.ended);
-          if (isPlayingMain) broadcastTvState(true);
-        }, 3000);
+          renderTvDevices();
+          broadcastTvState(true);
+        }, 4000);
 
         broadcastTvState(true);
       }
@@ -5931,6 +6073,8 @@
           renderCastQr();
           broadcastTvState(true);
         }
+        renderTvDevices();
+        checkTvAvailability();
       }
 
       castEl.openBtn.addEventListener("click", openCastModal);
@@ -5947,9 +6091,9 @@
         if (typeof PresReq === "function") {
           try {
             showCastFeedback("Cercant Chromecast o pantalles sense fils a la xarxa Wi-Fi…");
-            const req = new PresReq([castUrl]);
+            const req = tvAvailabilityRequest || new PresReq([castUrl]);
             const conn = await req.start();
-            showCastFeedback("🟢 Connectat a la tele! El joc s'està transmetent en directe.");
+            showCastFeedback("Pantalla seleccionada. Quan rebi la partida apareixerà a Pantalles vinculades.");
             broadcastTvState(true);
             conn.onterminate = () => {
               showCastFeedback("Transmissió aturada des de la tele.");
@@ -5996,10 +6140,27 @@
         openTV();
       });
 
+      castEl.joinForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const code = castEl.joinCode.value.trim().toUpperCase();
+        if (!/^[A-Z0-9]{4}$/.test(code)) {
+          showCastFeedback("Introdueix el codi de 4 caràcters del presentador.");
+          return;
+        }
+        // Navigate on the current device; no need to type a long URL on a TV.
+        const url = new URL(location.href);
+        url.search = "";
+        url.hash = "";
+        url.searchParams.set("tv", code);
+        location.assign(url.toString());
+      });
+
       castEl.newCodeBtn.addEventListener("click", () => {
+        if (tvCastActive) sendTvMessage({ type: "tv_end" });
         tvCastCode = randomRoomCode();
         try { localStorage.setItem(TV_CAST_KEY, tvCastCode); } catch {}
         startTvBroadcast();
+        checkTvAvailability();
         showCastFeedback(`Nou canal TV creat: ${tvCastCode}`);
       });
 
@@ -6010,13 +6171,70 @@
         let tvReceiverLastCelebSeq = 0;
         let tvReceiverPlayedSongId = null;
         let tvReceiverRaf = null;
+        const tvReceiverId = tvUniqueId();
+        let receiverLocal = null;
+        let receiverMqtt = null;
+        let receiverPaused = false;
+        let receiverLastStateAt = 0;
+        let receiverHostSession = "";
+        const ua = navigator.userAgent || "";
+        const defaultScreenName = /smart-tv|smarttv|tizen|webos|googletv|android tv|aft/i.test(ua)
+          ? "Smart TV" : /ipad|tablet/i.test(ua) || (/Android/i.test(ua) && !/Mobile/i.test(ua)) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+          ? "Tablet" : /iPhone|Mobile/i.test(ua) ? "Mòbil" : "Pantalla";
+        let receiverName = defaultScreenName;
+        try { receiverName = localStorage.getItem("quina_tv_receiver_name") || receiverName; } catch {}
+        castEl.receiverNameBtn.textContent = "✎ " + receiverName;
+        state.drawn = [];
+        state.revealed = false;
 
-        const setReceiverBadge = (txt) => {
+        const setReceiverBadge = (txt, live = false) => {
           const sp = castEl.receiverStatus && castEl.receiverStatus.querySelector("span:last-child");
           if (sp) sp.textContent = txt;
+          castEl.receiverStatus.classList.toggle("waiting", !live);
         };
 
-        setReceiverBadge(`Connectant TV ${paramTv}…`);
+        function sendReceiverPresence(type = "tv_hello") {
+          const msg = {
+            type, receiverId: tvReceiverId, name: receiverName,
+            hostSessionId: receiverHostSession,
+            receiving: !receiverPaused && receiverLastStateAt > 0 && Date.now() - receiverLastStateAt < TV_PRESENCE_TIMEOUT
+          };
+          if (receiverLocal) {
+            try { receiverLocal.postMessage(msg); } catch {}
+          }
+          if (receiverMqtt) receiverMqtt.publish(`${TOPIC_PREFIX}/tv/${paramTv}/hello`, msg, { qos: 0 });
+        }
+
+        function pauseTvReceiver() {
+          receiverPaused = true;
+          sendReceiverPresence("tv_bye");
+          remoteTvState = null;
+          receiverLastStateAt = 0;
+          receiverHostSession = "";
+          audio.pause();
+          tvReceiverPlayedSongId = null;
+          el.voiceAlertOverlay.hidden = true;
+          castEl.receiverLinkBtn.textContent = "Torna a connectar";
+          setReceiverBadge("Pantalla desconnectada");
+        }
+
+        castEl.receiverNameBtn.addEventListener("click", () => {
+          const name = prompt("Nom de la pantalla (p. ex. TV menjador)", receiverName);
+          if (name === null) return;
+          receiverName = name.trim().slice(0, 40) || defaultScreenName;
+          try { localStorage.setItem("quina_tv_receiver_name", receiverName); } catch {}
+          castEl.receiverNameBtn.textContent = "✎ " + receiverName;
+          if (!receiverPaused) sendReceiverPresence();
+        });
+
+        castEl.receiverLinkBtn.addEventListener("click", () => {
+          if (!receiverPaused) { pauseTvReceiver(); return; }
+          receiverPaused = false;
+          castEl.receiverLinkBtn.textContent = "Desconnecta";
+          setReceiverBadge(`Esperant partida · TV ${paramTv}`);
+          sendReceiverPresence();
+        });
+        setReceiverBadge(`Esperant partida · TV ${paramTv}`);
         requestWakeLock();
 
         castEl.receiverFsBtn.addEventListener("click", () => {
@@ -6055,7 +6273,7 @@
           if (!sameTrack) {
             tvReceiverPlayedSongId = song.id;
             resolveAudioUrl(song, false).then((url) => {
-              if (!tvReceiverSoundOn || !remoteTvState || !remoteTvState.isPlaying) return;
+              if (receiverPaused || !tvReceiverSoundOn || !remoteTvState || !remoteTvState.isPlaying || currentSong()?.id !== song.id) return;
               audio.src = url;
               audio.volume = targetVolume();
               const startAt = Math.max(0, (remoteTvState.elapsed || 0) + Math.max(0, Date.now() - (remoteTvState.sentAt || Date.now())) / 1000);
@@ -6109,7 +6327,18 @@
         }
 
         function applyRemoteTvState(snap) {
-          if (!snap || snap.type !== "tv_state") return;
+          if (!snap || receiverPaused) return;
+          if (snap.type === "tv_end" || (snap.type === "tv_disconnect" && snap.receiverId === tvReceiverId)) {
+            pauseTvReceiver();
+            return;
+          }
+          if (snap.type !== "tv_state") return;
+          const newSession = receiverHostSession !== (snap.hostSessionId || "") || !receiverLastStateAt;
+          if (newSession) {
+            tvReceiverLastCelebSeq = 0;
+            receiverHostSession = snap.hostSessionId || "";
+          }
+          receiverLastStateAt = Date.now();
           const prevDrawnLen = state.drawn.length;
           const prevRevealed = state.revealed;
 
@@ -6156,35 +6385,56 @@
             launchCelebration(snap.celebration.type || "line", true);
           }
 
-          setReceiverBadge(`En directe · TV ${paramTv}`);
+          setReceiverBadge(`En directe · TV ${paramTv}`, true);
+          if (newSession) sendReceiverPresence();
           syncTvReceiverAudio(snap, false);
         }
 
         // 1) Instant local BroadcastChannel (for HDMI / 2nd window in same browser)
         if (typeof window.BroadcastChannel === "function") {
           try {
-            const bc = new BroadcastChannel(`quina_tv_${paramTv}`);
-            bc.onmessage = (ev) => applyRemoteTvState(ev.data);
-            bc.postMessage({ type: "tv_hello" });
+            receiverLocal = new BroadcastChannel(`quina_tv_${paramTv}`);
+            receiverLocal.onmessage = (ev) => applyRemoteTvState(ev.data);
+            sendReceiverPresence();
           } catch {}
         }
 
         // 2) Cross-device MQTT WSS (for Smart TV / tablet / Chromecast receiver)
-        connectMqttWithFailover(
+        receiverMqtt = connectMqttWithFailover(
           (client) => {
-            setReceiverBadge(`En directe · TV ${paramTv}`);
-            client.subscribe(`${TOPIC_PREFIX}/tv/${paramTv}/state`, { qos: 1 });
-            client.publish(`${TOPIC_PREFIX}/tv/${paramTv}/hello`, JSON.stringify({ type: "tv_hello" }), { qos: 0 });
+            client.subscribe(`${TOPIC_PREFIX}/tv/${paramTv}/state`, { qos: 1 }, () => {
+              if (!receiverPaused) sendReceiverPresence();
+            });
           },
-          (topic, msg) => {
-            applyRemoteTvState(msg);
+          (_topic, msg, _client, packet) => {
+            // A retained snapshot may come from an old game. Wait for a live update.
+            if (!packet?.retain) applyRemoteTvState(msg);
           },
           (status) => {
-            if (status === "error" && !remoteTvState) {
+            if (status === "error" && !remoteTvState && !receiverPaused) {
               setReceiverBadge(`Esperant senyal TV ${paramTv}…`);
             }
           }
         );
+        setInterval(() => {
+          if (receiverPaused) return;
+          if (receiverLastStateAt && Date.now() - receiverLastStateAt >= TV_PRESENCE_TIMEOUT) {
+            remoteTvState = null;
+            receiverLastStateAt = 0;
+            receiverHostSession = "";
+            tvReceiverPlayedSongId = null;
+            audio.pause();
+            el.voiceAlertOverlay.hidden = true;
+            setReceiverBadge(`Senyal perdut · TV ${paramTv}`);
+          }
+          sendReceiverPresence();
+        }, 5000);
+        window.addEventListener("pagehide", () => {
+          if (!receiverPaused) sendReceiverPresence("tv_bye");
+        });
+        window.addEventListener("pageshow", () => {
+          if (!receiverPaused) sendReceiverPresence();
+        });
 
         tvReceiverRaf = requestAnimationFrame(tvReceiverTick);
       }
