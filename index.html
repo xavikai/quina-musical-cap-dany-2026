@@ -1981,11 +1981,11 @@
       <div class="panel check">
         <div class="row" style="justify-content:space-between;margin-bottom:10px">
           <h2 style="margin:0">🏆 Comprova el premi</h2>
-          <span class="muted" style="font-size:13.5px">Cartrons 1–40</span>
+          <span class="muted" style="font-size:13.5px">Cartrons 1–80</span>
         </div>
         <div class="row">
           <label for="cardno" style="font-weight:600">Cartró</label>
-          <input id="cardno" type="number" min="1" max="40" value="1">
+          <input id="cardno" type="number" min="1" max="80" value="1">
           <button id="line" type="button">✨ Comprova línia</button>
           <button id="bingo" class="primary" type="button">🏆 Comprova quina</button>
         </div>
@@ -2001,7 +2001,7 @@
           <div class="row">
             <div class="card-stepper" aria-label="Selector de número de cartró">
               <button id="myCardPrev" type="button" title="Cartró anterior">−</button>
-              <input id="myCardNum" type="number" min="1" max="40" value="1" aria-label="Número de cartró">
+              <input id="myCardNum" type="number" min="1" max="80" value="1" aria-label="Número de cartró">
               <button id="myCardNext" type="button" title="Cartró següent">+</button>
             </div>
             <button id="myCardRandom" class="primary mini" type="button">🎲 A l’atzar</button>
@@ -2033,24 +2033,27 @@
     <section id="cards" class="tab-section" hidden>
       <div class="panel print-controls no-print">
         <div class="row" style="justify-content:space-between;margin-bottom:8px">
-          <h2 style="margin:0">🎟️ Cartrons de joc (fins a 40)</h2>
-          <span class="pill gold">4 per full · A4 horitzontal</span>
+          <h2 style="margin:0">🎟️ Cartrons de joc (fins a 80 a doble cara)</h2>
+          <span class="pill gold">4 per cara · A4 horitzontal</span>
         </div>
         <div class="row">
-          <label for="quantity" style="font-weight:600">Quantitat</label>
+          <label for="quantity" style="font-weight:600">Targetes físiques</label>
           <select id="quantity">
-            <option value="40" selected>40 cartrons (10 fulls)</option>
-            <option value="36">36 cartrons (9 fulls)</option>
-            <option value="32">32 cartrons (8 fulls)</option>
-            <option value="28">28 cartrons (7 fulls)</option>
-            <option value="25">25 cartrons (7 fulls)</option>
-            <option value="24">24 cartrons (6 fulls)</option>
-            <option value="20">20 cartrons (5 fulls)</option>
-            <option value="16">16 cartrons (4 fulls)</option>
-            <option value="12">12 cartrons (3 fulls)</option>
-            <option value="8">8 cartrons (2 fulls)</option>
-            <option value="4">4 cartrons (1 full)</option>
-            <option value="1">1 cartró</option>
+            <option value="40" selected>40 targetes (10 cartolines)</option>
+            <option value="36">36 targetes (9 cartolines)</option>
+            <option value="32">32 targetes (8 cartolines)</option>
+            <option value="28">28 targetes (7 cartolines)</option>
+            <option value="24">24 targetes (6 cartolines)</option>
+            <option value="20">20 targetes (5 cartolines)</option>
+            <option value="16">16 targetes (4 cartolines)</option>
+            <option value="12">12 targetes (3 cartolines)</option>
+            <option value="8">8 targetes (2 cartolines)</option>
+            <option value="4">4 targetes (1 cartolina)</option>
+          </select>
+          <label for="printMode" style="font-weight:600">Impressió</label>
+          <select id="printMode">
+            <option value="duplex" selected>Doble cara (Cara A + Cara B)</option>
+            <option value="single">Una cara</option>
           </select>
           <button id="downloadPdfBtn" class="primary" type="button">📄 Descarrega PDF</button>
           <button id="printBtn" type="button">🖨️ Imprimeix</button>
@@ -2205,7 +2208,7 @@
     (function () {
       const STORAGE_KEY = "quina_musical_2026_familiar_90_v2";
       const MY_CARD_KEY = "quina_musical_2026_mycard_v1";
-      const CARD_COUNT = 40;
+      const CARD_COUNT = 80;
       const CARD_SIZE = 15;
       const FADE_SECONDS = 1.5;
       const RING_CIRCUMFERENCE = 2 * Math.PI * 94; // 590.62
@@ -2586,6 +2589,7 @@
         result: document.getElementById("result"),
         checkcard: document.getElementById("checkcard"),
         quantity: document.getElementById("quantity"),
+        printMode: document.getElementById("printMode"),
         downloadPdfBtn: document.getElementById("downloadPdfBtn"),
         printBtn: document.getElementById("printBtn"),
         printSummary: document.getElementById("printSummary"),
@@ -3245,6 +3249,7 @@
       function renderTicketHtml(card, options = {}) {
         const drawnSet = options.drawnSet || null;
         const winRows = options.winRows || new Set();
+        const sideLabel = options.sideLabel || "";
         const numStr = String(card.number).padStart(2, "0");
 
         const cells = card.songIds.map((id, idx) => {
@@ -3262,7 +3267,7 @@
           `<article class="ticket">` +
             `<div class="ticket-head">` +
               `<b>♫ QUINA MUSICAL · CAP D’ANY 2026</b>` +
-              `<span class="ticket-num">CARTRÓ ${numStr}</span>` +
+              `<span class="ticket-num">CARTRÓ ${numStr}${sideLabel ? " · " + sideLabel : ""}</span>` +
             `</div>` +
             `<div class="ticket-grid">${cells}</div>` +
           `</article>`
@@ -3318,24 +3323,69 @@
         el.checkcard.innerHTML = renderTicketHtml(card, { drawnSet, winRows });
       }
 
-      function renderCards() {
-        const qty = parseInt(el.quantity.value, 10) || CARD_COUNT;
-        const subset = CARDS.slice(0, qty);
-        const sheets = Math.ceil(subset.length / 4);
-        el.printSummary.textContent = `${subset.length} ${subset.length === 1 ? "cartró" : "cartrons"} · ${sheets} ${sheets === 1 ? "full" : "fulls"} A4 horitzontal (escala 100%, sense capçaleres ni peus).`;
+      // Build ordered sheet pages (single-sided or duplex Front/Back mirrored L<->R for short-edge landscape flip)
+      function buildPrintPages() {
+        const qty = parseInt(el.quantity.value, 10) || 40;
+        const duplex = el.printMode.value === "duplex";
+        const pages = [];
 
-        const html = [];
-        for (let i = 0; i < subset.length; i += 4) {
-          const chunk = subset.slice(i, i + 4);
-          let sheetHtml = `<div class="sheet">`;
-          chunk.forEach((card) => { sheetHtml += renderTicketHtml(card); });
-          for (let pad = chunk.length; pad < 4; pad++) {
-            sheetHtml += `<article class="ticket blank" aria-hidden="true"></article>`;
+        if (!duplex) {
+          const subset = CARDS.slice(0, qty);
+          for (let i = 0; i < subset.length; i += 4) {
+            const chunk = subset.slice(i, i + 4);
+            pages.push({
+              side: "",
+              slots: [chunk[0] || null, chunk[1] || null, chunk[2] || null, chunk[3] || null]
+            });
           }
-          sheetHtml += `</div>`;
-          html.push(sheetHtml);
+        } else {
+          // Front cards: 1..qty (Cara A), Back cards: (qty+1)..(2*qty) (Cara B)
+          // For A4 landscape short-edge duplex flip, back slots swap Left<->Right: [1, 0, 3, 2]
+          const frontAll = CARDS.slice(0, qty);
+          const backAll = CARDS.slice(qty, qty * 2);
+          for (let i = 0; i < qty; i += 4) {
+            const f = frontAll.slice(i, i + 4);
+            const b = backAll.slice(i, i + 4);
+            pages.push({
+              side: "CARA A",
+              slots: [f[0] || null, f[1] || null, f[2] || null, f[3] || null]
+            });
+            pages.push({
+              side: "CARA B",
+              slots: [b[1] || null, b[0] || null, b[3] || null, b[2] || null]
+            });
+          }
         }
-        el.cardsGrid.innerHTML = html.join("");
+        return { qty, duplex, pages };
+      }
+
+      function renderCards() {
+        const { qty, duplex, pages } = buildPrintPages();
+        const physicalSheets = Math.ceil(qty / 4);
+        const totalCards = duplex ? qty * 2 : qty;
+
+        if (duplex) {
+          const aEnd = String(qty).padStart(2, "0");
+          const bStart = String(qty + 1).padStart(2, "0");
+          const bEnd = String(totalCards).padStart(2, "0");
+          el.printSummary.textContent =
+            `${physicalSheets} ${physicalSheets === 1 ? "cartolina" : "cartolines"} A4 a doble cara (${pages.length} pàgines PDF) · ` +
+            `${qty} targetes físiques = ${totalCards} cartrons diferents (01–${aEnd} Cara A / ${bStart}–${bEnd} Cara B). ` +
+            `En imprimir: A4 horitzontal, escala 100% i «Doble cara · gir per la vora curta».`;
+        } else {
+          el.printSummary.textContent =
+            `${physicalSheets} ${physicalSheets === 1 ? "cartolina" : "cartolines"} A4 a una cara · ` +
+            `${qty} cartrons (01–${String(qty).padStart(2, "0")}). En imprimir: A4 horitzontal, escala 100%.`;
+        }
+
+        el.cardsGrid.innerHTML = pages.map((page) => {
+          const inner = page.slots.map((card) =>
+            card
+              ? renderTicketHtml(card, { sideLabel: page.side })
+              : `<article class="ticket blank" aria-hidden="true"></article>`
+          ).join("");
+          return `<div class="sheet">${inner}</div>`;
+        }).join("");
       }
 
       function renderCatalog() {
@@ -3489,7 +3539,7 @@
 
       el.line.addEventListener("click", () => checkPrize("line"));
       el.bingo.addEventListener("click", () => checkPrize("bingo"));
-      // Vector A4 Landscape PDF generator (4 cards per sheet + dashed cut guides)
+      // Vector A4 Landscape PDF generator (4 cards per sheet, single or duplex Cara A / Cara B + cut guides)
       function downloadCardsPdf() {
         const jspdfLib = window.jspdf && window.jspdf.jsPDF;
         if (!jspdfLib) {
@@ -3498,8 +3548,8 @@
           return;
         }
 
-        const qty = parseInt(el.quantity.value, 10) || CARD_COUNT;
-        const subset = CARDS.slice(0, qty);
+        const { qty, duplex, pages } = buildPrintPages();
+        const totalCards = duplex ? qty * 2 : qty;
         const doc = new jspdfLib({ orientation: "landscape", unit: "mm", format: "a4" });
 
         const PAGE_W = 297;
@@ -3528,8 +3578,8 @@
           doc.line(x + 1.8, y + 0.3, x + 4.5, y - 0.1);
         }
 
-        for (let p = 0; p < subset.length; p += 4) {
-          if (p > 0) doc.addPage("a4", "landscape");
+        pages.forEach((page, pageIdx) => {
+          if (pageIdx > 0) doc.addPage("a4", "landscape");
 
           // Subtle dashed cut guides between the 4 cards
           doc.setDrawColor(180, 180, 185);
@@ -3539,16 +3589,18 @@
           doc.line(4, PAGE_H / 2, PAGE_W - 4, PAGE_H / 2);
           doc.setLineDashPattern([], 0);
 
-          const chunk = subset.slice(p, p + 4);
-          chunk.forEach((card, slot) => {
+          const isBack = page.side === "CARA B";
+
+          page.slots.forEach((card, slot) => {
+            if (!card) return;
             const col = slot % 2;
             const row = Math.floor(slot / 2);
             const x0 = MARGIN_X + col * (CARD_W + GAP_X);
             const y0 = MARGIN_Y + row * (CARD_H + GAP_Y);
             const numStr = String(card.number).padStart(2, "0");
 
-            // Outer card border
-            doc.setDrawColor(28, 22, 42);
+            // Outer card border (Cara A: solid dark border; Cara B: subtle double-feel warm slate border)
+            doc.setDrawColor(isBack ? 65 : 24, isBack ? 52 : 20, isBack ? 86 : 40);
             doc.setFillColor(255, 255, 255);
             doc.setLineWidth(0.55);
             doc.roundedRect(x0, y0, CARD_W, CARD_H, 2.5, 2.5, "FD");
@@ -3559,21 +3611,31 @@
             drawMiniNote(x0 + pad, y0 + 3.2);
 
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(10.5);
+            doc.setFontSize(10.2);
             doc.setTextColor(22, 18, 34);
             doc.text("QUINA MUSICAL · CAP D'ANY 2026", x0 + pad + 6.4, y0 + 6.3);
 
-            // Number pill badge
-            const badgeW = 24;
+            // Number pill badge (Cara A: solid dark pill; Cara B: clean outlined pill with CARA B)
+            const badgeText = page.side ? `CARTRÓ ${numStr} · ${page.side}` : `CARTRÓ ${numStr}`;
+            const badgeW = page.side ? 36 : 24;
             const badgeH = 5.6;
             const badgeX = x0 + CARD_W - pad - badgeW;
             const badgeY = y0 + 2.2;
-            doc.setFillColor(22, 18, 34);
-            doc.roundedRect(badgeX, badgeY, badgeW, badgeH, 2.4, 2.4, "F");
+
+            if (isBack) {
+              doc.setFillColor(244, 241, 250);
+              doc.setDrawColor(28, 22, 42);
+              doc.setLineWidth(0.42);
+              doc.roundedRect(badgeX, badgeY, badgeW, badgeH, 2.4, 2.4, "FD");
+              doc.setTextColor(22, 18, 34);
+            } else {
+              doc.setFillColor(22, 18, 34);
+              doc.roundedRect(badgeX, badgeY, badgeW, badgeH, 2.4, 2.4, "F");
+              doc.setTextColor(255, 255, 255);
+            }
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(8.2);
-            doc.setTextColor(255, 255, 255);
-            doc.text(`CARTRÓ ${numStr}`, badgeX + badgeW / 2, badgeY + 3.9, { align: "center" });
+            doc.setFontSize(7.6);
+            doc.text(badgeText, badgeX + badgeW / 2, badgeY + 3.85, { align: "center" });
 
             // Header separator
             doc.setDrawColor(45, 38, 62);
@@ -3605,7 +3667,6 @@
               const titleStr = pdfSafe(s.title);
               const artistStr = pdfSafe(s.artist);
 
-              // Fit title nicely (shrink slightly for very long titles)
               let titleSize = titleStr.length > 26 ? 6.9 : (titleStr.length > 18 ? 7.6 : 8.2);
               doc.setFont("helvetica", "bold");
               doc.setFontSize(titleSize);
@@ -3646,13 +3707,15 @@
               });
             });
           });
-        }
+        });
 
-        const filename = `quina-musical-2026-${subset.length}-cartrons.pdf`;
+        const modeTag = duplex ? "doble-cara" : "una-cara";
+        const filename = `quina-musical-2026-${totalCards}-cartrons-${modeTag}.pdf`;
         doc.save(filename);
       }
 
       el.quantity.addEventListener("change", renderCards);
+      el.printMode.addEventListener("change", renderCards);
       el.downloadPdfBtn.addEventListener("click", downloadCardsPdf);
       el.printBtn.addEventListener("click", () => window.print());
 
