@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090613">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Quina musical · Cap d’Any 2026</title>
+  <title>Quina musical · Cap d’Any</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -2301,7 +2301,7 @@
         <div class="brand-icon" aria-hidden="true">♫</div>
         <div class="brand-text">
           <strong>Quina musical</strong>
-          <small>Cap d’Any 2026</small>
+          <small>Cap d’Any</small>
         </div>
       </div>
 
@@ -2352,7 +2352,7 @@
             </svg>
 
             <div class="disc" aria-hidden="true">
-              <div class="disc-label"><span>2026</span></div>
+              <div class="disc-label"><span>♫</span></div>
             </div>
 
             <!-- Tonearm SVG -->
@@ -2450,6 +2450,10 @@
               Sorteig automàtic (+3 s)
             </label>
             <label class="toggle-inline">
+              <input type="checkbox" id="voiceToggleCheck">
+              🎙️ Detector de veu (Línia/Quina)
+            </label>
+            <label class="toggle-inline">
               <input type="checkbox" id="autoPlay" checked>
               Reprodueix en sortejar
             </label>
@@ -2535,7 +2539,7 @@
 
         <div class="digital-ticket">
           <div class="digital-head">
-            <span class="digital-head-title">♫ QUINA MUSICAL · CAP D’ANY 2026</span>
+            <span class="digital-head-title">♫ QUINA MUSICAL · CAP D’ANY</span>
             <span class="ticket-num" id="myCardBadge">CARTRÓ 01</span>
           </div>
           <div class="digital-grid" id="myCardGrid"></div>
@@ -2647,7 +2651,7 @@
       <div class="tv-top">
         <div class="tv-brand">
           <span class="brand-icon" aria-hidden="true">♫</span>
-          <span>Quina musical · Cap d’Any 2026</span>
+          <span>Quina musical · Cap d’Any</span>
         </div>
         <div class="row">
           <span class="tv-count" id="tvCount">0 / 90</span>
@@ -2679,7 +2683,7 @@
             </svg>
 
             <div class="disc" aria-hidden="true">
-              <div class="disc-label"><span>2026</span></div>
+              <div class="disc-label"><span>♫</span></div>
             </div>
 
             <svg class="tonearm" viewBox="0 0 64 118" fill="none" aria-hidden="true">
@@ -2807,6 +2811,7 @@
         <button id="voiceResumeDrawBtn" class="primary hero-draw attention" type="button">⏭ Sortegem cançó</button>
         <button id="voiceCheckCardBtn" class="play-btn" type="button">🏆 Comprova cartró</button>
         <button id="voiceDismissOnlyBtn" class="subtle" type="button">Tanca (mantén aturat)</button>
+        <button id="voiceDisableMicBtn" class="stop-btn mini" type="button" hidden>🔇 Desactiva detector de veu</button>
       </div>
     </div>
   </div>
@@ -3270,6 +3275,7 @@
         tvHistory: document.getElementById("tvHistory"),
         voiceToggleBtn: document.getElementById("voiceToggleBtn"),
         tvVoiceToggleBtn: document.getElementById("tvVoiceToggleBtn"),
+        voiceToggleCheck: document.getElementById("voiceToggleCheck"),
         voiceAlertOverlay: document.getElementById("voiceAlertOverlay"),
         voiceAlertBadge: document.getElementById("voiceAlertBadge"),
         voiceAlertIcon: document.getElementById("voiceAlertIcon"),
@@ -3278,7 +3284,8 @@
         voiceAlertQuote: document.getElementById("voiceAlertQuote"),
         voiceResumeDrawBtn: document.getElementById("voiceResumeDrawBtn"),
         voiceCheckCardBtn: document.getElementById("voiceCheckCardBtn"),
-        voiceDismissOnlyBtn: document.getElementById("voiceDismissOnlyBtn")
+        voiceDismissOnlyBtn: document.getElementById("voiceDismissOnlyBtn"),
+        voiceDisableMicBtn: document.getElementById("voiceDisableMicBtn")
       };
 
       // Build 18 visualizer bars for main & TV
@@ -3414,7 +3421,7 @@
 
       function startAutoNextCountdown() {
         cancelAutoNext();
-        if (!state.autoNext || state.drawn.length >= TOTAL || isShuffling) return;
+        if (!state.autoNext || voiceHoldUntilDraw || state.drawn.length >= TOTAL || isShuffling) return;
         const ms = AUTO_NEXT_GAP_SECONDS * 1000;
         autoNextTargetAt = Date.now() + ms;
 
@@ -3429,7 +3436,7 @@
         autoNextIntervalId = setInterval(updateCountdownNotice, 120);
         autoNextTimeoutId = setTimeout(() => {
           cancelAutoNext();
-          if (state.autoNext && state.drawn.length < TOTAL && !isShuffling) {
+          if (state.autoNext && !voiceHoldUntilDraw && state.drawn.length < TOTAL && !isShuffling) {
             drawNext();
           } else {
             syncPlayerUI();
@@ -3448,6 +3455,9 @@
 
         if (state.drawn.length >= TOTAL) {
           setAudioStatus("Fi del repertori! Han sortit totes les cançons 🎉");
+          syncPlayerUI();
+        } else if (voiceHoldUntilDraw) {
+          setAudioStatus("🛑 Partida aturada · Sorteja manualment la propera cançó", "countdown");
           syncPlayerUI();
         } else if (state.autoNext) {
           startAutoNextCountdown();
@@ -4078,7 +4088,7 @@
         return (
           `<article class="ticket">` +
             `<div class="ticket-head">` +
-              `<b>♫ QUINA MUSICAL · CAP D’ANY 2026</b>` +
+              `<b>♫ QUINA MUSICAL · CAP D’ANY</b>` +
               `<span class="ticket-num">CARTRÓ ${numStr}${sideLabel ? " · " + sideLabel : ""}</span>` +
             `</div>` +
             `<div class="ticket-grid">${cells}</div>` +
@@ -4508,7 +4518,7 @@
             doc.setFont("helvetica", "bold");
             doc.setFontSize(10.0);
             doc.setTextColor(255, 252, 245);
-            doc.text("QUINA MUSICAL · CAP D'ANY 2026", x0 + pad + 7.2, y0 + 6.5);
+            doc.text("QUINA MUSICAL · CAP D'ANY", x0 + pad + 7.2, y0 + 6.5);
 
             // Warm gold pill badge on right of header ribbon
             const badgeText = page.side ? `CARTRÓ ${numStr} · ${page.side}` : `CARTRÓ ${numStr}`;
@@ -4598,10 +4608,10 @@
           });
         });
 
-        let filename = `quina-musical-2026-${totalCards}-cartrons.pdf`;
-        if (whichSide === "A") filename = `quina-musical-2026-1-CARA-A-(01-${String(qty).padStart(2, "0")}).pdf`;
-        else if (whichSide === "B") filename = `quina-musical-2026-2-CARA-B-(${String(qty + 1).padStart(2, "0")}-${String(qty * 2).padStart(2, "0")}).pdf`;
-        else if (duplex) filename = `quina-musical-2026-${totalCards}-cartrons-complet-A-i-B.pdf`;
+        let filename = `quina-musical-cap-dany-${totalCards}-cartrons.pdf`;
+        if (whichSide === "A") filename = `quina-musical-cap-dany-1-CARA-A-(01-${String(qty).padStart(2, "0")}).pdf`;
+        else if (whichSide === "B") filename = `quina-musical-cap-dany-2-CARA-B-(${String(qty + 1).padStart(2, "0")}-${String(qty * 2).padStart(2, "0")}).pdf`;
+        else if (duplex) filename = `quina-musical-cap-dany-${totalCards}-cartrons-complet-A-i-B.pdf`;
         doc.save(filename);
       }
 
@@ -5474,11 +5484,17 @@
           if (!voiceEnabled) {
             labelSpan.textContent = "🎙️ Veu: OFF";
           } else if (voiceHoldUntilDraw) {
-            labelSpan.textContent = "⏸ Veu en pausa";
+            labelSpan.textContent = "⏸ Veu en pausa · Atura";
           } else {
-            labelSpan.textContent = "🎙️ Escoltant «Línia / Quina»";
+            labelSpan.textContent = "🎙️ Veu ON · Atura";
           }
         });
+        if (el.voiceToggleCheck) {
+          el.voiceToggleCheck.checked = voiceEnabled;
+        }
+        if (el.voiceDisableMicBtn) {
+          el.voiceDisableMicBtn.hidden = !voiceEnabled;
+        }
       }
 
       function detectVoiceCallout(transcript) {
@@ -5625,7 +5641,7 @@
         el.voiceAlertIcon.textContent = isQuina ? "🏆" : "🎉";
         el.voiceAlertTitle.textContent = isQuina ? "Han cantat quina!" : "Han cantat línia!";
         el.voiceAlertSub.innerHTML =
-          `L’aplicació s’ha aturat. Comproveu el cartró i torneu a prémer <strong>Sortegem cançó</strong> per continuar.`;
+          `L’aplicació s’ha aturat. Comproveu el cartró: la propera cançó s’haurà de sortejar manualment prement <strong>Sortegem cançó</strong>.`;
 
         if (heardText) {
           el.voiceAlertQuote.textContent = `🎙️ Detectat: «${heardText}»`;
@@ -5679,6 +5695,20 @@
 
       el.voiceToggleBtn.addEventListener("click", toggleVoiceDetector);
       el.tvVoiceToggleBtn.addEventListener("click", toggleVoiceDetector);
+      if (el.voiceToggleCheck) {
+        el.voiceToggleCheck.addEventListener("change", () => {
+          const wantOn = el.voiceToggleCheck.checked;
+          if (wantOn !== voiceEnabled) {
+            toggleVoiceDetector();
+          }
+          el.voiceToggleCheck.checked = voiceEnabled;
+        });
+      }
+      if (el.voiceDisableMicBtn) {
+        el.voiceDisableMicBtn.addEventListener("click", () => {
+          if (voiceEnabled) toggleVoiceDetector();
+        });
+      }
 
       el.voiceResumeDrawBtn.addEventListener("click", () => {
         drawNext();
