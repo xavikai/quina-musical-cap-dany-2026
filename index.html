@@ -1741,6 +1741,147 @@
       color: var(--gold-bright);
     }
 
+    /* ========== VOICE CALLOUT DETECTOR ("HAN CANTAT LÍNIA!") ========== */
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); opacity: 1; }
+      60% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); opacity: 0.75; }
+    }
+
+    .voice-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .voice-btn .mic-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .voice-btn.listening {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(245, 158, 11, 0.22));
+      border-color: rgba(251, 113, 133, 0.75);
+      color: #fff2f4;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.28);
+    }
+
+    .voice-btn.listening .mic-dot {
+      background: #ef4444;
+      animation: micPulse 1.3s ease-out infinite;
+    }
+
+    .voice-btn.paused-hold {
+      background: rgba(248, 213, 126, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .voice-btn.paused-hold .mic-dot {
+      background: var(--gold-bright);
+    }
+
+    @keyframes voicePop {
+      0% { opacity: 0; transform: scale(0.84) translateY(16px); }
+      70% { opacity: 1; transform: scale(1.03) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .voice-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(ellipse 75% 60% at 50% 45%, rgba(219, 39, 119, 0.34), rgba(10, 6, 22, 0.92) 72%);
+      backdrop-filter: blur(12px);
+    }
+
+    .voice-alert-card {
+      width: min(94vw, 720px);
+      text-align: center;
+      padding: clamp(26px, 4.5vw, 48px) clamp(20px, 4vw, 42px);
+      border-radius: 30px;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(248, 213, 126, 0.24), transparent 62%),
+        linear-gradient(155deg, rgba(44, 24, 68, 0.97), rgba(18, 12, 32, 0.99));
+      border: 2.5px solid var(--gold-bright);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.78),
+        0 0 60px rgba(248, 213, 126, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      animation: voicePop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .voice-alert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.24);
+      border: 1px solid rgba(251, 113, 133, 0.65);
+      color: #ffd7df;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .voice-alert-icon {
+      font-size: clamp(46px, 7vw, 72px);
+      line-height: 1;
+      filter: drop-shadow(0 8px 20px rgba(248, 213, 126, 0.45));
+    }
+
+    .voice-alert-title {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 6.4vw, 66px);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin: 0;
+      background: linear-gradient(135deg, #ffffff 0%, #fff1c9 45%, #f8d57e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 8px 36px rgba(248, 213, 126, 0.3);
+    }
+
+    .voice-alert-sub {
+      font-size: clamp(15px, 2vw, 20px);
+      color: var(--ink);
+      opacity: 0.92;
+      max-width: 540px;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .voice-alert-quote {
+      font-size: 13.5px;
+      color: var(--gold-bright);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(248, 213, 126, 0.12);
+      border: 1px dashed rgba(248, 213, 126, 0.36);
+    }
+
+    .voice-alert-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+      width: 100%;
+    }
+
     @media (max-width: 680px) {
       .room-modal-grid { grid-template-columns: 1fr; justify-items: center; }
     }
@@ -2053,6 +2194,7 @@
       </div>
 
       <div class="topbar-actions">
+        <button id="voiceToggleBtn" class="mini voice-btn" type="button" title="Activa el micròfon: si algú canta Línia o Quina, s'atura la partida automàticament"><span class="mic-dot" aria-hidden="true"></span><span>🎙️ Veu: OFF</span></button>
         <button id="roomOpenBtn" class="mini" type="button" title="Obre una sala amb QR perquè els mòbils rebin cartrons únics">📡 Sala QR</button>
         <a class="linkbtn" id="playlist" target="_blank" rel="noopener">Spotify ↗</a>
         <button id="tvOpen" class="tv-btn" type="button">
@@ -2205,7 +2347,7 @@
             </label>
           </div>
 
-          <p class="kbd-hint"><kbd>N</kbd> sorteja · <kbd>Espai</kbd> pausa/reprèn · <kbd>S</kbd> atura · <kbd>R</kbd> gira targeta</p>
+          <p class="kbd-hint"><kbd>N</kbd> sorteja · <kbd>Espai</kbd> pausa/reprèn · <kbd>S</kbd> atura · <kbd>R</kbd> gira targeta · <kbd>L</kbd> avís línia</p>
         </div>
 
         <aside class="panel">
@@ -2393,6 +2535,7 @@
         </div>
         <div class="row">
           <span class="tv-count" id="tvCount">0 / 90</span>
+          <button id="tvVoiceToggleBtn" class="mini voice-btn" type="button" title="Detector de veu per a Línia o Quina"><span class="mic-dot" aria-hidden="true"></span><span>🎙️ Veu: OFF</span></button>
           <button id="tvRoomOpenBtn" class="mini" type="button">📲 QR Sala</button>
           <button id="tvClose" type="button">Torna al joc</button>
         </div>
@@ -2524,6 +2667,24 @@
       </div>
     </div>
   </main>
+
+  <!-- AVÍS PANTALLA COMPLETA: DETECTOR DE VEU ("HAN CANTAT LÍNIA!") -->
+  <div class="voice-overlay no-print" id="voiceAlertOverlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="voiceAlertTitle">
+    <div class="voice-alert-card">
+      <div class="voice-alert-badge" id="voiceAlertBadge">🛑 Partida aturada automàticament</div>
+      <div class="voice-alert-icon" id="voiceAlertIcon" aria-hidden="true">🎉</div>
+      <h2 class="voice-alert-title" id="voiceAlertTitle">Han cantat línia!</h2>
+      <p class="voice-alert-sub" id="voiceAlertSub">
+        L’aplicació s’ha aturat. Comproveu el cartró i torneu a prémer <strong>Sortegem cançó</strong> quan estigueu a punt.
+      </p>
+      <div class="voice-alert-quote" id="voiceAlertQuote" hidden></div>
+      <div class="voice-alert-actions">
+        <button id="voiceResumeDrawBtn" class="primary hero-draw attention" type="button">⏭ Sortegem cançó</button>
+        <button id="voiceCheckCardBtn" class="play-btn" type="button">🏆 Comprova cartró</button>
+        <button id="voiceDismissOnlyBtn" class="subtle" type="button">Tanca (mantén aturat)</button>
+      </div>
+    </div>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
@@ -2933,7 +3094,18 @@
         tvPlayPause: document.getElementById("tvPlayPause"),
         tvStop: document.getElementById("tvStop"),
         tvReveal: document.getElementById("tvReveal"),
-        tvHistory: document.getElementById("tvHistory")
+        tvHistory: document.getElementById("tvHistory"),
+        voiceToggleBtn: document.getElementById("voiceToggleBtn"),
+        tvVoiceToggleBtn: document.getElementById("tvVoiceToggleBtn"),
+        voiceAlertOverlay: document.getElementById("voiceAlertOverlay"),
+        voiceAlertBadge: document.getElementById("voiceAlertBadge"),
+        voiceAlertIcon: document.getElementById("voiceAlertIcon"),
+        voiceAlertTitle: document.getElementById("voiceAlertTitle"),
+        voiceAlertSub: document.getElementById("voiceAlertSub"),
+        voiceAlertQuote: document.getElementById("voiceAlertQuote"),
+        voiceResumeDrawBtn: document.getElementById("voiceResumeDrawBtn"),
+        voiceCheckCardBtn: document.getElementById("voiceCheckCardBtn"),
+        voiceDismissOnlyBtn: document.getElementById("voiceDismissOnlyBtn")
       };
 
       // Build 18 visualizer bars for main & TV
@@ -3038,6 +3210,8 @@
       let autoNextTimeoutId = null;
       let autoNextIntervalId = null;
       let autoNextTargetAt = 0;
+      let voiceHoldUntilDraw = false;
+      let voiceAlertOpen = false;
 
       function isAutoNextPending() {
         return autoNextTimeoutId !== null;
@@ -3170,6 +3344,9 @@
           if (waitingAutoNext) {
             el.drawLabel.textContent = `Següent ara (${secLeft} s)`;
             el.tvDraw.textContent = `⏭ Següent ara (${secLeft} s)`;
+          } else if (voiceHoldUntilDraw) {
+            el.drawLabel.textContent = "Sortegem cançó";
+            el.tvDraw.textContent = "⏭ Sortegem cançó";
           } else {
             el.drawLabel.textContent = state.drawn.length === 0 ? "Sortegem una cançó" : "Següent cançó";
             el.tvDraw.textContent = state.drawn.length === 0 ? "⏭ Comença sorteig" : "⏭ Següent cançó";
@@ -3193,7 +3370,7 @@
         el.stopBtn.disabled = !hasSong || isShuffling;
         el.tvStop.disabled = !hasSong || isShuffling;
 
-        const shouldPulseDraw = state.drawn.length < TOTAL && !isShuffling && (state.drawn.length === 0 || playbackDone || (state.revealed && !isPlayingMain));
+        const shouldPulseDraw = state.drawn.length < TOTAL && !isShuffling && (state.drawn.length === 0 || playbackDone || voiceHoldUntilDraw || (state.revealed && !isPlayingMain));
         el.draw.classList.toggle("attention", shouldPulseDraw);
         el.tvDraw.classList.toggle("attention", shouldPulseDraw);
 
@@ -3448,6 +3625,9 @@
       // Snappy roulette draw animation + instant synchronous audio preload/play
       function drawNext() {
         if (isShuffling || state.drawn.length >= TOTAL) return;
+        if (voiceAlertOpen || voiceHoldUntilDraw) {
+          releaseVoiceHoldAndResumeMic();
+        }
         const drawnSet = new Set(state.drawn);
         const remaining = SONGS.filter((s) => !drawnSet.has(s.id));
         const pick = remaining[Math.floor(Math.random() * remaining.length)];
@@ -3532,6 +3712,9 @@
         if (isShuffling) return;
         if (state.drawn.length > 0 && !confirm("Vols reiniciar la partida i esborrar l'historial de cançons sortejades?")) {
           return;
+        }
+        if (voiceAlertOpen || voiceHoldUntilDraw) {
+          releaseVoiceHoldAndResumeMic();
         }
         stopPlayback(true);
         state.drawn = [];
@@ -3986,6 +4169,10 @@
       document.addEventListener("keydown", (e) => {
         const tag = (e.target && e.target.tagName) || "";
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (e.key === "Escape" && voiceAlertOpen) {
+          hideVoiceAlert(false);
+          return;
+        }
         if (e.key === "Escape" && document.body.classList.contains("tv-mode")) {
           closeTV();
           return;
@@ -3999,6 +4186,8 @@
           toggleReveal();
         } else if (e.key === "s" || e.key === "S") {
           stopPlayback(false);
+        } else if (e.key === "l" || e.key === "L") {
+          triggerVoiceCallout("linia", "drecera de teclat L");
         }
       });
 
@@ -5050,6 +5239,257 @@
         roomEl.joinCode.value = playerRoom.code;
         roomEl.joinName.value = playerRoom.name;
       }
+
+      // ========== VOICE CALLOUT DETECTOR ("HAN CANTAT LÍNIA!" / "QUINA!") ==========
+      const SpeechRecCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      let voiceEnabled = false;
+      let voiceRec = null;
+      let voiceRunning = false;
+      let voiceRestartTimer = null;
+      let voiceCooldownUntil = 0;
+
+      function playAttentionChime(isQuina = false) {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const notes = isQuina ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880, 1174.66];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.value = freq;
+            const start = ctx.currentTime + idx * 0.11;
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.exponentialRampToValueAtTime(0.24, start + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.42);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.45);
+          });
+          setTimeout(() => { try { ctx.close(); } catch {} }, 1200);
+        } catch {}
+      }
+
+      function syncVoiceButtons() {
+        const btns = [el.voiceToggleBtn, el.tvVoiceToggleBtn].filter(Boolean);
+        btns.forEach((btn) => {
+          btn.classList.toggle("listening", voiceEnabled && !voiceHoldUntilDraw);
+          btn.classList.toggle("paused-hold", voiceEnabled && voiceHoldUntilDraw);
+          const labelSpan = btn.querySelector("span:last-child");
+          if (!labelSpan) return;
+          if (!voiceEnabled) {
+            labelSpan.textContent = "🎙️ Veu: OFF";
+          } else if (voiceHoldUntilDraw) {
+            labelSpan.textContent = "⏸ Veu en pausa";
+          } else {
+            labelSpan.textContent = "🎙️ Escoltant «Línia»";
+          }
+        });
+      }
+
+      function detectVoiceCallout(transcript) {
+        const clean = String(transcript || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (!clean) return null;
+        if (/\b(linia|linea|linies|lineas|linias)\b/.test(clean)) return "linia";
+        if (/\b(quina|bingo)\b/.test(clean)) return "quina";
+        return null;
+      }
+
+      function stopVoiceRecognitionEngine() {
+        if (voiceRestartTimer) {
+          clearTimeout(voiceRestartTimer);
+          voiceRestartTimer = null;
+        }
+        if (voiceRec) {
+          try { voiceRec.onend = null; voiceRec.onerror = null; voiceRec.onresult = null; voiceRec.stop(); } catch {}
+          voiceRec = null;
+        }
+        voiceRunning = false;
+      }
+
+      function startVoiceRecognitionEngine() {
+        if (!SpeechRecCtor || !voiceEnabled || voiceAlertOpen || voiceHoldUntilDraw) return;
+        stopVoiceRecognitionEngine();
+        try {
+          const rec = new SpeechRecCtor();
+          rec.lang = "ca-ES";
+          rec.continuous = true;
+          rec.interimResults = true;
+          rec.maxAlternatives = 3;
+
+          rec.onstart = () => {
+            voiceRunning = true;
+            syncVoiceButtons();
+          };
+
+          rec.onresult = (event) => {
+            if (!voiceEnabled || voiceAlertOpen || voiceHoldUntilDraw) return;
+            if (Date.now() < voiceCooldownUntil) return;
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              const result = event.results[i];
+              for (let a = 0; a < result.length; a++) {
+                const raw = (result[a] && result[a].transcript) || "";
+                const hit = detectVoiceCallout(raw);
+                if (hit) {
+                  triggerVoiceCallout(hit, raw.trim());
+                  return;
+                }
+              }
+            }
+          };
+
+          rec.onerror = (event) => {
+            const err = (event && event.error) || "";
+            if (err === "not-allowed" || err === "service-not-allowed") {
+              voiceEnabled = false;
+              stopVoiceRecognitionEngine();
+              syncVoiceButtons();
+              setAudioStatus("Permís de micròfon denegat · Activa'l al navegador per detectar «Línia»", "error");
+              return;
+            }
+            if (err === "audio-capture") {
+              voiceEnabled = false;
+              stopVoiceRecognitionEngine();
+              syncVoiceButtons();
+              setAudioStatus("No s'ha trobat cap micròfon disponible", "error");
+              return;
+            }
+          };
+
+          rec.onend = () => {
+            voiceRunning = false;
+            if (voiceEnabled && !voiceAlertOpen && !voiceHoldUntilDraw) {
+              voiceRestartTimer = setTimeout(() => {
+                startVoiceRecognitionEngine();
+              }, 350);
+            }
+          };
+
+          voiceRec = rec;
+          rec.start();
+        } catch {
+          voiceRunning = false;
+          if (voiceEnabled && !voiceAlertOpen && !voiceHoldUntilDraw) {
+            voiceRestartTimer = setTimeout(() => startVoiceRecognitionEngine(), 1000);
+          }
+        }
+      }
+
+      function hideVoiceAlert(clearHold = false) {
+        voiceAlertOpen = false;
+        el.voiceAlertOverlay.hidden = true;
+        if (clearHold) {
+          voiceHoldUntilDraw = false;
+        }
+        syncVoiceButtons();
+        syncPlayerUI();
+      }
+
+      function releaseVoiceHoldAndResumeMic() {
+        voiceAlertOpen = false;
+        voiceHoldUntilDraw = false;
+        el.voiceAlertOverlay.hidden = true;
+        voiceCooldownUntil = Date.now() + 1800;
+        syncVoiceButtons();
+        if (voiceEnabled) {
+          startVoiceRecognitionEngine();
+        }
+      }
+
+      function triggerVoiceCallout(kind = "linia", heardText = "") {
+        if (voiceAlertOpen) return;
+        const isQuina = kind === "quina";
+
+        // Stop playback & cancel 3-second auto-next countdown immediately!
+        stopPlayback(true);
+        voiceHoldUntilDraw = true;
+        voiceAlertOpen = true;
+        stopVoiceRecognitionEngine();
+
+        el.voiceAlertBadge.textContent = "🛑 Aplicació aturada automàticament";
+        el.voiceAlertIcon.textContent = isQuina ? "🏆" : "🎉";
+        el.voiceAlertTitle.textContent = isQuina ? "Han cantat quina!" : "Han cantat línia!";
+        el.voiceAlertSub.innerHTML =
+          `L’aplicació s’ha aturat. Comproveu el cartró i torneu a prémer <strong>Sortegem cançó</strong> per continuar.`;
+
+        if (heardText) {
+          el.voiceAlertQuote.textContent = `🎙️ Detectat: «${heardText}»`;
+          el.voiceAlertQuote.hidden = false;
+        } else {
+          el.voiceAlertQuote.hidden = true;
+        }
+
+        el.voiceResumeDrawBtn.disabled = state.drawn.length >= TOTAL;
+        el.voiceResumeDrawBtn.textContent = state.drawn.length >= TOTAL ? "Fi del repertori" : "⏭ Sortegem cançó";
+        el.voiceAlertOverlay.hidden = false;
+
+        setAudioStatus(
+          isQuina
+            ? "🛑 Han cantat quina! Aturat fins a «Sortegem cançó»"
+            : "🛑 Han cantat línia! Aturat fins a «Sortegem cançó»",
+          "countdown"
+        );
+        syncVoiceButtons();
+        syncPlayerUI();
+        playAttentionChime(isQuina);
+        launchCelebration(isQuina ? "bingo" : "line");
+      }
+
+      function toggleVoiceDetector() {
+        if (!SpeechRecCtor) {
+          alert("Aquest navegador no admet reconeixement de veu (Web Speech API). Obre l'app amb Google Chrome, Edge o Safari (i també pots prémer la tecla L per llançar l'avís manualment).");
+          return;
+        }
+        if (voiceEnabled) {
+          voiceEnabled = false;
+          stopVoiceRecognitionEngine();
+          syncVoiceButtons();
+          if (!voiceHoldUntilDraw && audio.paused && !isAutoNextPending()) {
+            setAudioStatus(currentSong() ? "Detector de veu desactivat" : "Llest per començar la festa");
+          }
+          return;
+        }
+
+        voiceEnabled = true;
+        voiceCooldownUntil = Date.now() + 400;
+        syncVoiceButtons();
+        if (!voiceHoldUntilDraw && !voiceAlertOpen) {
+          startVoiceRecognitionEngine();
+        }
+        if (audio.paused && !isAutoNextPending() && !voiceHoldUntilDraw) {
+          setAudioStatus("🎙️ Detector de veu actiu · Si algú canta «Línia!» s'atura sol", "playing");
+        }
+      }
+
+      el.voiceToggleBtn.addEventListener("click", toggleVoiceDetector);
+      el.tvVoiceToggleBtn.addEventListener("click", toggleVoiceDetector);
+
+      el.voiceResumeDrawBtn.addEventListener("click", () => {
+        drawNext();
+      });
+
+      el.voiceCheckCardBtn.addEventListener("click", () => {
+        hideVoiceAlert(false); // keep voiceHoldUntilDraw = true (app stays stopped!)
+        if (document.body.classList.contains("tv-mode")) closeTV();
+        setTab("game");
+        el.cardno.focus();
+        el.cardno.select();
+        el.cardno.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      el.voiceDismissOnlyBtn.addEventListener("click", () => {
+        hideVoiceAlert(false); // keep app stopped until Sortegem cançó!
+      });
+
+      syncVoiceButtons();
 
       renderCards();
       renderMyCard(false);
